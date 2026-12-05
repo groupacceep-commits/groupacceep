@@ -410,5 +410,19 @@ export function initVitrine({ sb, $, $$, esc, toast, journal, fmtDate }) {
     load();
   });
 
-  return { load: () => { if (!loaded) load(); }, reload: load };
+  // Publication automatique des vidéos de démonstration : une seule fois, quand la vitrine est vide
+  async function autoSeed() {
+    const c = await sb.from("vitrine").select("id", { count: "exact", head: true });
+    if (c.error || c.count > 0) return;
+    const j = await sb.from("journal").select("id").eq("action", "vidéos de démonstration importées").limit(1);
+    if (j.error || (j.data && j.data.length)) return;     // déjà fait une fois (puis supprimées volontairement)
+    const data = DEMOS.map((d, k) => ({ type: "motion", categorie: d.categorie, titre_fr: d.titre_fr, titre_en: d.titre_en, spec: d.spec, format: "16:9", publie: true, vedette: !!d.vedette, ordre: k }));
+    const { error } = await sb.from("vitrine").insert(data);
+    if (error) return;
+    await journal("vidéos de démonstration importées", "vitrine");
+    toast("Vitrine : les 3 vidéos publicitaires ont été publiées automatiquement sur le site.");
+    if (loaded) load();
+  }
+
+  return { load: () => { if (!loaded) load(); }, reload: load, autoSeed };
 }

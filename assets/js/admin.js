@@ -41,6 +41,7 @@ async function journal(action, cible, details = null) {
   await sb.from("journal").insert({ action, cible, details, user_id: user.id });
 }
 const vitrine = can("vitrine") ? initVitrine({ sb, $, $$, esc, toast, journal, fmtDate }) : null;
+if (vitrine) vitrine.autoSeed().catch(() => {});
 
 /* ---------- Navigation ---------- */
 function route() {
