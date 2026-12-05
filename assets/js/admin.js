@@ -5,6 +5,7 @@
    ========================================================= */
 import { sb, $, $$, esc, profil, estStaff, aPermission, fmtDate, fmtDateTime, fmtMoney, STATUTS, TYPES, VENTE_STATUTS, badge, toast, listerDocuments, deposerDocument, lienDocument } from "./supa.js";
 import { drawRecto, drawVerso, exportImages, exportPDF, pdfBase64, imprimer } from "./carte.js";
+import { initVitrine } from "./admin-vitrine.js";
 
 const PART_TYPES = ["adhesion", "partenariat"];
 const ORDER = Object.keys(STATUTS);
@@ -39,6 +40,7 @@ $$(".app__nav [data-perm]").forEach(a => { a.hidden = !can(a.dataset.perm); });
 async function journal(action, cible, details = null) {
   await sb.from("journal").insert({ action, cible, details, user_id: user.id });
 }
+const vitrine = can("vitrine") ? initVitrine({ sb, $, $$, esc, toast, journal, fmtDate }) : null;
 
 /* ---------- Navigation ---------- */
 function route() {
@@ -51,6 +53,7 @@ function route() {
   if (v === "contenu") cmsInit();
   if (v === "journal") loadJournal();
   if (v === "newsletter" && !newsLoaded) loadNews();
+  if (v === "vitrine" && vitrine) vitrine.load();
   window.scrollTo({ top: 0 });
 }
 window.addEventListener("hashchange", route);

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#002B4F">
+  <title data-i18n="meta.vtTitle">Vitrine vidéo – Nos réalisations et machines | ACCEEP Group</title>
+  <meta name="description" data-i18n-attr="content:meta.vtDesc" content="Découvrez en vidéo les réalisations, machines et projets d'énergie propre d'ACCEEP Group : solaire, éolien, fabrication avancée et ingénierie.">
+  <link rel="canonical" href="https://www.acceep.group/vitrine">
+  <meta property="og:url" content="https://www.acceep.group/vitrine">
+<!--@HEAD-->
+</head>
+<body>
+<!--@HEADER-->
+
+<main>
+<section class="page-hero page-hero--legal vt-hero">
+  <div class="container">
+    <div>
+      <p class="crumbs"><a href="index.html" data-i18n="nav.home">Accueil</a> <i class="fa-solid fa-chevron-right"></i> <span data-i18n="nav.showcase">Vitrine</span></p>
+      <h1 data-i18n="vt.title">Vitrine ACCEEP : nos réalisations en vidéo</h1>
+      <p data-i18n="vt.lead">Machines, projets solaires et éoliens, ouvrages fabriqués par nos équipes : découvrez ce que nous construisons pour le monde.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section vt">
+  <div class="container">
+    <div class="vt-player" id="vtPlayer">
+      <div class="vt-stage" id="vtStage">
+        <canvas id="vtCanvas" width="1280" height="720" aria-label="Vidéo"></canvas>
+        <video id="vtVideo" playsinline controls preload="metadata" hidden></video>
+        <div class="vt-yt" id="vtYt" hidden></div>
+        <button type="button" class="vt-big" id="vtBig" data-i18n-attr="aria-label:vt.play" aria-label="Lire la vidéo"><i class="fa-solid fa-play"></i></button>
+        <div class="vt-ctrl" id="vtCtrl">
+          <button type="button" id="vtPlay" data-i18n-attr="aria-label:vt.play" aria-label="Lire la vidéo"><i class="fa-solid fa-play"></i></button>
+          <input type="range" id="vtSeek" min="0" max="1000" value="0" data-i18n-attr="aria-label:vt.seek" aria-label="Position dans la vidéo">
+          <span class="vt-time" id="vtTime">0:00 / 0:00</span>
+          <button type="button" id="vtSound" data-i18n-attr="aria-label:vt.sound" aria-label="Activer le son"><i class="fa-solid fa-volume-xmark"></i></button>
+          <button type="button" id="vtFull" data-i18n-attr="aria-label:vt.full" aria-label="Plein écran"><i class="fa-solid fa-expand"></i></button>
+        </div>
+      </div>
+      <div class="vt-info">
+        <div>
+          <span class="vt-cat" id="vtCat"></span>
+          <h2 id="vtTitle">—</h2>
+          <p id="vtDesc"></p>
+        </div>
+        <div class="vt-actions">
+          <button type="button" class="btn btn--outline-blue btn--sm" id="vtShare"><i class="fa-solid fa-share-nodes"></i> <span data-i18n="vt.share">Partager</span></button>
+          <a href="contact.html#formulaire" class="btn btn--green btn--sm"><i class="fa-solid fa-file-invoice"></i> <span data-i18n="nav.quote">Demande de devis</span></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="vt-filters" id="vtFilters" role="tablist" data-i18n-attr="aria-label:vt.filters" aria-label="Catégories"></div>
+    <div class="vt-grid" id="vtGrid" aria-live="polite"></div>
+  </div>
+</section>
+</main>
+
+<!--@FOOTER-->
+<script src="assets/js/config.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/main.js"></script>
+<script type="module" src="assets/js/vitrine.js"></script>
+</body>
+</html>
