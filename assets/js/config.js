@@ -13,7 +13,7 @@ window.ACCEEP_CONFIG = {
   // Moyens de connexion : passer à true une fois le fournisseur activé dans
   // Supabase > Authentication > Sign In / Providers.
   auth: {
-    google: false,   // nécessite un identifiant OAuth Google Cloud
+    google: true,    // nécessite un identifiant OAuth Google Cloud
     apple: false,    // nécessite un compte Apple Developer
     phone: false     // nécessite un fournisseur SMS (Twilio, MessageBird, Vonage…)
   }
