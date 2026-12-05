@@ -192,3 +192,6 @@ begin
 end $$;
 revoke all on function public.envoyer_newsletter(uuid, boolean) from public, anon;
 grant execute on function public.envoyer_newsletter(uuid, boolean) to authenticated;
+
+-- Rendre les nouvelles fonctions visibles immédiatement par le site
+notify pgrst, 'reload schema';
