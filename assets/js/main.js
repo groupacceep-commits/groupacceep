@@ -1,45 +1,76 @@
 /* =========================================================
-   ACCEEP Group – Interactions du site
+   ACCEEP Group – Interactions du site (bilingue FR / EN)
    ========================================================= */
 (function () {
   "use strict";
 
   const $ = (s, ctx = document) => ctx.querySelector(s);
   const $$ = (s, ctx = document) => [...ctx.querySelectorAll(s)];
+  const I18N = window.ACCEEP_I18N;
+  const LANGS = ["fr", "en"];
+  let lang = "fr";
+  const T = () => I18N.js[lang];
 
-  /* ---------- Données des activités ---------- */
-  const ACTIVITES = {
-    solaire: {
-      titre: "Énergie solaire", icon: "fa-solid fa-solar-panel", color: "var(--orange)",
-      desc: "ACCEEP Group conçoit et installe des systèmes photovoltaïques à toutes les échelles, du système domestique aux fermes solaires de grande puissance.",
-      skills: ["Étude de site et dimensionnement", "Systèmes solaires résidentiels et kits autonomes", "Installations pour entreprises et collectivités", "Fermes solaires de grande puissance", "Panneaux ACCEEP 450 W et onduleurs hybrides", "Installation, mise en service et maintenance"],
-      jobs: ["Particuliers", "Entreprises", "Collectivités", "États et opérateurs"],
-      duree: "Du foyer à la centrale solaire", diplome: "Projets menés avec les acteurs locaux"
-    },
-    irrigation: {
-      titre: "Irrigation durable", icon: "fa-solid fa-droplet", color: "var(--blue)",
-      desc: "L'eau au bon moment, grâce au soleil : ACCEEP Group installe des systèmes de pompage et d'irrigation solaires qui fonctionnent sans carburant et sans réseau électrique.",
-      skills: ["Étude des besoins en eau et du site", "Pompage solaire (forage, puits, rivière)", "Réseaux d'irrigation goutte-à-goutte et aspersion", "Stockage de l'eau", "Maintenance des installations"],
-      jobs: ["Agriculteurs", "Coopératives", "Maraîchers", "Collectivités"],
-      duree: "Sans carburant, sans réseau", diplome: "Formation des utilisateurs incluse"
-    },
-    agricole: {
-      titre: "Solutions agricoles", icon: "fa-solid fa-seedling", color: "var(--green)",
-      desc: "Cultiver avec la force du soleil : nous apportons l'énergie, l'eau et les équipements qui rendent les exploitations plus productives et plus durables.",
-      skills: ["Électrification solaire des exploitations", "Conservation et transformation des récoltes", "Équipements agricoles alimentés au solaire", "Accompagnement technique des producteurs"],
-      jobs: ["Exploitations agricoles", "Coopératives", "Agro-industries", "Projets de développement"],
-      duree: "Solutions sur mesure", diplome: "Avec les acteurs locaux"
-    },
-    conseil: {
-      titre: "Conseil & formation", icon: "fa-solid fa-graduation-cap", color: "var(--navy)",
-      desc: "Un partenaire à chaque étape : de l'étude de faisabilité à la formation de vos équipes, ACCEEP Group vous aide à réussir votre transition énergétique.",
-      skills: ["Études de faisabilité et dimensionnement", "Accompagnement de projets énergétiques", "Formation à l'installation et à la maintenance", "Conseil en efficacité énergétique"],
-      jobs: ["Entreprises", "Collectivités", "ONG", "Techniciens"],
-      duree: "Accompagnement de A à Z", diplome: "Formation pratique sur site"
-    }
-  };
+  /* =========================================================
+     1. Traduction
+     ========================================================= */
+  // Le français est dans le HTML : on le mémorise avant la première traduction.
+  const textEls = $$("[data-i18n]");
+  textEls.forEach(el => { el.dataset.fr = el.innerHTML; });
+  const attrEls = $$("[data-i18n-attr]");
+  const parseAttrs = el => el.dataset.i18nAttr.split(";").map(p => p.split(":").map(s => s.trim()));
+  const frAttrs = new WeakMap(); // élément -> { attribut: valeur française }
+  attrEls.forEach(el => {
+    const store = {};
+    parseAttrs(el).forEach(([attr]) => { store[attr] = el.getAttribute(attr) || ""; });
+    frAttrs.set(el, store);
+  });
 
-  /* ---------- En-tête ---------- */
+  function applyLang(next) {
+    lang = LANGS.includes(next) ? next : "fr";
+    const dict = I18N.en;
+    textEls.forEach(el => {
+      const key = el.dataset.i18n;
+      el.innerHTML = lang === "fr" ? el.dataset.fr : (dict[key] ?? el.dataset.fr);
+    });
+    attrEls.forEach(el => parseAttrs(el).forEach(([attr, key]) => {
+      const fr = frAttrs.get(el)[attr];
+      el.setAttribute(attr, lang === "fr" ? fr : (dict[key] ?? fr));
+    }));
+    document.title = lang === "fr" ? $("title").dataset.fr : dict["meta.title"];
+    document.documentElement.lang = lang;
+    $$(".lang-switch button").forEach(b => {
+      const on = b.dataset.lang === lang;
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-pressed", String(on));
+    });
+    try { localStorage.setItem("acceep-lang", lang); } catch (e) { /* stockage indisponible */ }
+    try {
+      const url = new URL(location.href);
+      url.searchParams.set("lang", lang);
+      history.replaceState(null, "", url);
+    } catch (e) { /* ex. fichier ouvert en local : l'URL reste inchangée */ }
+
+    renderSlide(false);
+    dots.forEach((d, i) => d.setAttribute("aria-label", `${T().slideAria} ${i + 1}`));
+    if (!modal.hidden && currentService) fillModal(currentService);
+    refreshErrors();
+    success.hidden = true;
+    setMap($(".loc__tab.is-active"));
+  }
+
+  function initialLang() {
+    const fromUrl = new URLSearchParams(location.search).get("lang");
+    if (LANGS.includes(fromUrl)) return fromUrl;
+    try { const saved = localStorage.getItem("acceep-lang"); if (LANGS.includes(saved)) return saved; } catch (e) { /* */ }
+    return (navigator.language || "fr").toLowerCase().startsWith("en") ? "en" : "fr";
+  }
+
+  $$(".lang-switch button").forEach(b => b.addEventListener("click", () => applyLang(b.dataset.lang)));
+
+  /* =========================================================
+     2. En-tête, menu mobile, lien actif
+     ========================================================= */
   const header = $("#header");
   const toTop = $("#toTop");
   const onScroll = () => {
@@ -51,7 +82,6 @@
   onScroll();
   toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 
-  /* Menu mobile */
   const burger = $("#burger");
   const nav = $("#nav");
   const closeNav = () => {
@@ -68,7 +98,6 @@
   });
   $$("a", nav).forEach(a => a.addEventListener("click", closeNav));
 
-  /* Lien actif selon la section visible */
   const links = $$(".nav__link");
   const sections = links.map(l => $(l.getAttribute("href"))).filter(Boolean);
   const spy = new IntersectionObserver(entries => {
@@ -79,122 +108,155 @@
   }, { rootMargin: "-45% 0px -50% 0px" });
   sections.forEach(s => spy.observe(s));
 
-  /* ---------- Recherche ---------- */
+  /* =========================================================
+     3. Recherche
+     ========================================================= */
   const searchBar = $("#searchBar");
   const searchInput = $("#searchInput");
   $("#searchBtn").addEventListener("click", () => {
     searchBar.classList.toggle("is-open");
     if (searchBar.classList.contains("is-open")) setTimeout(() => searchInput.focus(), 250);
   });
+  const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  const highlight = el => { el.classList.remove("is-highlight"); void el.offsetWidth; el.classList.add("is-highlight"); };
   $("#searchForm").addEventListener("submit", e => {
     e.preventDefault();
     const q = searchInput.value.trim();
     if (!q) return;
-    const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
-    const target = $$(".card, .office, .equip, .gallery figure, .faq__item, .contact-card")
+    const target = $$(".domain, .process__step, .kids, .clean, .future, .way__item, .machine, .equip, .industry, .gallery figure, .faq__item, .loc__tab")
       .find(el => norm(el.textContent).includes(norm(q)));
     if (target) {
       target.scrollIntoView({ behavior: "smooth", block: "center" });
       if (target.matches("details")) target.open = true;
-      target.classList.remove("is-highlight");
-      void target.offsetWidth;
-      target.classList.add("is-highlight");
+      if (target.matches(".loc__tab")) target.click();
+      highlight(target);
       searchBar.classList.remove("is-open");
     } else {
       searchInput.value = "";
-      searchInput.placeholder = `Aucun résultat pour « ${q} »`;
+      searchInput.placeholder = T().noResult(q);
     }
   });
 
-  /* ---------- Slider héro ---------- */
-  const SLIDES = [
-    { title: "Cultiver avec <span>la force du soleil</span>", text: "Des solutions solaires et agricoles durables pour un avenir meilleur, aux États-Unis, en RDC et au Togo." },
-    { title: "ACCEEP Brings <span>Clean Energy Technology to You</span>", text: "Panneaux photovoltaïques ACCEEP 450 W, onduleurs hybrides : des équipements fiables, installés par nos équipes." },
-    { title: "Électricité propre <span>sans délai</span>", text: "Installation, maintenance, conseil et formation : un partenaire local à vos côtés à chaque étape." }
-  ];
-  const slides = $$(".hero__slide");
+  /* =========================================================
+     4. Héro (diaporama)
+     ========================================================= */
+  const slides = $$(".hero2__slide");
   const dotsWrap = $("#heroDots");
-  const heroTitle = $("#heroTitle");
-  const heroText = $("#heroText");
+  const heroEyebrow = $("#heroEyebrow"), heroTitle = $("#heroTitle"), heroText = $("#heroText");
   let current = 0, timer;
-
   slides.forEach((_, i) => {
     const b = document.createElement("button");
-    b.setAttribute("aria-label", `Diapositive ${i + 1}`);
+    b.type = "button";
     b.addEventListener("click", () => { goTo(i); restart(); });
     dotsWrap.appendChild(b);
   });
   const dots = $$("button", dotsWrap);
 
+  function renderSlide(animate = true) {
+    const s = T().slides[current];
+    heroEyebrow.textContent = s.eyebrow;
+    heroTitle.innerHTML = s.title;
+    heroText.textContent = s.text;
+    if (animate) [heroEyebrow, heroTitle, heroText].forEach(el => { el.classList.remove("hero2__fade"); void el.offsetWidth; el.classList.add("hero2__fade"); });
+  }
   function goTo(i) {
     current = (i + slides.length) % slides.length;
     slides.forEach((s, k) => s.classList.toggle("is-active", k === current));
     dots.forEach((d, k) => d.classList.toggle("is-active", k === current));
-    heroTitle.innerHTML = SLIDES[current].title;
-    heroText.textContent = SLIDES[current].text;
-    [heroTitle, heroText].forEach(el => { el.classList.remove("hero__fade"); void el.offsetWidth; el.classList.add("hero__fade"); });
+    renderSlide();
   }
-  const restart = () => { clearInterval(timer); timer = setInterval(() => goTo(current + 1), 6000); };
+  const restart = () => { clearInterval(timer); timer = setInterval(() => goTo(current + 1), 7000); };
   $("#prevSlide").addEventListener("click", () => { goTo(current - 1); restart(); });
   $("#nextSlide").addEventListener("click", () => { goTo(current + 1); restart(); });
   dots[0].classList.add("is-active");
   restart();
 
-  /* ---------- Modale activité ---------- */
+  /* =========================================================
+     5. Fenêtre de détail des services
+     ========================================================= */
+  const SERVICE_STYLE = {
+    solaire: { icon: "fa-solid fa-solar-panel", color: "var(--orange)", img: "assets/img/ferme-solaire.jpg" },
+    eolien: { icon: "fa-solid fa-wind", color: "var(--blue)", img: "assets/img/parc-eolien.jpg" },
+    industrie: { icon: "fa-solid fa-industry", color: "var(--navy)", img: "assets/img/decoupe-laser.jpg" },
+    ingenierie: { icon: "fa-solid fa-compass-drafting", color: "var(--blue)", img: "assets/img/ingenieur-conception.jpg" },
+    agricole: { icon: "fa-solid fa-seedling", color: "var(--green)", img: "assets/img/solaire-eolien.jpg" },
+    enfance: { icon: "fa-solid fa-children", color: "var(--orange)", img: "assets/img/equipe-experts.jpg" }
+  };
   const modal = $("#modal");
-  let lastFocus;
-  function openModal(id) {
-    const f = ACTIVITES[id];
-    if (!f) return;
-    lastFocus = document.activeElement;
-    modal.style.setProperty("--mc", f.color);
-    $("#modalIcon").className = f.icon;
+  let lastFocus, currentService = null;
+  const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  function fillModal(id) {
+    const f = T().services[id], st = SERVICE_STYLE[id];
+    modal.style.setProperty("--mc", st.color);
+    $("#modalIcon").className = st.icon;
+    $("#modalImg").src = st.img;
+    $("#modalMedia").hidden = !st.img;
     $("#modalTitle").textContent = f.titre;
     $("#modalDesc").textContent = f.desc;
-    $("#modalSkills").innerHTML = f.skills.map(s => `<li>${s}</li>`).join("");
-    $("#modalJobs").innerHTML = f.jobs.map(s => `<li>${s}</li>`).join("");
-    $("#modalDuree").textContent = f.duree;
-    $("#modalDiplome").textContent = f.diplome;
-    $("#modalCta").dataset.activite = id;
+    $("#modalSkills").innerHTML = f.skills.map(s => `<li>${esc(s)}</li>`).join("");
+    $("#modalJobs").innerHTML = f.jobs.map(s => `<li>${esc(s)}</li>`).join("");
+    $("#modalDuree").textContent = f.meta1;
+    $("#modalDiplome").textContent = f.meta2;
+    $("#modalCta").dataset.service = id;
+  }
+  function openModal(id) {
+    if (!T().services[id]) return;
+    lastFocus = document.activeElement;
+    currentService = id;
+    fillModal(id);
     modal.hidden = false;
     document.body.style.overflow = "hidden";
     $(".modal__close", modal).focus();
   }
   function closeModal() {
     modal.hidden = true;
+    currentService = null;
     document.body.style.overflow = "";
     if (lastFocus) lastFocus.focus();
   }
-  $$("[data-open]").forEach(b => b.addEventListener("click", () => openModal(b.dataset.open)));
+  $$("[data-open]").forEach(b => {
+    b.addEventListener("click", () => openModal(b.dataset.open));
+    if (b.getAttribute("role") === "button") b.addEventListener("keydown", e => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openModal(b.dataset.open); }
+    });
+  });
   $$("[data-close]", modal).forEach(el => el.addEventListener("click", closeModal));
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !modal.hidden) closeModal(); });
 
-  /* Pré-sélection du domaine dans le formulaire */
-  const selectDomaine = $("#filiere");
-  $("#modalCta").addEventListener("click", e => { selectDomaine.value = e.currentTarget.dataset.activite; });
-  $$(".dropdown [data-activite]").forEach(a => a.addEventListener("click", () => {
-    const card = $(`.card[data-id="${a.dataset.activite}"]`);
-    if (card) setTimeout(() => { card.classList.remove("is-highlight"); void card.offsetWidth; card.classList.add("is-highlight"); }, 400);
+  const selectService = $("#filiere");
+  $("#modalCta").addEventListener("click", e => { selectService.value = e.currentTarget.dataset.service; });
+  $$("[data-join]").forEach(a => a.addEventListener("click", () => { selectService.value = "membre"; }));
+  $$(".mega [data-activite]").forEach(a => a.addEventListener("click", () => {
+    const tile = $(`.domain[data-open="${a.dataset.activite}"]`);
+    if (tile) setTimeout(() => highlight(tile), 400);
   }));
 
-  /* ---------- Formulaire de demande ---------- */
+  /* =========================================================
+     6. Formulaire de demande
+     ========================================================= */
   const form = $("#signupForm");
   const success = $("#formSuccess");
   const rules = {
-    nom: v => v.trim().length >= 2 || "Veuillez indiquer votre nom.",
-    prenom: v => v.trim().length >= 2 || "Veuillez indiquer votre prénom.",
-    tel: v => /^\+?[\d\s.-]{8,}$/.test(v.trim()) || "Numéro de téléphone invalide.",
-    email: v => !v.trim() || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) || "Adresse e-mail invalide.",
-    filiere: v => !!v || "Veuillez choisir un service.",
-    niveau: v => !!v || "Veuillez choisir votre pays."
+    nom: v => v.trim().length >= 2,
+    prenom: v => v.trim().length >= 2,
+    tel: v => /^\+?[\d\s.()-]{8,}$/.test(v.trim()),
+    email: v => !v.trim() || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()),
+    filiere: v => !!v,
+    niveau: v => !!v
   };
   function validateField(name) {
     const input = form.elements[name];
-    const res = rules[name](input.value);
+    const ok = rules[name](input.value);
     const field = input.closest(".field");
-    field.classList.toggle("is-invalid", res !== true);
-    $("small", field).textContent = res === true ? "" : res;
-    return res === true;
+    field.classList.toggle("is-invalid", !ok);
+    $("small", field).textContent = ok ? "" : T().err[name];
+    return ok;
+  }
+  function refreshErrors() {
+    Object.keys(rules).forEach(n => { if (form.elements[n].closest(".field").classList.contains("is-invalid")) validateField(n); });
+    const ce = $("#consentErr");
+    if (ce.textContent) ce.textContent = T().err.consent;
   }
   Object.keys(rules).forEach(n => {
     form.elements[n].addEventListener("blur", () => validateField(n));
@@ -206,20 +268,41 @@
     e.preventDefault();
     const ok = Object.keys(rules).map(validateField).every(Boolean);
     const consent = $("#consent").checked;
-    $("#consentErr").textContent = consent ? "" : "Veuillez cocher cette case pour continuer.";
+    $("#consentErr").textContent = consent ? "" : T().err.consent;
     if (!ok || !consent) {
       const first = $(".is-invalid input, .is-invalid select", form);
       if (first) first.focus();
       return;
     }
     const prenom = form.elements.prenom.value.trim();
-    const dom = ACTIVITES[form.elements.filiere.value].titre;
-    $("span", success).textContent = `Merci ${prenom} ! Votre demande « ${dom} » a bien été enregistrée. Nous vous recontactons très vite.`;
+    const v = form.elements.filiere.value;
+    const label = T().services[v] ? T().services[v].titre : T().requestTypes[v];
+    $("span", success).textContent = T().success(prenom, label);
     success.hidden = false;
     form.reset();
   });
 
-  /* ---------- Compteurs ---------- */
+  /* =========================================================
+     7. Localisation (onglets + carte)
+     ========================================================= */
+  const mapFrame = $("#mapFrame");
+  function setMap(tab) {
+    if (!tab) return;
+    const src = `https://maps.google.com/maps?q=${encodeURIComponent(tab.dataset.map)}&z=15&hl=${lang}&output=embed`;
+    if (mapFrame.getAttribute("src") !== src) mapFrame.setAttribute("src", src);
+  }
+  $$(".loc__tab").forEach(tab => {
+    const select = () => {
+      $$(".loc__tab").forEach(t => { t.classList.toggle("is-active", t === tab); t.setAttribute("aria-selected", String(t === tab)); });
+      setMap(tab);
+    };
+    tab.addEventListener("click", e => { if (!e.target.closest("a")) select(); });
+    tab.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(); } });
+  });
+
+  /* =========================================================
+     8. Compteurs et apparitions au défilement
+     ========================================================= */
   const counters = new IntersectionObserver(entries => {
     entries.forEach(e => {
       if (!e.isIntersecting) return;
@@ -236,8 +319,7 @@
   }, { threshold: .5 });
   $$("[data-count]").forEach(el => counters.observe(el));
 
-  /* ---------- Apparition au défilement ---------- */
-  const revealEls = $$(".section__head, .card, .about, .news, .stat, .equip__img, .gallery figure, .signup__info, .form, .faq__item, .contact-card");
+  const revealEls = $$(".section__head, .domain, .process__step, .kids__photo, .clean__img, .future__box, .about2, .way__item, .stat, .equip__img, .industry__media, .machine, .gallery figure, .signup__info, .form, .faq__item, .loc__tab, .loc__map");
   revealEls.forEach(el => el.classList.add("reveal"));
   const revealer = new IntersectionObserver(entries => {
     entries.forEach(e => {
@@ -251,4 +333,7 @@
   revealEls.forEach((el, i) => { el.style.transitionDelay = (i % 4) * 80 + "ms"; revealer.observe(el); });
 
   $("#year").textContent = new Date().getFullYear();
+
+  /* Langue initiale (URL ?lang=, choix mémorisé, puis langue du navigateur) */
+  applyLang(initialLang());
 })();

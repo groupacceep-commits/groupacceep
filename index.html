@@ -3,227 +3,329 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ACCEEP Group – Un avenir plus vert, plus propre et plus sain pour tous</title>
-  <meta name="description" content="ACCEEP Group (American Consortium for Clean Electrical Energy Production) : énergie solaire, irrigation durable, solutions agricoles, conseil et formation. Bureaux à Fremont (USA), Lubumbashi (RDC) et Lomé (Togo).">
+  <title data-i18n="meta.title">ACCEEP Group – Énergie solaire, agriculture durable et industrie de pointe</title>
+  <meta name="description" data-i18n-attr="content:meta.desc" content="ACCEEP Group (American Consortium for Clean Electrical Energy Production) : énergie solaire, irrigation durable, solutions agricoles et technologies de fabrication avancée pour les marchés émergents, avec une priorité pour l'Afrique.">
   <link rel="icon" type="image/png" href="assets/img/logo-acceep-80.png">
+  <link rel="alternate" hreflang="fr" href="?lang=fr">
+  <link rel="alternate" hreflang="en" href="?lang=en">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/sections.css">
+  <link rel="stylesheet" href="assets/css/engineering.css">
 </head>
 <body>
 
 <!-- ============ EN-TÊTE ============ -->
 <header class="header" id="header">
   <div class="container header__inner">
-    <a href="#accueil" class="brand" aria-label="ACCEEP Group – Accueil">
+    <a href="#accueil" class="brand" data-i18n-attr="aria-label:nav.homeAria" aria-label="ACCEEP Group – Accueil">
       <img src="assets/img/logo-acceep-300.png" alt="Logo ACCEEP Group" class="brand__logo">
-      <span class="brand__name"><b>ACCEEP-<span>GROUP</span></b><small>Un avenir plus vert, plus propre et plus sain pour tous</small></span>
+      <span class="brand__name"><b>ACCEEP-<span>GROUP</span></b><small data-i18n="brand.slogan">Un avenir plus vert, plus propre et plus sain pour tous</small></span>
     </a>
 
-    <nav class="nav" id="nav" aria-label="Navigation principale">
+    <nav class="nav" id="nav" data-i18n-attr="aria-label:nav.aria" aria-label="Navigation principale">
       <ul class="nav__list">
-        <li><a href="#accueil" class="nav__link active">Accueil</a></li>
-        <li><a href="#apropos" class="nav__link">À propos</a></li>
+        <li><a href="#accueil" class="nav__link active" data-i18n="nav.home">Accueil</a></li>
         <li class="has-dropdown">
-          <a href="#services" class="nav__link">Nos services <i class="fa-solid fa-chevron-down"></i></a>
+          <a href="#apropos" class="nav__link"><span data-i18n="nav.about">À propos</span> <i class="fa-solid fa-chevron-down"></i></a>
           <ul class="dropdown">
-            <li><a href="#services" data-activite="solaire"><i class="fa-solid fa-solar-panel"></i> Énergie solaire</a></li>
-            <li><a href="#services" data-activite="irrigation"><i class="fa-solid fa-droplet"></i> Irrigation durable</a></li>
-            <li><a href="#services" data-activite="agricole"><i class="fa-solid fa-seedling"></i> Solutions agricoles</a></li>
-            <li><a href="#services" data-activite="conseil"><i class="fa-solid fa-graduation-cap"></i> Conseil &amp; formation</a></li>
+            <li><a href="#apropos"><i class="fa-solid fa-building"></i> <span data-i18n="nav.who">Qui sommes-nous</span></a></li>
+            <li><a href="#mission"><i class="fa-solid fa-bullseye"></i> <span data-i18n="nav.mission">Notre mission</span></a></li>
+            <li><a href="#approche"><i class="fa-solid fa-star"></i> <span data-i18n="nav.way">L'approche ACCEEP</span></a></li>
+            <li><a href="#methode"><i class="fa-solid fa-diagram-project"></i> <span data-i18n="nav.method">Notre méthode d'ingénierie</span></a></li>
+            <li><a href="#localisation"><i class="fa-solid fa-earth-africa"></i> <span data-i18n="nav.offices">Nos implantations</span></a></li>
+            <li><a href="#faq"><i class="fa-regular fa-circle-question"></i> <span data-i18n="nav.faq">Questions fréquentes</span></a></li>
           </ul>
         </li>
-        <li><a href="#equipements" class="nav__link">Équipements</a></li>
-        <li><a href="#devis" class="nav__link">Devis</a></li>
-        <li><a href="#contact" class="nav__link">Contact</a></li>
+        <li class="has-dropdown has-mega">
+          <a href="#services" class="nav__link"><span data-i18n="nav.solutions">Solutions</span> <i class="fa-solid fa-chevron-down"></i></a>
+          <div class="mega">
+            <a href="#services" class="mega__item" data-activite="solaire"><span class="mega__img"><img src="assets/img/ferme-solaire.jpg" alt="" loading="lazy"></span><span class="mega__body"><strong><i class="fa-solid fa-solar-panel"></i> <span data-i18n="svc.solar">Systèmes solaires</span></strong><small data-i18n="mega.solar">Du toit d'une maison aux centrales qui alimentent une ville.</small></span></a>
+            <a href="#services" class="mega__item" data-activite="eolien"><span class="mega__img"><img src="assets/img/parc-eolien.jpg" alt="" loading="lazy"></span><span class="mega__body"><strong><i class="fa-solid fa-wind"></i> <span data-i18n="svc.wind">Systèmes éoliens</span></strong><small data-i18n="mega.wind">Éoliennes et parcs éoliens jusqu'à 500 MW.</small></span></a>
+            <a href="#services" class="mega__item" data-activite="industrie"><span class="mega__img"><img src="assets/img/decoupe-laser.jpg" alt="" loading="lazy"></span><span class="mega__body"><strong><i class="fa-solid fa-industry"></i> <span data-i18n="svc.manuf">Fabrication avancée</span></strong><small data-i18n="mega.manuf">Machines CNC, usinage et fabrication hybride.</small></span></a>
+            <a href="#services" class="mega__item" data-activite="ingenierie"><span class="mega__img"><img src="assets/img/ingenieur-conception.jpg" alt="" loading="lazy"></span><span class="mega__body"><strong><i class="fa-solid fa-compass-drafting"></i> <span data-i18n="svc.eng">Ingénierie &amp; conception</span></strong><small data-i18n="mega.eng">Études, conception, dimensionnement et suivi de projets.</small></span></a>
+            <a href="#services" class="mega__item" data-activite="agricole"><span class="mega__img"><img src="assets/img/solaire-eolien.jpg" alt="" loading="lazy"></span><span class="mega__body"><strong><i class="fa-solid fa-seedling"></i> <span data-i18n="svc.agri">Agriculture &amp; irrigation</span></strong><small data-i18n="mega.agri">Pompage solaire et solutions agricoles durables.</small></span></a>
+            <a href="#enfance" class="mega__item"><span class="mega__img"><img src="assets/img/menu-enfance.jpg" alt="" loading="lazy"></span><span class="mega__body"><strong><i class="fa-solid fa-children"></i> <span data-i18n="svc.kids">Développement de l'enfant</span></strong><small data-i18n="mega.kids">Programmes éducatifs et formation des enseignants.</small></span></a>
+            <div class="mega__foot"><span data-i18n="mega.foot">Un projet ? Nos ingénieurs vous répondent.</span><a href="#devis"><span data-i18n="cta.quote">Demander un devis</span> <i class="fa-solid fa-arrow-right"></i></a></div>
+          </div>
+        </li>
+        <li class="has-dropdown has-mega">
+          <a href="#industrie" class="nav__link"><span data-i18n="nav.industry">Industrie</span> <i class="fa-solid fa-chevron-down"></i></a>
+          <div class="mega mega--3">
+            <a href="#industrie" class="mega__item"><span class="mega__img"><img src="assets/img/usinage-precision.jpg" alt="" loading="lazy"></span><span class="mega__body"><strong><i class="fa-solid fa-industry"></i> <span data-i18n="nav.manufacturing">Fabrication de pointe</span></strong><small data-i18n="mega.ind1">Les meilleures technologies de fabrication au monde.</small></span></a>
+            <a href="#machines" class="mega__item"><span class="mega__img"><img src="assets/img/machine-cm2816.jpg" alt="" loading="lazy"></span><span class="mega__body"><strong><i class="fa-solid fa-gears"></i> <span data-i18n="nav.machines">Nos machines</span></strong><small data-i18n="mega.ind2">Centres d'usinage, tours CNC, fabrication hybride.</small></span></a>
+            <a href="#equipements" class="mega__item"><span class="mega__img"><img src="assets/img/equipements-panneau-onduleur.jpg" alt="" loading="lazy"></span><span class="mega__body"><strong><i class="fa-solid fa-bolt"></i> <span data-i18n="nav.equipment">Équipements ACCEEP</span></strong><small data-i18n="mega.ind3">Panneau 450 W et onduleur hybride ACCEEP.</small></span></a>
+          </div>
+        </li>
+        <li class="has-dropdown">
+          <a href="#localisation" class="nav__link"><span data-i18n="nav.contact">Contact</span> <i class="fa-solid fa-chevron-down"></i></a>
+          <ul class="dropdown">
+            <li><a href="#devis"><i class="fa-solid fa-file-invoice"></i> <span data-i18n="nav.quote">Demande de devis</span></a></li>
+            <li><a href="#rejoindre"><i class="fa-solid fa-handshake"></i> <span data-i18n="nav.join">Rejoindre le consortium</span></a></li>
+            <li><a href="#localisation"><i class="fa-solid fa-location-dot"></i> <span data-i18n="nav.location">Localisation</span></a></li>
+          </ul>
+        </li>
       </ul>
     </nav>
 
     <div class="header__actions">
-      <button class="icon-btn" id="searchBtn" aria-label="Rechercher"><i class="fa-solid fa-magnifying-glass"></i></button>
-      <a href="#devis" class="btn btn--green btn--sm"><i class="fa-solid fa-bolt"></i> Demander un devis</a>
-      <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      <div class="lang-switch" role="group" aria-label="Langue / Language">
+        <button type="button" data-lang="fr" class="is-active" aria-pressed="true">FR</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <button class="icon-btn" id="searchBtn" data-i18n-attr="aria-label:search.aria" aria-label="Rechercher"><i class="fa-solid fa-magnifying-glass"></i></button>
+      <a href="#devis" class="btn btn--green btn--sm"><i class="fa-solid fa-bolt"></i> <span class="lbl" data-i18n="cta.quoteShort">Devis</span></a>
+      <button class="burger" id="burger" data-i18n-attr="aria-label:nav.menu" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
   </div>
   <div class="search-bar" id="searchBar">
     <div class="container">
       <form id="searchForm" class="search-bar__form">
         <i class="fa-solid fa-magnifying-glass"></i>
-        <input type="search" id="searchInput" placeholder="Rechercher un service, un bureau…" aria-label="Rechercher">
-        <button type="submit" class="btn btn--blue btn--sm">Rechercher</button>
+        <input type="search" id="searchInput" data-i18n-attr="placeholder:search.ph;aria-label:search.aria" placeholder="Rechercher un service, une machine, un bureau…" aria-label="Rechercher">
+        <button type="submit" class="btn btn--blue btn--sm" data-i18n="search.btn">Rechercher</button>
       </form>
     </div>
   </div>
 </header>
 
 <main>
-<!-- ============ HÉRO / SLIDER ============ -->
-<section class="hero" id="accueil">
-  <div class="hero__slides">
-    <div class="hero__slide is-active" style="background-image:url('assets/img/solaire-eolien.jpg')"></div>
-    <div class="hero__slide" style="background-image:url('assets/img/equipements-panneau-onduleur.jpg')"></div>
-    <div class="hero__slide" style="background-image:url('assets/img/equipements-terrain.jpg')"></div>
-  </div>
-  <div class="hero__overlay"></div>
-
-  <div class="container hero__content">
-    <p class="hero__eyebrow">American Consortium for Clean Electrical Energy Production</p>
-    <h1 class="hero__title" id="heroTitle">Cultiver avec <span>la force du soleil</span></h1>
-    <p class="hero__text" id="heroText">Des solutions solaires et agricoles durables pour un avenir meilleur, aux États-Unis, en RDC et au Togo.</p>
-    <div class="hero__cta">
-      <a href="#services" class="btn btn--green"><i class="fa-solid fa-solar-panel"></i> Découvrir nos services</a>
-      <a href="#devis" class="btn btn--outline-light"><i class="fa-regular fa-pen-to-square"></i> Demander un devis</a>
+<!-- ============ HÉRO ============ -->
+<section class="hero2" id="accueil">
+  <div class="hero2__text">
+    <div class="hero2__inner">
+      <p class="hero2__eyebrow" id="heroEyebrow">Systèmes d'énergie solaire</p>
+      <h1 class="hero2__title" id="heroTitle">Une énergie solaire <span>à la mesure de tous</span></h1>
+      <p class="hero2__lead" id="heroText">Qu'il s'agisse d'alimenter une maison ou une petite ville, ACCEEP possède l'expertise pour concrétiser votre projet.</p>
+      <div class="hero2__cta">
+        <a href="#services" class="btn btn--green"><i class="fa-solid fa-solar-panel"></i> <span data-i18n="hero.cta1">Découvrir nos solutions</span></a>
+        <a href="#devis" class="btn btn--outline-light"><i class="fa-regular fa-comments"></i> <span data-i18n="hero.cta2">Parler à un expert</span></a>
+      </div>
+      <div class="hero2__controls">
+        <button class="arrow" id="prevSlide" data-i18n-attr="aria-label:hero.prev" aria-label="Diapositive précédente"><i class="fa-solid fa-chevron-left"></i></button>
+        <div class="hero2__dots" id="heroDots"></div>
+        <button class="arrow" id="nextSlide" data-i18n-attr="aria-label:hero.next" aria-label="Diapositive suivante"><i class="fa-solid fa-chevron-right"></i></button>
+      </div>
     </div>
   </div>
-
-  <p class="hero__script">Un avenir plus vert,<br>plus propre et plus sain</p>
-
-  <button class="hero__arrow hero__arrow--prev" id="prevSlide" aria-label="Diapositive précédente"><i class="fa-solid fa-chevron-left"></i></button>
-  <button class="hero__arrow hero__arrow--next" id="nextSlide" aria-label="Diapositive suivante"><i class="fa-solid fa-chevron-right"></i></button>
-  <div class="hero__dots" id="heroDots"></div>
+  <div class="hero2__media" aria-hidden="true">
+    <div class="hero2__slide is-active" style="background-image:url('assets/img/solaire-technicien.jpg')"></div>
+    <div class="hero2__slide" style="background-image:url('assets/img/usinage-precision.jpg')"></div>
+    <div class="hero2__slide" style="background-image:url('assets/img/solaire-eolien.jpg')"></div>
+    <span class="hero2__sq hero2__sq--1"></span><span class="hero2__sq hero2__sq--2"></span><span class="hero2__sq hero2__sq--3"></span>
+  </div>
 </section>
 
 <!-- ============ ATOUTS ============ -->
 <section class="features">
   <div class="container features__grid">
-    <div class="feature"><i class="fa-solid fa-solar-panel c-orange"></i><div><h3>Énergie solaire</h3><p>Du foyer aux centrales</p></div></div>
-    <div class="feature"><i class="fa-solid fa-droplet c-blue"></i><div><h3>Irrigation durable</h3><p>Pompage solaire de l'eau</p></div></div>
-    <div class="feature"><i class="fa-solid fa-seedling c-green"></i><div><h3>Solutions agricoles</h3><p>Produire plus, durablement</p></div></div>
-    <div class="feature"><i class="fa-solid fa-screwdriver-wrench c-red"></i><div><h3>Installation &amp; maintenance</h3><p>Des équipes sur le terrain</p></div></div>
-    <div class="feature"><i class="fa-solid fa-graduation-cap c-orange"></i><div><h3>Conseil &amp; formation</h3><p>Accompagnement à chaque étape</p></div></div>
+    <div class="feature"><i class="fa-solid fa-solar-panel c-orange"></i><div><h3 data-i18n="svc.solar">Systèmes solaires</h3><p data-i18n="feat.solar">Du foyer à la petite ville</p></div></div>
+    <div class="feature"><i class="fa-solid fa-wind c-blue"></i><div><h3 data-i18n="svc.wind">Systèmes éoliens</h3><p data-i18n="feat.wind">Jusqu'à 500 MW</p></div></div>
+    <div class="feature"><i class="fa-solid fa-industry c-red"></i><div><h3 data-i18n="svc.manuf">Fabrication avancée</h3><p data-i18n="feat.industry">Machines CNC de pointe</p></div></div>
+    <div class="feature"><i class="fa-solid fa-compass-drafting c-green"></i><div><h3 data-i18n="svc.eng">Ingénierie &amp; conception</h3><p data-i18n="feat.eng">De l'étude à la mise en service</p></div></div>
+    <div class="feature"><i class="fa-solid fa-children c-orange"></i><div><h3 data-i18n="svc.kids">Développement de l'enfant</h3><p data-i18n="feat.kids">Corps et esprit en harmonie</p></div></div>
   </div>
 </section>
 
-<!-- ============ SERVICES ============ -->
-<section class="section" id="services">
+<!-- ============ À PROPOS ============ -->
+<section class="section" id="apropos">
+  <div class="container about2">
+    <div class="about2__media">
+      <div class="about2__photo"><img src="assets/img/solaire-eolien-ciel.jpg" data-i18n-attr="alt:about.imgAlt" alt="Ingénieur ACCEEP sur une centrale solaire" loading="lazy"></div>
+      <div class="about2__logo"><img src="assets/img/logo-acceep-300.png" alt="Logo ACCEEP Group"></div>
+    </div>
+    <div class="about2__text">
+      <span class="eyebrow eyebrow--left" data-i18n="about.eyebrow">Qui sommes-nous</span>
+      <h2 class="section__title section__title--left" data-i18n="about.title">Un consortium pour l'électricité propre</h2>
+      <p data-i18n="about.p1"><strong>ACCEEP</strong> – <em>American Consortium for Clean Electrical Energy Production</em> – fournit des solutions d'énergie verte économiques et des technologies de fabrication aux marchés émergents du monde entier, avec une attention particulière pour l'Afrique.</p>
+      <p data-i18n="about.p2">Nous réunissons des organisations publiques et privées autour d'un même objectif : réduire le déficit énergétique, développer l'agriculture et l'industrie locales, et améliorer durablement la vie des populations.</p>
+      <div class="facts">
+        <div class="fact" style="--c:var(--green)"><i class="fa-solid fa-earth-africa"></i><strong data-i18n="about.f1t">Priorité à l'Afrique</strong><span data-i18n="about.f1">Des projets dans les marchés émergents, d'abord en Afrique.</span></div>
+        <div class="fact" style="--c:var(--blue)"><i class="fa-solid fa-hand-holding-dollar"></i><strong data-i18n="about.f2t">Financement mixte</strong><span data-i18n="about.f2">Des contributions publiques et privées, en moyens et en expertise.</span></div>
+        <div class="fact" style="--c:var(--orange)"><i class="fa-solid fa-people-group"></i><strong data-i18n="about.f3t">Un consortium ouvert</strong><span data-i18n="about.f3">Nous accueillons en permanence de nouvelles organisations membres.</span></div>
+      </div>
+      <a href="#approche" class="btn btn--outline-blue btn--sm"><span data-i18n="about.cta">Découvrir l'approche ACCEEP</span> <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SOLUTIONS ÉNERGIE ============ -->
+<section class="section section--tint" id="services">
   <div class="container">
     <div class="section__head">
-      <span class="eyebrow">Nos services</span>
-      <h2 class="section__title">L'énergie propre au service de la terre</h2>
-      <p class="section__sub">De la production d'électricité solaire à l'agriculture durable, ACCEEP Group vous accompagne de l'étude à la mise en service.</p>
+      <span class="eyebrow" data-i18n="svc.eyebrow">Nos solutions</span>
+      <h2 class="section__title" data-i18n="svc.title">Six domaines d'expertise, une seule équipe d'ingénieurs</h2>
+      <p class="section__sub" data-i18n="svc.sub">De la production d'électricité propre à la fabrication industrielle et à l'éducation, ACCEEP conçoit, réalise et accompagne vos projets de bout en bout.</p>
     </div>
-
-    <div class="cards">
-      <article class="card" data-color="orange" data-id="solaire">
-        <div class="card__img"><img src="assets/img/solaire-eolien.jpg" alt="Panneaux solaires et éoliennes" loading="lazy"></div>
-        <span class="card__icon"><i class="fa-solid fa-solar-panel"></i></span>
-        <div class="card__body">
-          <h3>Énergie solaire</h3>
-          <p>Installations photovoltaïques pour maisons, entreprises et collectivités, jusqu'aux fermes solaires de grande puissance.</p>
-          <button class="card__btn" data-open="solaire">Détails <i class="fa-solid fa-arrow-right"></i></button>
-        </div>
-      </article>
-
-      <article class="card" data-color="blue" data-id="irrigation">
-        <div class="card__img card__img--illu card__img--blue">
-          <i class="fa-solid fa-droplet illu-big"></i><i class="fa-solid fa-sun illu-sm illu-sm--1"></i><i class="fa-solid fa-faucet-drip illu-sm illu-sm--2"></i>
-        </div>
-        <span class="card__icon"><i class="fa-solid fa-droplet"></i></span>
-        <div class="card__body">
-          <h3>Irrigation durable</h3>
-          <p>Pompage et irrigation alimentés par le soleil, pour arroser les cultures sans carburant ni réseau.</p>
-          <button class="card__btn" data-open="irrigation">Détails <i class="fa-solid fa-arrow-right"></i></button>
-        </div>
-      </article>
-
-      <article class="card" data-color="green" data-id="agricole">
-        <div class="card__img card__img--illu card__img--green">
-          <i class="fa-solid fa-seedling illu-big"></i><i class="fa-solid fa-wheat-awn illu-sm illu-sm--1"></i><i class="fa-solid fa-tractor illu-sm illu-sm--2"></i>
-        </div>
-        <span class="card__icon"><i class="fa-solid fa-seedling"></i></span>
-        <div class="card__body">
-          <h3>Solutions agricoles</h3>
-          <p>Énergie, eau et équipements pour des exploitations plus productives et plus respectueuses de l'environnement.</p>
-          <button class="card__btn" data-open="agricole">Détails <i class="fa-solid fa-arrow-right"></i></button>
-        </div>
-      </article>
-
-      <article class="card" data-color="red" data-id="conseil">
-        <div class="card__img card__img--illu">
-          <i class="fa-solid fa-graduation-cap illu-big"></i><i class="fa-solid fa-lightbulb illu-sm illu-sm--1"></i><i class="fa-solid fa-chart-line illu-sm illu-sm--2"></i>
-        </div>
-        <span class="card__icon"><i class="fa-solid fa-graduation-cap"></i></span>
-        <div class="card__body">
-          <h3>Conseil &amp; formation</h3>
-          <p>Études, accompagnement de projets et formation des équipes à l'installation et à la maintenance.</p>
-          <button class="card__btn" data-open="conseil">Détails <i class="fa-solid fa-arrow-right"></i></button>
-        </div>
-      </article>
+    <div class="domains">
+      <div class="domain" role="button" tabindex="0" data-open="solaire">
+        <span class="domain__body"><span class="domain__tag" data-i18n="dom.tagEnergy">Énergie</span><h3 data-i18n="svc.solar">Systèmes solaires</h3><p data-i18n="dom.solar">Des systèmes solaires pour une seule maison jusqu'aux fermes solaires de plusieurs centaines de mégawatts, ACCEEP a l'expérience et l'expertise pour exploiter dès aujourd'hui l'énergie du soleil pour vous.</p><span class="domain__more"><span data-i18n="cta.more">En savoir plus</span> <i class="fa-solid fa-arrow-right"></i></span></span>
+        <span class="domain__img"><img src="assets/img/ferme-solaire.jpg" alt="" loading="lazy"></span>
+      </div>
+      <div class="domain" role="button" tabindex="0" data-open="eolien">
+        <span class="domain__body"><span class="domain__tag" data-i18n="dom.tagEnergy">Énergie</span><h3 data-i18n="svc.wind">Systèmes éoliens</h3><p data-i18n="dom.wind">De la petite éolienne pour un site isolé aux parcs éoliens jusqu'à 500 MW : étude du gisement de vent, conception, installation et maintenance.</p><span class="domain__more"><span data-i18n="cta.more">En savoir plus</span> <i class="fa-solid fa-arrow-right"></i></span></span>
+        <span class="domain__img"><img src="assets/img/parc-eolien.jpg" alt="" loading="lazy"></span>
+      </div>
+      <div class="domain" role="button" tabindex="0" data-open="industrie">
+        <span class="domain__body"><span class="domain__tag" data-i18n="dom.tagIndustry">Industrie</span><h3 data-i18n="svc.manuf">Fabrication avancée</h3><p data-i18n="dom.manuf">Les meilleures technologies et méthodes de fabrication au monde : centres d'usinage CNC, tours, fabrication hybride et additive métal.</p><span class="domain__more"><span data-i18n="cta.more">En savoir plus</span> <i class="fa-solid fa-arrow-right"></i></span></span>
+        <span class="domain__img"><img src="assets/img/decoupe-laser.jpg" alt="" loading="lazy"></span>
+      </div>
+      <div class="domain" role="button" tabindex="0" data-open="ingenierie">
+        <span class="domain__body"><span class="domain__tag" data-i18n="dom.tagEng">Ingénierie</span><h3 data-i18n="svc.eng">Ingénierie &amp; conception</h3><p data-i18n="dom.eng">Études de faisabilité, dimensionnement, plans d'exécution, approvisionnement et gestion de projet : nos ingénieurs pilotent chaque étape.</p><span class="domain__more"><span data-i18n="cta.more">En savoir plus</span> <i class="fa-solid fa-arrow-right"></i></span></span>
+        <span class="domain__img"><img src="assets/img/ingenieur-conception.jpg" alt="" loading="lazy"></span>
+      </div>
+      <div class="domain" role="button" tabindex="0" data-open="agricole">
+        <span class="domain__body"><span class="domain__tag" data-i18n="dom.tagAgri">Agriculture</span><h3 data-i18n="svc.agri">Agriculture &amp; irrigation</h3><p data-i18n="dom.agri">Pompage et irrigation solaires, électrification des exploitations et équipements pour produire plus, sans carburant ni réseau.</p><span class="domain__more"><span data-i18n="cta.more">En savoir plus</span> <i class="fa-solid fa-arrow-right"></i></span></span>
+        <span class="domain__img"><img src="assets/img/solaire-eolien.jpg" alt="" loading="lazy"></span>
+      </div>
+      <div class="domain" role="button" tabindex="0" data-open="enfance">
+        <span class="domain__body"><span class="domain__tag" data-i18n="dom.tagEdu">Éducation</span><h3 data-i18n="svc.kids">Développement de l'enfant</h3><p data-i18n="dom.kids">Nos spécialistes favorisent le développement global du cerveau et les aptitudes de réflexion de l'enfant, par le corps et par l'esprit.</p><span class="domain__more"><span data-i18n="cta.more">En savoir plus</span> <i class="fa-solid fa-arrow-right"></i></span></span>
+        <span class="domain__img"><img src="assets/img/menu-enfance.jpg" alt="" loading="lazy"></span>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ============ À PROPOS + IMPLANTATIONS ============ -->
-<section class="section section--tint" id="apropos">
-  <div class="container about-news">
-    <div class="about">
-      <div class="about__visual">
-        <div class="about__logo-card"><img src="assets/img/logo-acceep-800.png" alt="Logo ACCEEP Group"></div>
-        <div class="about__badge"><strong>3 pays</strong><span>USA · RDC · Togo</span></div>
-      </div>
-      <div class="about__text">
-        <span class="eyebrow eyebrow--left">À propos de nous</span>
-        <h2 class="section__title section__title--left">ACCEEP Group, l'électricité propre sans délai</h2>
-        <p><strong>ACCEEP</strong> signifie <em>American Consortium for Clean Electrical Energy Production</em>. Notre mission : réduire le déficit énergétique des régions sous-équipées grâce à l'énergie solaire, et mettre cette énergie au service de l'agriculture et des populations, en travaillant avec les acteurs locaux.</p>
-        <ul class="values values--4">
-          <li><i class="fa-solid fa-leaf c-green"></i><div><strong>Écologique</strong><span>Des solutions respectueuses de l'environnement</span></div></li>
-          <li><i class="fa-solid fa-shield-halved c-blue"></i><div><strong>Fiable</strong><span>Des équipements performants et durables</span></div></li>
-          <li><i class="fa-solid fa-piggy-bank c-orange"></i><div><strong>Économique</strong><span>Des coûts énergétiques réduits sur le long terme</span></div></li>
-          <li><i class="fa-solid fa-handshake c-red"></i><div><strong>Engagé</strong><span>Un partenaire local à vos côtés à chaque étape</span></div></li>
-        </ul>
-        <a href="#contact" class="btn btn--outline-blue btn--sm">Nous contacter <i class="fa-solid fa-arrow-right"></i></a>
-      </div>
+<!-- ============ MÉTHODE D'INGÉNIERIE ============ -->
+<section class="section" id="methode">
+  <div class="container">
+    <div class="section__head">
+      <span class="eyebrow" data-i18n="proc.eyebrow">Notre méthode d'ingénierie</span>
+      <h2 class="section__title" data-i18n="proc.title">De l'étude à l'exploitation, un seul interlocuteur</h2>
+      <p class="section__sub" data-i18n="proc.sub">Chaque projet ACCEEP suit une démarche structurée en six étapes, pilotée par un chef de projet dédié.</p>
     </div>
+    <div class="process">
+      <div class="process__step" style="--c:var(--green)"><span class="process__num"><i class="fa-solid fa-magnifying-glass-chart"></i></span><h3 data-i18n="proc.t1">Étude de faisabilité</h3><p data-i18n="proc.d1">Visite du site, analyse des besoins, des ressources (soleil, vent, eau) et des contraintes.</p></div>
+      <div class="process__step" style="--c:var(--blue)"><span class="process__num"><i class="fa-solid fa-compass-drafting"></i></span><h3 data-i18n="proc.t2">Conception &amp; ingénierie</h3><p data-i18n="proc.d2">Dimensionnement, plans, schémas électriques et choix des équipements.</p></div>
+      <div class="process__step" style="--c:var(--orange)"><span class="process__num"><i class="fa-solid fa-truck-ramp-box"></i></span><h3 data-i18n="proc.t3">Approvisionnement</h3><p data-i18n="proc.d3">Équipements certifiés, logistique et acheminement jusqu'au chantier.</p></div>
+      <div class="process__step" style="--c:var(--navy)"><span class="process__num"><i class="fa-solid fa-helmet-safety"></i></span><h3 data-i18n="proc.t4">Construction &amp; installation</h3><p data-i18n="proc.d4">Travaux réalisés par des équipes qualifiées, dans le respect des normes de sécurité.</p></div>
+      <div class="process__step" style="--c:var(--green)"><span class="process__num"><i class="fa-solid fa-plug-circle-check"></i></span><h3 data-i18n="proc.t5">Mise en service</h3><p data-i18n="proc.d5">Essais, réglages, réception et formation des utilisateurs.</p></div>
+      <div class="process__step" style="--c:var(--blue)"><span class="process__num"><i class="fa-solid fa-screwdriver-wrench"></i></span><h3 data-i18n="proc.t6">Exploitation &amp; maintenance</h3><p data-i18n="proc.d6">Suivi des performances, maintenance préventive et service après-vente.</p></div>
+    </div>
+  </div>
+</section>
 
-    <aside class="news" id="bureaux">
-      <span class="eyebrow eyebrow--left eyebrow--orange">Nos implantations</span>
-      <div class="news__head">
-        <h3>Trois bureaux, une même mission</h3>
-        <a href="#contact" class="link-more">Coordonnées <i class="fa-solid fa-arrow-right"></i></a>
-      </div>
-      <ul class="offices">
-        <li class="office">
-          <span class="office__flag" aria-hidden="true"><svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#fff"/><g fill="#b22234"><rect width="60" height="3.08"/><rect y="6.15" width="60" height="3.08"/><rect y="12.3" width="60" height="3.08"/><rect y="18.46" width="60" height="3.08"/><rect y="24.6" width="60" height="3.08"/><rect y="30.77" width="60" height="3.08"/><rect y="36.92" width="60" height="3.08"/></g><rect width="26" height="21.5" fill="#3c3b6e"/></svg></span>
-          <div><h4>Fremont – États-Unis</h4><p>4009 Pestana Place Suite B, Fremont, CA 94538</p></div>
-        </li>
-        <li class="office">
-          <span class="office__flag" aria-hidden="true"><svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#007fff"/><path d="M0 40 L0 32 L48 0 L60 0 L60 8 L12 40 Z" fill="#f7d618"/><path d="M0 40 L0 36 L54 0 L60 0 L60 4 L6 40 Z" fill="#ce1021"/><polygon points="10,4 11.8,9.4 17.5,9.4 12.9,12.7 14.6,18 10,14.7 5.4,18 7.1,12.7 2.5,9.4 8.2,9.4" fill="#f7d618"/></svg></span>
-          <div><h4>Lubumbashi – RD Congo</h4><p>13053 Mamayemo, Makutano, Commune et Ville de Lubumbashi, Haut-Katanga</p></div>
-        </li>
-        <li class="office">
-          <span class="office__flag" aria-hidden="true"><svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#006a4e"/><rect y="8" width="60" height="8" fill="#ffce00"/><rect y="24" width="60" height="8" fill="#ffce00"/><rect width="24" height="24" fill="#d21034"/><polygon points="12,4.5 13.9,10 19.6,10 15,13.4 16.7,19 12,15.6 7.3,19 9,13.4 4.4,10 10.1,10" fill="#fff"/></svg></span>
-          <div><h4>Lomé – Togo</h4><p>Contournement du Boulevard de la CEDEAO</p></div>
-        </li>
+<!-- ============ L'ÉNERGIE PROPRE POUR TOUS ============ -->
+<section class="section section--tint" id="mission">
+  <div class="container clean">
+    <div class="clean__img"><img src="assets/img/ingenieurs-site.jpg" data-i18n-attr="alt:clean.alt" alt="Deux ingénieurs ACCEEP en casque de chantier devant un site industriel" loading="lazy"></div>
+    <div class="clean__text">
+      <span class="eyebrow eyebrow--left" data-i18n="clean.eyebrow">Notre mission</span>
+      <h2 class="section__title section__title--left" data-i18n="clean.title">L'énergie propre pour tous</h2>
+      <p data-i18n="clean.text">ACCEEP s'attache à lever les obstacles traditionnels au développement afin d'apporter les technologies d'énergie propre les plus avancées aux communautés qui en ont le plus besoin.</p>
+      <ul class="clean__checks">
+        <li><i class="fa-solid fa-check"></i> <span data-i18n="clean.c1">Tracez dès aujourd'hui un nouveau cap pour votre communauté.</span></li>
+        <li><i class="fa-solid fa-check"></i> <span data-i18n="clean.c2">Offrez à nos enfants un avenir meilleur et plus sain, avec ACCEEP.</span></li>
       </ul>
-    </aside>
+      <a href="#devis" class="btn btn--green"><i class="fa-regular fa-comments"></i> <span data-i18n="clean.btn">Nous contacter</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ L'APPROCHE ACCEEP ============ -->
+<section class="section" id="approche">
+  <div class="container">
+    <div class="section__head">
+      <span class="eyebrow" data-i18n="way.eyebrow">L'approche ACCEEP</span>
+      <h2 class="section__title" data-i18n="way.title">The ACCEEP Way</h2>
+      <p class="section__sub" data-i18n="way.sub">Six engagements qui guident chacun de nos projets, du premier échange à la mise en service.</p>
+    </div>
+    <div class="way">
+      <div class="way__item"><span class="way__num">01</span><i class="fa-solid fa-medal" style="background:var(--green)"></i><h3 data-i18n="way.t1">Exigence d'excellence</h3><p data-i18n="way.d1">Des équipements et des méthodes parmi les meilleurs au monde, mis en œuvre avec rigueur.</p></div>
+      <div class="way__item"><span class="way__num">02</span><i class="fa-solid fa-eye" style="background:var(--blue)"></i><h3 data-i18n="way.t2">Transparence &amp; confiance</h3><p data-i18n="way.d2">Des devis clairs, un suivi régulier et des engagements tenus.</p></div>
+      <div class="way__item"><span class="way__num">03</span><i class="fa-solid fa-clock" style="background:var(--orange)"></i><h3 data-i18n="way.t3">Respect des délais</h3><p data-i18n="way.d3">Des livrables remis à temps, pour une électricité propre sans délai.</p></div>
+      <div class="way__item"><span class="way__num">04</span><i class="fa-solid fa-people-group" style="background:var(--navy)"></i><h3 data-i18n="way.t4">Parties prenantes impliquées</h3><p data-i18n="way.d4">Communautés, autorités et partenaires associés à chaque étape du projet.</p></div>
+      <div class="way__item"><span class="way__num">05</span><i class="fa-solid fa-layer-group" style="background:var(--green)"></i><h3 data-i18n="way.t5">Expertise globale</h3><p data-i18n="way.d5">Énergie, agriculture, industrie et formation réunies dans un même consortium.</p></div>
+      <div class="way__item"><span class="way__num">06</span><i class="fa-solid fa-coins" style="background:var(--blue)"></i><h3 data-i18n="way.t6">Maîtrise des coûts</h3><p data-i18n="way.d6">Des solutions économiques, pensées pour réduire vos dépenses sur le long terme.</p></div>
+    </div>
   </div>
 </section>
 
 <!-- ============ CHIFFRES ============ -->
 <section class="stats" id="chiffres">
   <div class="container stats__grid">
-    <div class="stat"><i class="fa-solid fa-earth-africa"></i><strong data-count="3">0</strong><span>Pays d'implantation</span></div>
-    <div class="stat"><i class="fa-solid fa-layer-group"></i><strong data-count="4">0</strong><span>Domaines de services</span></div>
-    <div class="stat"><i class="fa-solid fa-solar-panel"></i><strong data-count="450" data-suffix=" W">0</strong><span>Panneau photovoltaïque ACCEEP</span></div>
-    <div class="stat"><i class="fa-solid fa-leaf"></i><strong data-count="100" data-suffix=" %">0</strong><span>Énergie propre</span></div>
+    <div class="stat"><i class="fa-solid fa-earth-africa"></i><strong data-count="3">0</strong><span data-i18n="stats.countries">Pays d'implantation</span></div>
+    <div class="stat"><i class="fa-solid fa-layer-group"></i><strong data-count="6">0</strong><span data-i18n="stats.domains">Domaines d'expertise</span></div>
+    <div class="stat"><i class="fa-solid fa-solar-panel"></i><strong data-count="450" data-suffix=" W">0</strong><span data-i18n="stats.panel">Panneau photovoltaïque ACCEEP</span></div>
+    <div class="stat"><i class="fa-solid fa-leaf"></i><strong data-count="100" data-suffix=" %">0</strong><span data-i18n="stats.clean">Énergie propre</span></div>
   </div>
 </section>
 
-<!-- ============ ÉQUIPEMENTS ============ -->
+<!-- ============ ÉQUIPEMENTS SOLAIRES ============ -->
 <section class="section" id="equipements">
   <div class="container equip">
-    <div class="equip__img"><img src="assets/img/equipements-panneau-onduleur.jpg" alt="Panneau photovoltaïque ACCEEP 450 W et onduleur hybride ACCEEP" loading="lazy"></div>
+    <div class="equip__img"><img src="assets/img/equipements-panneau-onduleur.jpg" data-i18n-attr="alt:equip.alt" alt="Panneau photovoltaïque ACCEEP 450 W et onduleur hybride ACCEEP" loading="lazy"></div>
     <div>
-      <span class="eyebrow eyebrow--left">Équipements ACCEEP</span>
-      <h2 class="section__title section__title--left">ACCEEP Brings Clean Energy Technology to You</h2>
+      <span class="eyebrow eyebrow--left" data-i18n="nav.equipment">Équipements ACCEEP</span>
+      <h2 class="section__title section__title--left" data-i18n="equip.title">ACCEEP met les technologies de l'énergie propre à votre portée</h2>
       <ul class="equip__list">
-        <li><i class="fa-solid fa-solar-panel" style="background:var(--orange)"></i><div><strong>Panneau photovoltaïque ACCEEP 450 W</strong><p>Panneau à cadre aluminium, marqué du logo ACCEEP.</p></div></li>
-        <li><i class="fa-solid fa-bolt" style="background:var(--blue)"></i><div><strong>Onduleur hybride ACCEEP</strong><p>Gestion du solaire, de la batterie et du réseau dans un seul appareil.</p></div></li>
-        <li><i class="fa-solid fa-helmet-safety" style="background:var(--green)"></i><div><strong>Sécurité &amp; outillage professionnel</strong><p>Des équipes équipées pour des chantiers sûrs et des installations durables.</p></div></li>
+        <li><i class="fa-solid fa-solar-panel" style="background:var(--orange)"></i><div><strong data-i18n="equip.t1">Panneau photovoltaïque ACCEEP 450 W</strong><p data-i18n="equip.d1">Panneau à cadre aluminium, marqué du logo ACCEEP.</p></div></li>
+        <li><i class="fa-solid fa-bolt" style="background:var(--blue)"></i><div><strong data-i18n="equip.t2">Onduleur hybride ACCEEP</strong><p data-i18n="equip.d2">Gestion du solaire, de la batterie et du réseau dans un seul appareil.</p></div></li>
+        <li><i class="fa-solid fa-helmet-safety" style="background:var(--green)"></i><div><strong data-i18n="equip.t3">Sécurité &amp; outillage professionnel</strong><p data-i18n="equip.d3">Des équipes équipées pour des chantiers sûrs et des installations durables.</p></div></li>
       </ul>
-      <a href="#devis" class="btn btn--green"><i class="fa-solid fa-file-invoice"></i> Demander un devis</a>
+      <a href="#devis" class="btn btn--green"><i class="fa-solid fa-file-invoice"></i> <span data-i18n="cta.quote">Demander un devis</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INDUSTRIE ============ -->
+<section class="section section--tint" id="industrie">
+  <div class="container industry">
+    <div class="industry__media"><img src="assets/img/usinage-precision.jpg" data-i18n-attr="alt:ind.alt" alt="Usinage de précision par une fraiseuse à commande numérique" loading="lazy"></div>
+    <div>
+      <span class="eyebrow eyebrow--left" data-i18n="ind.eyebrow">Industrie</span>
+      <h2 class="section__title section__title--left" data-i18n="ind.title">Une fabrication de pointe</h2>
+      <p data-i18n="ind.lead">ACCEEP vous apporte les meilleures technologies et méthodes de fabrication avancée au monde.</p>
+      <div class="industry__blocks">
+        <div class="industry__block"><i class="fa-solid fa-gears"></i><div><h3 data-i18n="ind.t1">Ce que nous faisons</h3><p data-i18n="ind.d1">Nous fournissons les meilleurs équipements et méthodes de fabrication au monde.</p></div></div>
+        <div class="industry__block"><i class="fa-solid fa-forward" style="background:var(--green)"></i><div><h3 data-i18n="ind.t2">Aller de l'avant</h3><p data-i18n="ind.d2">Nous donnons à votre entreprise les outils pour fabriquer tout ce dont vous avez besoin, rapidement et efficacement.</p></div></div>
+      </div>
+      <a href="#machines" class="btn btn--navy"><i class="fa-solid fa-gears"></i> <span data-i18n="ind.cta">Voir nos machines</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MACHINES ============ -->
+<section class="section" id="machines">
+  <div class="container">
+    <div class="section__head">
+      <span class="eyebrow" data-i18n="mac.eyebrow">Nos machines</span>
+      <h2 class="section__title" data-i18n="mac.title">Des machines-outils de dernière génération</h2>
+      <p class="section__sub" data-i18n="mac.sub">Usinage, tournage et fabrication hybride : des équipements à commande numérique pour produire localement, avec précision.</p>
+    </div>
+    <div class="machines">
+      <figure class="machine"><div class="machine__img"><img src="assets/img/machine-cm2816.jpg" alt="CM-2816" loading="lazy"></div><figcaption><span class="machine__tag" data-i18n="mac.tag1">Fraisage CNC</span><strong data-i18n="mac.t1">Centre d'usinage vertical CM-2816</strong><span data-i18n="mac.d1">Compact et précis, pour la production de pièces en série.</span></figcaption></figure>
+      <figure class="machine"><div class="machine__img"><img src="assets/img/machine-portique.jpg" data-i18n-attr="alt:mac.t2" alt="Centre d'usinage à portique" loading="lazy"></div><figcaption><span class="machine__tag" data-i18n="mac.tag2">Grandes pièces</span><strong data-i18n="mac.t2">Centre d'usinage à portique</strong><span data-i18n="mac.d2">Pour l'usinage de pièces de grandes dimensions.</span></figcaption></figure>
+      <figure class="machine"><div class="machine__img"><img src="assets/img/machines-vm650-vmc4024.jpg" alt="VM650 FX &amp; VMC-4024" loading="lazy"></div><figcaption><span class="machine__tag" data-i18n="mac.tag3">Fabrication hybride</span><strong>VM650 FX &amp; VMC-4024</strong><span data-i18n="mac.d3">Usinage et fabrication additive métal (Powered by Meltio) réunis.</span></figcaption></figure>
+      <figure class="machine"><div class="machine__img"><img src="assets/img/machine-tour-jhl3020.jpg" alt="JHL-3020MYS" loading="lazy"></div><figcaption><span class="machine__tag" data-i18n="mac.tag4">Tournage CNC</span><strong data-i18n="mac.t4">Tour CNC JHL-3020MYS</strong><span data-i18n="mac.d4">Tournage et fraisage en une seule opération.</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DÉVELOPPEMENT DE L'ENFANT ============ -->
+<section class="kids" id="enfance">
+  <div class="container kids__inner">
+    <div class="kids__photo"><img src="assets/img/equipe-experts.jpg" data-i18n-attr="alt:kids.alt" alt="Spécialistes ACCEEP du développement de l'enfant" loading="lazy"></div>
+    <div>
+      <span class="eyebrow eyebrow--left" data-i18n="svc.kids">Développement de l'enfant</span>
+      <h2 data-i18n="kids.title">Construire une saine connexion entre le corps et l'esprit</h2>
+      <p class="kids__lead" data-i18n="kids.lead">Les spécialistes ACCEEP du développement de l'enfant favorisent le développement global du cerveau et les aptitudes de réflexion grâce à :</p>
+      <ul class="kids__list">
+        <li><i class="fa-solid fa-hand-sparkles"></i> <span data-i18n="kids.i1">Stimulation sensorielle</span></li>
+        <li><i class="fa-solid fa-lungs"></i> <span data-i18n="kids.i2">Techniques de respiration</span></li>
+        <li><i class="fa-solid fa-square-root-variable"></i> <span data-i18n="kids.i3">Mathématiques</span></li>
+        <li><i class="fa-solid fa-book-open"></i> <span data-i18n="kids.i4">Lecture</span></li>
+        <li><i class="fa-solid fa-flask"></i> <span data-i18n="kids.i5">Sciences</span></li>
+        <li><i class="fa-solid fa-puzzle-piece"></i> <span data-i18n="kids.i6">Apprentissage par le jeu</span></li>
+      </ul>
+      <div class="kids__extra">
+        <span class="kids__pill"><i class="fa-solid fa-school"></i> <span data-i18n="kids.p1">Programmes pour écoles</span></span>
+        <span class="kids__pill"><i class="fa-solid fa-chalkboard-user"></i> <span data-i18n="kids.p2">Formation des enseignants</span></span>
+        <button type="button" class="btn btn--green btn--sm" data-open="enfance"><span data-i18n="cta.more">En savoir plus</span> <i class="fa-solid fa-arrow-right"></i></button>
+      </div>
     </div>
   </div>
 </section>
@@ -232,14 +334,62 @@
 <section class="section section--tint" id="terrain">
   <div class="container">
     <div class="section__head">
-      <span class="eyebrow">Sur le terrain</span>
+      <span class="eyebrow" data-i18n="field.eyebrow">Sur le terrain</span>
       <h2 class="section__title">Clean Energy. Delivered.</h2>
-      <p class="section__sub">Nos équipes, nos véhicules et notre matériel portent les couleurs d'ACCEEP sur chaque chantier.</p>
+      <p class="section__sub" data-i18n="field.sub">Nos équipes, nos véhicules et notre matériel portent les couleurs d'ACCEEP sur chaque chantier.</p>
     </div>
     <div class="gallery">
-      <figure><img src="assets/img/vehicules.jpg" alt="Véhicules d'intervention aux couleurs d'ACCEEP Group" loading="lazy"><figcaption>Des véhicules d'intervention rapide</figcaption></figure>
-      <figure><img src="assets/img/equipe-polos.jpg" alt="Tenues des techniciens ACCEEP Group" loading="lazy"><figcaption>Des techniciens identifiables</figcaption></figure>
-      <figure><img src="assets/img/equipements-terrain.jpg" alt="Équipements de chantier ACCEEP Group" loading="lazy"><figcaption>Des équipements adaptés au chantier</figcaption></figure>
+      <figure><img src="assets/img/vehicules.jpg" data-i18n-attr="alt:field.c1" alt="Véhicules d'intervention ACCEEP" loading="lazy"><figcaption data-i18n="field.c1">Des véhicules d'intervention rapide</figcaption></figure>
+      <figure><img src="assets/img/equipe-polos.jpg" data-i18n-attr="alt:field.c2" alt="Tenues des techniciens ACCEEP" loading="lazy"><figcaption data-i18n="field.c2">Des techniciens identifiables</figcaption></figure>
+      <figure><img src="assets/img/equipements-terrain.jpg" data-i18n-attr="alt:field.c3" alt="Équipements de chantier ACCEEP" loading="lazy"><figcaption data-i18n="field.c3">Des équipements adaptés au chantier</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REJOINDRE / CONTACTER ============ -->
+<section class="section" id="demarrer">
+  <div class="container future">
+    <div class="future__text">
+      <span class="eyebrow eyebrow--left" data-i18n="future.eyebrow">Lançons-nous !</span>
+      <h2 class="future__title" data-i18n="future.title">Les experts d'ACCEEP ne lâchent jamais rien. Sur chaque projet, nous sommes à vos côtés jusqu'à la ligne d'arrivée.</h2>
+      <p data-i18n="future.text">Ensemble, nous pouvons accomplir ce qu'aucun de nous n'oserait rêver seul !</p>
+      <div class="future__actions">
+        <a href="#devis" class="btn btn--green"><i class="fa-solid fa-rocket"></i> <span data-i18n="future.btn1">Démarrer mon projet</span></a>
+        <a href="#methode" class="btn btn--outline-blue"><span data-i18n="future.btn2">Notre méthode</span> <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </div>
+    <div class="future__box">
+      <h3 data-i18n="future.boxTitle">L'avenir vous attend</h3>
+      <ul>
+        <li><i class="fa-solid fa-check"></i> <span data-i18n="future.l1">Des coûts énergétiques réduits</span></li>
+        <li><i class="fa-solid fa-check"></i> <span data-i18n="future.l2">De nouveaux emplois porteurs de sens</span></li>
+        <li><i class="fa-solid fa-check"></i> <span data-i18n="future.l3">Des communautés en meilleure santé</span></li>
+        <li><i class="fa-solid fa-check"></i> <span data-i18n="future.l4">Une éducation améliorée</span></li>
+        <li><i class="fa-solid fa-check"></i> <span data-i18n="future.l5">Des communautés connectées</span></li>
+        <li><i class="fa-solid fa-check"></i> <span data-i18n="future.l6">Un avenir plus radieux</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band" id="rejoindre">
+  <div class="container cta-band__inner">
+    <div>
+      <h2 data-i18n="join.title">Contactez ACCEEP dès aujourd'hui !</h2>
+      <p class="cta-band__lead" data-i18n="join.lead">L'avenir d'une énergie propre et équitable commence maintenant.</p>
+      <p data-i18n="join.text">Changez le cours de votre avenir grâce à une seule conversation avec ACCEEP. Chaque année, nos projets améliorent la vie de personnes et de communautés à travers le monde.</p>
+      <div class="cta-band__actions">
+        <a href="#devis" class="btn btn--white btn--sm"><i class="fa-solid fa-file-invoice"></i> <span data-i18n="cta.quote">Demander un devis</span></a>
+        <a href="#localisation" class="btn btn--navy btn--sm"><i class="fa-solid fa-phone"></i> <span data-i18n="join.call">Appeler un bureau</span></a>
+      </div>
+    </div>
+    <div class="cta-band__card">
+      <h3 data-i18n="join.cardTitle">Rejoignez le consortium</h3>
+      <p data-i18n="join.cardText">ACCEEP recherche en permanence de nouvelles organisations membres : entreprises, institutions, investisseurs et partenaires techniques.</p>
+      <div class="cta-band__actions">
+        <a href="#devis" class="btn btn--green btn--sm" data-join><i class="fa-solid fa-handshake"></i> <span data-i18n="join.btn1">Devenir membre</span></a>
+        <a href="#devis" class="btn btn--navy btn--sm"><i class="fa-regular fa-comments"></i> <span data-i18n="hero.cta2">Parler à un expert</span></a>
+      </div>
     </div>
   </div>
 </section>
@@ -248,46 +398,49 @@
 <section class="section" id="devis">
   <div class="container signup">
     <div class="signup__info">
-      <span class="eyebrow eyebrow--left">Demande de devis</span>
-      <h2 class="section__title section__title--left">Parlons de votre projet</h2>
-      <p>Particulier, agriculteur, entreprise ou collectivité : décrivez votre besoin, notre équipe vous recontacte rapidement.</p>
+      <span class="eyebrow eyebrow--left" data-i18n="nav.quote">Demande de devis</span>
+      <h2 class="section__title section__title--left" data-i18n="form.title">Parlons de votre projet</h2>
+      <p data-i18n="form.lead">Particulier, agriculteur, industriel, collectivité ou futur membre : décrivez votre besoin, notre équipe vous recontacte rapidement.</p>
       <ol class="steps">
-        <li><span>1</span><div><strong>Votre demande</strong><p>Remplissez le formulaire ci-contre.</p></div></li>
-        <li><span>2</span><div><strong>Étude du besoin</strong><p>Analyse du site, de la consommation et des contraintes locales.</p></div></li>
-        <li><span>3</span><div><strong>Proposition</strong><p>Dimensionnement de la solution et devis détaillé.</p></div></li>
-        <li><span>4</span><div><strong>Installation &amp; suivi</strong><p>Mise en service, formation et maintenance.</p></div></li>
+        <li><span>1</span><div><strong data-i18n="form.s1">Votre demande</strong><p data-i18n="form.s1d">Remplissez le formulaire ci-contre.</p></div></li>
+        <li><span>2</span><div><strong data-i18n="form.s2">Étude du besoin</strong><p data-i18n="form.s2d">Analyse du site, de la consommation et des contraintes locales.</p></div></li>
+        <li><span>3</span><div><strong data-i18n="form.s3">Proposition</strong><p data-i18n="form.s3d">Solution dimensionnée et devis détaillé.</p></div></li>
+        <li><span>4</span><div><strong data-i18n="form.s4">Réalisation &amp; suivi</strong><p data-i18n="form.s4d">Installation, mise en service, formation et maintenance.</p></div></li>
       </ol>
     </div>
 
     <form class="form" id="signupForm" novalidate>
-      <h3 class="form__title"><i class="fa-regular fa-pen-to-square"></i> Formulaire de demande</h3>
+      <h3 class="form__title"><i class="fa-regular fa-pen-to-square"></i> <span data-i18n="form.formTitle">Formulaire de demande</span></h3>
       <div class="form__row">
-        <div class="field"><label for="nom">Nom *</label><input id="nom" name="nom" type="text" required autocomplete="family-name"><small></small></div>
-        <div class="field"><label for="prenom">Prénom(s) *</label><input id="prenom" name="prenom" type="text" required autocomplete="given-name"><small></small></div>
+        <div class="field"><label for="nom" data-i18n="form.last">Nom *</label><input id="nom" name="nom" type="text" required autocomplete="family-name"><small></small></div>
+        <div class="field"><label for="prenom" data-i18n="form.first">Prénom(s) *</label><input id="prenom" name="prenom" type="text" required autocomplete="given-name"><small></small></div>
       </div>
       <div class="form__row">
-        <div class="field"><label for="tel">Téléphone *</label><input id="tel" name="tel" type="tel" placeholder="Votre numéro" required autocomplete="tel"><small></small></div>
-        <div class="field"><label for="email">E-mail</label><input id="email" name="email" type="email" placeholder="exemple@mail.com" autocomplete="email"><small></small></div>
+        <div class="field"><label for="tel" data-i18n="form.phone">Téléphone *</label><input id="tel" name="tel" type="tel" data-i18n-attr="placeholder:form.phonePh" placeholder="Votre numéro" required autocomplete="tel"><small></small></div>
+        <div class="field"><label for="email" data-i18n="form.email">E-mail</label><input id="email" name="email" type="email" data-i18n-attr="placeholder:form.emailPh" placeholder="exemple@mail.com" autocomplete="email"><small></small></div>
       </div>
       <div class="form__row">
-        <div class="field"><label for="filiere">Service souhaité *</label>
+        <div class="field"><label for="filiere" data-i18n="form.service">Votre demande concerne *</label>
           <select id="filiere" name="filiere" required>
-            <option value="">— Choisir un service —</option>
-            <option value="solaire">Énergie solaire</option>
-            <option value="irrigation">Irrigation durable</option>
-            <option value="agricole">Solutions agricoles</option>
-            <option value="conseil">Conseil &amp; formation</option>
+            <option value="" data-i18n="form.choose">— Choisir —</option>
+            <option value="solaire" data-i18n="svc.solar">Systèmes solaires</option>
+            <option value="eolien" data-i18n="svc.wind">Systèmes éoliens</option>
+            <option value="industrie" data-i18n="form.optIndustry">Fabrication avancée &amp; machines</option>
+            <option value="ingenierie" data-i18n="svc.eng">Ingénierie &amp; conception</option>
+            <option value="agricole" data-i18n="svc.agri">Agriculture &amp; irrigation</option>
+            <option value="enfance" data-i18n="svc.kids">Développement de l'enfant</option>
+            <option value="membre" data-i18n="form.optMember">Adhésion au consortium</option>
           </select><small></small></div>
-        <div class="field"><label for="niveau">Pays *</label>
+        <div class="field"><label for="niveau" data-i18n="form.country">Pays *</label>
           <select id="niveau" name="niveau" required>
-            <option value="">— Choisir —</option>
-            <option>Togo</option><option>RD Congo</option><option>États-Unis</option><option>Autre pays</option>
+            <option value="" data-i18n="form.choose">— Choisir —</option>
+            <option value="TG">Togo</option><option value="CD" data-i18n="country.cd">RD Congo</option><option value="US" data-i18n="country.us">États-Unis</option><option value="other" data-i18n="country.other">Autre pays</option>
           </select><small></small></div>
       </div>
-      <div class="field"><label for="message">Décrivez votre projet</label><textarea id="message" name="message" rows="3" placeholder="Localisation, puissance souhaitée, surface à irriguer, délais…"></textarea></div>
-      <label class="check"><input type="checkbox" id="consent" required> J'accepte d'être recontacté(e) par ACCEEP Group.</label>
+      <div class="field"><label for="message" data-i18n="form.msg">Décrivez votre projet</label><textarea id="message" name="message" rows="3" data-i18n-attr="placeholder:form.msgPh" placeholder="Localisation, puissance souhaitée, surface à irriguer, machine recherchée, délais…"></textarea></div>
+      <label class="check"><input type="checkbox" id="consent" required> <span data-i18n="form.consent">J'accepte d'être recontacté(e) par ACCEEP Group.</span></label>
       <small class="check__err" id="consentErr"></small>
-      <button type="submit" class="btn btn--green btn--block"><i class="fa-solid fa-paper-plane"></i> Envoyer ma demande</button>
+      <button type="submit" class="btn btn--green btn--block"><i class="fa-solid fa-paper-plane"></i> <span data-i18n="form.send">Envoyer ma demande</span></button>
       <div class="form__success" id="formSuccess" hidden><i class="fa-solid fa-circle-check"></i> <span></span></div>
     </form>
   </div>
@@ -297,78 +450,131 @@
 <section class="section section--tint" id="faq">
   <div class="container faq">
     <div class="section__head">
-      <span class="eyebrow">Questions fréquentes</span>
-      <h2 class="section__title">Vous vous demandez…</h2>
+      <span class="eyebrow" data-i18n="nav.faq">Questions fréquentes</span>
+      <h2 class="section__title" data-i18n="faq.title">Vous vous demandez…</h2>
     </div>
-    <details class="faq__item" open><summary>Que signifie ACCEEP ?</summary><p>ACCEEP signifie American Consortium for Clean Electrical Energy Production : un consortium dédié à la production d'électricité propre, présent aux États-Unis, en RD Congo et au Togo.</p></details>
-    <details class="faq__item"><summary>Quelle taille de projet prenez-vous en charge ?</summary><p>De l'installation solaire domestique jusqu'aux fermes solaires de grande puissance, en passant par les sites agricoles, les entreprises et les collectivités.</p></details>
-    <details class="faq__item"><summary>Peut-on irriguer ses cultures à l'énergie solaire ?</summary><p>Oui. Nos systèmes de pompage solaire permettent d'irriguer sans carburant et sans dépendre du réseau électrique.</p></details>
-    <details class="faq__item"><summary>Assurez-vous la maintenance et la formation ?</summary><p>Oui. Nous installons, assurons la maintenance et formons vos équipes à l'utilisation et à l'entretien des équipements.</p></details>
+    <details class="faq__item" open><summary data-i18n="faq.q1">Que signifie ACCEEP ?</summary><p data-i18n="faq.a1">ACCEEP signifie American Consortium for Clean Electrical Energy Production : un consortium dédié à la production d'électricité propre et aux technologies de fabrication.</p></details>
+    <details class="faq__item"><summary data-i18n="faq.q2">Comment ACCEEP est-il financé ?</summary><p data-i18n="faq.a2">ACCEEP est financé par une combinaison de contributions publiques et privées, à la fois en ressources financières et en expertise.</p></details>
+    <details class="faq__item"><summary data-i18n="faq.q3">Où ACCEEP intervient-il ?</summary><p data-i18n="faq.a3">ACCEEP fournit des solutions d'énergie verte économiques et des technologies de fabrication aux marchés émergents du monde entier, avec une attention particulière pour l'Afrique. Nos bureaux sont à Fremont (USA), Lubumbashi (RDC) et Lomé (Togo).</p></details>
+    <details class="faq__item"><summary data-i18n="faq.q4">Comment rejoindre le consortium ?</summary><p data-i18n="faq.a4">ACCEEP recherche en permanence de nouvelles organisations membres. Remplissez le formulaire en choisissant « Adhésion au consortium » ou contactez le bureau le plus proche.</p></details>
+    <details class="faq__item"><summary data-i18n="faq.q5">Quelle taille de projet prenez-vous en charge ?</summary><p data-i18n="faq.a5">Qu'il s'agisse d'alimenter une seule maison ou une petite ville, ACCEEP possède l'expertise pour concrétiser votre projet.</p></details>
+    <details class="faq__item"><summary data-i18n="faq.q7">Quels domaines couvrez-vous ?</summary><p data-i18n="faq.a7">Systèmes solaires, systèmes éoliens, fabrication avancée, ingénierie &amp; conception, agriculture &amp; irrigation et développement de l'enfant.</p></details>
+    <details class="faq__item"><summary data-i18n="faq.q6">Assurez-vous la maintenance et la formation ?</summary><p data-i18n="faq.a6">Oui. Nous installons, assurons la maintenance et formons vos équipes à l'utilisation et à l'entretien des équipements.</p></details>
   </div>
 </section>
 
-<!-- ============ CONTACT ============ -->
-<section class="section" id="contact">
+<!-- ============ LOCALISATION ============ -->
+<section class="section" id="localisation">
   <div class="container">
     <div class="section__head">
-      <span class="eyebrow">Contact</span>
-      <h2 class="section__title">Nous contacter</h2>
-      <p class="section__sub">Une question, un projet ? Contactez le bureau le plus proche de chez vous.</p>
+      <span class="eyebrow" data-i18n="nav.location">Localisation</span>
+      <h2 class="section__title" data-i18n="loc.title">Trois bureaux, une même mission</h2>
+      <p class="section__sub" data-i18n="loc.sub">Choisissez un bureau pour l'afficher sur la carte.</p>
     </div>
-    <div class="contact__grid">
-      <div class="contact-card"><i class="fa-solid fa-flag-usa c-blue"></i><h3>Fremont – USA</h3><p>4009 Pestana Place Suite B<br>Fremont, CA 94538<br><a href="tel:+15107748495">+1 510 774 8495</a></p></div>
-      <div class="contact-card"><i class="fa-solid fa-location-dot c-orange"></i><h3>Lubumbashi – RDC</h3><p>13053 Mamayemo, Makutano<br>Lubumbashi, Haut-Katanga<br><a href="tel:+243840615823">+243 840 615 823</a></p></div>
-      <div class="contact-card"><i class="fa-solid fa-location-dot c-green"></i><h3>Lomé – Togo</h3><p>Contournement du Boulevard<br>de la CEDEAO<br><a href="tel:+22890777744">+228 90 77 77 44</a></p></div>
-      <div class="contact-card"><i class="fa-solid fa-envelope c-red"></i><h3>E-mail &amp; web</h3><p><a href="mailto:contact@acceep-group.com">contact@acceep-group.com</a><br><a href="https://acceepgroup.com/">acceepgroup.com</a></p></div>
+    <div class="loc">
+      <div class="loc__tabs" role="tablist">
+        <div tabindex="0" class="loc__tab is-active" role="tab" aria-selected="true" data-map="4009 Pestana Place Suite B, Fremont, CA 94538, USA">
+          <span class="office__flag" aria-hidden="true"><svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#fff"/><g fill="#b22234"><rect width="60" height="3.08"/><rect y="6.15" width="60" height="3.08"/><rect y="12.3" width="60" height="3.08"/><rect y="18.46" width="60" height="3.08"/><rect y="24.6" width="60" height="3.08"/><rect y="30.77" width="60" height="3.08"/><rect y="36.92" width="60" height="3.08"/></g><rect width="26" height="21.5" fill="#3c3b6e"/></svg></span>
+          <span><h3 data-i18n="loc.us">Fremont – États-Unis</h3><p>4009 Pestana Place Suite B, Fremont, CA 94538<br><i class="fa-solid fa-phone c-green"></i> <a href="tel:+15107748495">+1 510 774 8495</a></p></span>
+        </div>
+        <div tabindex="0" class="loc__tab" role="tab" aria-selected="false" data-map="Makutano, Lubumbashi, Haut-Katanga, RD Congo">
+          <span class="office__flag" aria-hidden="true"><svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#007fff"/><path d="M0 40 L0 32 L48 0 L60 0 L60 8 L12 40 Z" fill="#f7d618"/><path d="M0 40 L0 36 L54 0 L60 0 L60 4 L6 40 Z" fill="#ce1021"/><polygon points="10,4 11.8,9.4 17.5,9.4 12.9,12.7 14.6,18 10,14.7 5.4,18 7.1,12.7 2.5,9.4 8.2,9.4" fill="#f7d618"/></svg></span>
+          <span><h3 data-i18n="loc.cd">Lubumbashi – RD Congo</h3><p data-i18n="loc.cdAddr">13053 Mamayemo, Makutano, Commune et Ville de Lubumbashi, Province du Haut-Katanga</p><p><i class="fa-solid fa-phone c-green"></i> <a href="tel:+243840615823">+243 840 615 823</a></p></span>
+        </div>
+        <div tabindex="0" class="loc__tab" role="tab" aria-selected="false" data-map="Boulevard de la CEDEAO, Lomé, Togo">
+          <span class="office__flag" aria-hidden="true"><svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#006a4e"/><rect y="8" width="60" height="8" fill="#ffce00"/><rect y="24" width="60" height="8" fill="#ffce00"/><rect width="24" height="24" fill="#d21034"/><polygon points="12,4.5 13.9,10 19.6,10 15,13.4 16.7,19 12,15.6 7.3,19 9,13.4 4.4,10 10.1,10" fill="#fff"/></svg></span>
+          <span><h3 data-i18n="loc.tg">Lomé – Togo</h3><p data-i18n="loc.tgAddr">Contournement du Boulevard de la CEDEAO</p><p><i class="fa-solid fa-phone c-green"></i> <a href="tel:+22890777744">+228 90 77 77 44</a></p></span>
+        </div>
+        <div class="loc__mail">
+          <span><i class="fa-solid fa-envelope"></i> <a href="mailto:contact@acceep-group.com">contact@acceep-group.com</a></span>
+          <span><i class="fa-solid fa-globe"></i> <a href="https://acceepgroup.com/">acceepgroup.com</a></span>
+        </div>
+      </div>
+      <div class="loc__map">
+        <iframe id="mapFrame" data-i18n-attr="title:loc.mapTitle" title="Carte du bureau ACCEEP sélectionné" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=4009%20Pestana%20Place%20Suite%20B%2C%20Fremont%2C%20CA%2094538&amp;z=15&amp;hl=fr&amp;output=embed"></iframe>
+      </div>
     </div>
   </div>
 </section>
 </main>
 
 <!-- ============ PIED DE PAGE ============ -->
-<footer class="footer">
+<footer class="footer footer2">
   <div class="footer__stripe"><span></span><span></span><span></span><span></span></div>
-  <div class="container footer__inner">
-    <div class="footer__brand">
+  <div class="container footer2__grid">
+    <div class="footer2__brand">
       <div class="footer__logo"><img src="assets/img/logo-acceep-300.png" alt="Logo ACCEEP Group"></div>
-      <p><strong>ACCEEP-GROUP</strong><br>American Consortium for Clean Electrical Energy Production</p>
+      <p><strong>ACCEEP-GROUP</strong><br>American Consortium for Clean Electrical Energy Production.<br><span data-i18n="brand.slogan">Un avenir plus vert, plus propre et plus sain pour tous</span></p>
+      <div class="footer__social">
+        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+      </div>
     </div>
-    <ul class="footer__contact">
-      <li><i class="fa-solid fa-location-dot"></i> Fremont · Lubumbashi · Lomé</li>
-      <li><i class="fa-solid fa-phone"></i> +228 90 77 77 44</li>
-      <li><i class="fa-solid fa-envelope"></i> contact@acceep-group.com</li>
-    </ul>
-    <div class="footer__social">
-      <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-      <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-      <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-      <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+    <div>
+      <h4 data-i18n="foot.company">L'entreprise</h4>
+      <ul class="footer2__links">
+        <li><a href="#apropos" data-i18n="nav.who">Qui sommes-nous</a></li>
+        <li><a href="#approche" data-i18n="nav.way">L'approche ACCEEP</a></li>
+        <li><a href="#rejoindre" data-i18n="nav.join">Rejoindre le consortium</a></li>
+        <li><a href="#faq" data-i18n="nav.faq">Questions fréquentes</a></li>
+        <li><a href="#devis" data-i18n="nav.quote">Demande de devis</a></li>
+      </ul>
     </div>
-    <p class="footer__motto">Un avenir plus vert, plus propre<br>et plus sain pour tous !</p>
+    <div>
+      <h4 data-i18n="foot.solutions">Nos solutions</h4>
+      <ul class="footer2__links">
+        <li><a href="#services" data-i18n="svc.solar">Systèmes solaires</a></li>
+        <li><a href="#services" data-i18n="svc.wind">Systèmes éoliens</a></li>
+        <li><a href="#industrie" data-i18n="svc.manuf">Fabrication avancée</a></li>
+        <li><a href="#methode" data-i18n="svc.eng">Ingénierie &amp; conception</a></li>
+        <li><a href="#services" data-i18n="svc.agri">Agriculture &amp; irrigation</a></li>
+        <li><a href="#enfance" data-i18n="svc.kids">Développement de l'enfant</a></li>
+        <li><a href="#machines" data-i18n="nav.machines">Nos machines</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 data-i18n="nav.offices">Nos implantations</h4>
+      <ul class="footer2__offices">
+        <li><span class="office__flag" aria-hidden="true"><svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#fff"/><g fill="#b22234"><rect width="60" height="3.08"/><rect y="6.15" width="60" height="3.08"/><rect y="12.3" width="60" height="3.08"/><rect y="18.46" width="60" height="3.08"/><rect y="24.6" width="60" height="3.08"/><rect y="30.77" width="60" height="3.08"/><rect y="36.92" width="60" height="3.08"/></g><rect width="26" height="21.5" fill="#3c3b6e"/></svg></span><span><strong data-i18n="loc.us">Fremont – États-Unis</strong><a href="tel:+15107748495">+1 510 774 8495</a></span></li>
+        <li><span class="office__flag" aria-hidden="true"><svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#007fff"/><path d="M0 40 L0 32 L48 0 L60 0 L60 8 L12 40 Z" fill="#f7d618"/><path d="M0 40 L0 36 L54 0 L60 0 L60 4 L6 40 Z" fill="#ce1021"/><polygon points="10,4 11.8,9.4 17.5,9.4 12.9,12.7 14.6,18 10,14.7 5.4,18 7.1,12.7 2.5,9.4 8.2,9.4" fill="#f7d618"/></svg></span><span><strong data-i18n="loc.cd">Lubumbashi – RD Congo</strong><a href="tel:+243840615823">+243 840 615 823</a></span></li>
+        <li><span class="office__flag" aria-hidden="true"><svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#006a4e"/><rect y="8" width="60" height="8" fill="#ffce00"/><rect y="24" width="60" height="8" fill="#ffce00"/><rect width="24" height="24" fill="#d21034"/><polygon points="12,4.5 13.9,10 19.6,10 15,13.4 16.7,19 12,15.6 7.3,19 9,13.4 4.4,10 10.1,10" fill="#fff"/></svg></span><span><strong data-i18n="loc.tg">Lomé – Togo</strong><a href="tel:+22890777744">+228 90 77 77 44</a></span></li>
+        <li><i class="fa-solid fa-envelope" style="color:var(--orange);margin-top:.25rem"></i><a href="mailto:contact@acceep-group.com">contact@acceep-group.com</a></li>
+      </ul>
+    </div>
   </div>
-  <div class="footer__bottom">© <span id="year"></span> ACCEEP Group – American Consortium for Clean Electrical Energy Production. Tous droits réservés.</div>
+  <div class="container footer2__bottom">
+    <span>© <span id="year"></span> ACCEEP Group – American Consortium for Clean Electrical Energy Production. <span data-i18n="foot.rights">Tous droits réservés.</span></span>
+    <div class="lang-switch lang-switch--footer" role="group" aria-label="Langue / Language">
+      <button type="button" data-lang="fr" class="is-active" aria-pressed="true">Français</button>
+      <button type="button" data-lang="en" aria-pressed="false">English</button>
+    </div>
+  </div>
 </footer>
 
-<button class="to-top" id="toTop" aria-label="Retour en haut"><i class="fa-solid fa-arrow-up"></i></button>
+<button class="to-top" id="toTop" data-i18n-attr="aria-label:ui.top" aria-label="Retour en haut"><i class="fa-solid fa-arrow-up"></i></button>
 
 <!-- ============ MODALE SERVICE ============ -->
 <div class="modal" id="modal" hidden>
   <div class="modal__backdrop" data-close></div>
   <div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <button class="modal__close" data-close aria-label="Fermer"><i class="fa-solid fa-xmark"></i></button>
+    <button class="modal__close" data-close data-i18n-attr="aria-label:ui.close" aria-label="Fermer"><i class="fa-solid fa-xmark"></i></button>
+    <div class="modal__media" id="modalMedia" hidden><img id="modalImg" src="" alt=""></div>
     <div class="modal__head" id="modalHead"><i id="modalIcon"></i><h3 id="modalTitle"></h3></div>
     <div class="modal__body">
       <p id="modalDesc"></p>
-      <h4>Ce que nous faisons</h4>
+      <h4 data-i18n="modal.what">Ce que nous faisons</h4>
       <ul id="modalSkills" class="modal__list"></ul>
-      <h4>Pour qui</h4>
+      <h4 data-i18n="modal.who">Pour qui</h4>
       <ul id="modalJobs" class="modal__tags"></ul>
       <div class="modal__meta"><span><i class="fa-solid fa-ruler-combined"></i> <b id="modalDuree"></b></span><span><i class="fa-solid fa-handshake"></i> <b id="modalDiplome"></b></span></div>
-      <a href="#devis" class="btn btn--green" id="modalCta" data-close>Demander un devis <i class="fa-solid fa-arrow-right"></i></a>
+      <a href="#devis" class="btn btn--green" id="modalCta" data-close><span data-i18n="cta.quote">Demander un devis</span> <i class="fa-solid fa-arrow-right"></i></a>
     </div>
   </div>
 </div>
 
+<script src="assets/js/i18n.js"></script>
 <script src="assets/js/main.js"></script>
 </body>
 </html>
