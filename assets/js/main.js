@@ -246,6 +246,27 @@
     onLang.push(() => { if (!modal.hidden && currentService) fillModal(currentService); });
   }
 
+  /* Enregistrement d'une demande dans Supabase (si configuré).
+     Renvoie true (enregistrée), false (échec) ou null (non configuré). */
+  const CFG = window.ACCEEP_CONFIG || {};
+  async function saveRequest(row) {
+    if (!CFG.supabaseUrl || !CFG.supabaseAnonKey) return null;
+    try {
+      const res = await fetch(`${CFG.supabaseUrl.replace(/\/$/, "")}/rest/v1/${CFG.table || "demandes"}`, {
+        method: "POST",
+        headers: {
+          apikey: CFG.supabaseAnonKey,
+          Authorization: `Bearer ${CFG.supabaseAnonKey}`,
+          "Content-Type": "application/json",
+          Prefer: "return=minimal"
+        },
+        body: JSON.stringify({ ...row, langue: lang })
+      });
+      return res.ok;
+    } catch (e) { return false; }
+  }
+  const optText = sel => sel.selectedIndex > 0 ? sel.options[sel.selectedIndex].text : null;
+
   /* =========================================================
      6. Formulaire rapide (page d'accueil)
      ========================================================= */
@@ -285,9 +306,15 @@
         if (first) first.focus();
         return;
       }
-      const v = form.elements.filiere.value;
+      const fe = form.elements;
+      const v = fe.filiere.value;
       const label = T().services[v] ? T().services[v].titre : T().requestTypes[v];
-      $("span", success).textContent = T().success(form.elements.prenom.value.trim(), label);
+      saveRequest({
+        type: v === "membre" ? "adhesion" : "devis-rapide",
+        nom: fe.nom.value.trim(), prenom: fe.prenom.value.trim(), telephone: fe.tel.value.trim(),
+        email: fe.email.value.trim() || null, domaine: v, pays: optText(fe.niveau), message: fe.message.value.trim() || null
+      });
+      $("span", success).textContent = T().success(fe.prenom.value.trim(), label);
       success.hidden = false;
       form.reset();
     });
@@ -372,7 +399,7 @@
     }));
     showFor();
 
-    cform.addEventListener("submit", e => {
+    cform.addEventListener("submit", async e => {
       e.preventDefault();
       const ok = active().map(n => check(n)).every(Boolean);
       const consent = $("#cconsent").checked;
@@ -409,7 +436,24 @@
       const subject = `[ACCEEP] ${typeLabel} – ${f.cprenom.value.trim()} ${f.cnom.value.trim()}`;
       $("#cformMail").href = `mailto:contact@acceep-group.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
       $("#cformRecap").textContent = lines.join("\n");
-      $("#cformThanks").textContent = T().successContact(f.cprenom.value.trim());
+      const btn = $('button[type="submit"]', cform);
+      btn.disabled = true;
+      const saved = await saveRequest({
+        type: t, nom: f.cnom.value.trim(), prenom: f.cprenom.value.trim(), email: f.cemail.value.trim(),
+        telephone: f.ctel.value.trim(), pays: optText(f.cpays),
+        domaine: t === "projet" ? f.cdomaine.value : null,
+        puissance: t === "projet" ? powerOut.textContent : null,
+        sites: t === "projet" ? $$('input[name="csite"]:checked', cform).map(c => c.value).join(", ") || null : null,
+        delai: t === "projet" ? optText(f.cdelai) || f.cdelai.options[0].text : null,
+        organisation: t === "adhesion" || t === "partenariat" ? f.corg.value.trim() : null,
+        type_organisation: t === "adhesion" || t === "partenariat" ? optText(f.corgtype) : null,
+        site_web: t === "adhesion" || t === "partenariat" ? f.cweb.value.trim() || null : null,
+        sujet: t === "message" ? f.csujet.value.trim() : null,
+        message: f.cmessage.value.trim() || null
+      });
+      btn.disabled = false;
+      $("#cformThanks").textContent = saved ? T().savedContact(f.cprenom.value.trim()) : T().successContact(f.cprenom.value.trim());
+      $("#cformStep").hidden = !!saved;
       cform.hidden = true;
       out.hidden = false;
       out.scrollIntoView({ behavior: "smooth", block: "start" });

@@ -451,6 +451,7 @@ window.ACCEEP_I18N = {
       },
       success: (p, d) => `Merci ${p} ! Votre demande « ${d} » a bien été enregistrée. Nous vous recontactons très vite.`,
       successContact: p => `Merci ${p}, votre demande est prête !`,
+      savedContact: p => `Merci ${p} ! Votre demande a bien été envoyée à notre équipe.`,
       mail: { type: "Type de demande", name: "Nom", email: "E-mail", phone: "Téléphone", country: "Pays", domain: "Domaine", power: "Puissance estimée", site: "Type de site", delay: "Délai", org: "Organisation", web: "Site web", subject: "Sujet" },
       requestTypes: { membre: "Adhésion au consortium" },
       services: {
@@ -519,6 +520,7 @@ window.ACCEEP_I18N = {
       },
       success: (p, d) => `Thank you ${p}! Your “${d}” request has been received. We will get back to you very soon.`,
       successContact: p => `Thank you ${p}, your request is ready!`,
+      savedContact: p => `Thank you ${p}! Your request has been sent to our team.`,
       mail: { type: "Request type", name: "Name", email: "Email", phone: "Phone", country: "Country", domain: "Field", power: "Estimated power", site: "Site type", delay: "Timeline", org: "Organization", web: "Website", subject: "Subject" },
       requestTypes: { membre: "Consortium membership" },
       services: {
