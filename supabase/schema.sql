@@ -27,6 +27,10 @@ create table if not exists public.demandes (
 -- Il ne peut ni lire, ni modifier, ni supprimer. Lecture : tableau de bord Supabase.
 alter table public.demandes enable row level security;
 
+-- Accès à l'API : le site obtient uniquement le droit d'insertion.
+revoke all on public.demandes from anon, authenticated;
+grant insert on public.demandes to anon;
+
 drop policy if exists "Le site peut envoyer une demande" on public.demandes;
 create policy "Le site peut envoyer une demande"
   on public.demandes for insert

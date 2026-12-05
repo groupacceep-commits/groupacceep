@@ -7,7 +7,7 @@
    sur les règles RLS de supabase/schema.sql (insertion seule).
    ========================================================= */
 window.ACCEEP_CONFIG = {
-  supabaseUrl: "",
-  supabaseAnonKey: "",
+  supabaseUrl: "https://avwlouwnhrhdaflvxkls.supabase.co",
+  supabaseAnonKey: "sb_publishable_2C-I2UvqSLo-56Ng33W5kw_Tx9NTJE-",
   table: "demandes"
 };

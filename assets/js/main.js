@@ -252,14 +252,12 @@
   async function saveRequest(row) {
     if (!CFG.supabaseUrl || !CFG.supabaseAnonKey) return null;
     try {
+      const headers = { apikey: CFG.supabaseAnonKey, "Content-Type": "application/json", Prefer: "return=minimal" };
+      // Les anciennes clés « anon » (JWT) passent aussi en Bearer ; les clés sb_publishable_ non.
+      if (!CFG.supabaseAnonKey.startsWith("sb_")) headers.Authorization = `Bearer ${CFG.supabaseAnonKey}`;
       const res = await fetch(`${CFG.supabaseUrl.replace(/\/$/, "")}/rest/v1/${CFG.table || "demandes"}`, {
         method: "POST",
-        headers: {
-          apikey: CFG.supabaseAnonKey,
-          Authorization: `Bearer ${CFG.supabaseAnonKey}`,
-          "Content-Type": "application/json",
-          Prefer: "return=minimal"
-        },
+        headers,
         body: JSON.stringify({ ...row, langue: lang })
       });
       return res.ok;
