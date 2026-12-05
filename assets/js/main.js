@@ -1,5 +1,7 @@
 /* =========================================================
    ACCEEP Group – Interactions du site (bilingue FR / EN)
+   Un seul script pour toutes les pages : chaque bloc vérifie
+   que ses éléments existent avant de s'activer.
    ========================================================= */
 (function () {
   "use strict";
@@ -10,11 +12,11 @@
   const LANGS = ["fr", "en"];
   let lang = "fr";
   const T = () => I18N.js[lang];
+  const onLang = []; // fonctions à rappeler à chaque changement de langue
 
   /* =========================================================
      1. Traduction
      ========================================================= */
-  // Le français est dans le HTML : on le mémorise avant la première traduction.
   const textEls = $$("[data-i18n]");
   textEls.forEach(el => { el.dataset.fr = el.innerHTML; });
   const attrEls = $$("[data-i18n-attr]");
@@ -30,14 +32,14 @@
     lang = LANGS.includes(next) ? next : "fr";
     const dict = I18N.en;
     textEls.forEach(el => {
-      const key = el.dataset.i18n;
-      el.innerHTML = lang === "fr" ? el.dataset.fr : (dict[key] ?? el.dataset.fr);
+      el.innerHTML = lang === "fr" ? el.dataset.fr : (dict[el.dataset.i18n] ?? el.dataset.fr);
     });
     attrEls.forEach(el => parseAttrs(el).forEach(([attr, key]) => {
       const fr = frAttrs.get(el)[attr];
       el.setAttribute(attr, lang === "fr" ? fr : (dict[key] ?? fr));
     }));
-    document.title = lang === "fr" ? $("title").dataset.fr : dict["meta.title"];
+    const titleEl = $("title");
+    document.title = lang === "fr" ? titleEl.dataset.fr : (dict[titleEl.dataset.i18n] ?? titleEl.dataset.fr);
     document.documentElement.lang = lang;
     $$(".lang-switch button").forEach(b => {
       const on = b.dataset.lang === lang;
@@ -50,13 +52,12 @@
       url.searchParams.set("lang", lang);
       history.replaceState(null, "", url);
     } catch (e) { /* ex. fichier ouvert en local : l'URL reste inchangée */ }
-
-    renderSlide(false);
-    dots.forEach((d, i) => d.setAttribute("aria-label", `${T().slideAria} ${i + 1}`));
-    if (!modal.hidden && currentService) fillModal(currentService);
-    refreshErrors();
-    success.hidden = true;
-    setMap($(".loc__tab.is-active"));
+    // Les liens vers les autres pages gardent la langue choisie
+    $$('a[href$=".html"], a[href*=".html#"]').forEach(a => {
+      const [path, hash] = a.getAttribute("href").split("#");
+      a.setAttribute("href", `${path.split("?")[0]}?lang=${lang}${hash ? "#" + hash : ""}`);
+    });
+    onLang.forEach(fn => fn());
   }
 
   function initialLang() {
@@ -65,7 +66,6 @@
     try { const saved = localStorage.getItem("acceep-lang"); if (LANGS.includes(saved)) return saved; } catch (e) { /* */ }
     return (navigator.language || "fr").toLowerCase().startsWith("en") ? "en" : "fr";
   }
-
   $$(".lang-switch button").forEach(b => b.addEventListener("click", () => applyLang(b.dataset.lang)));
 
   /* =========================================================
@@ -76,11 +76,11 @@
   const onScroll = () => {
     const y = window.scrollY;
     header.classList.toggle("is-scrolled", y > 10);
-    toTop.classList.toggle("is-visible", y > 600);
+    if (toTop) toTop.classList.toggle("is-visible", y > 600);
   };
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
-  toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+  if (toTop) toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 
   const burger = $("#burger");
   const nav = $("#nav");
@@ -98,78 +98,94 @@
   });
   $$("a", nav).forEach(a => a.addEventListener("click", closeNav));
 
-  const links = $$(".nav__link");
-  const sections = links.map(l => $(l.getAttribute("href"))).filter(Boolean);
-  const spy = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (!e.isIntersecting) return;
-      links.forEach(l => l.classList.toggle("active", l.getAttribute("href") === "#" + e.target.id));
-    });
-  }, { rootMargin: "-45% 0px -50% 0px" });
-  sections.forEach(s => spy.observe(s));
+  // Suivi de la section visible : seulement pour les ancres de la page courante
+  const links = $$(".nav__link").filter(l => (l.getAttribute("href") || "").startsWith("#"));
+  const sections = links.map(l => document.getElementById(l.getAttribute("href").slice(1))).filter(Boolean);
+  if (sections.length) {
+    const spy = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        links.forEach(l => l.classList.toggle("active", l.getAttribute("href") === "#" + e.target.id));
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    sections.forEach(s => spy.observe(s));
+  }
 
   /* =========================================================
      3. Recherche
      ========================================================= */
   const searchBar = $("#searchBar");
   const searchInput = $("#searchInput");
-  $("#searchBtn").addEventListener("click", () => {
-    searchBar.classList.toggle("is-open");
-    if (searchBar.classList.contains("is-open")) setTimeout(() => searchInput.focus(), 250);
-  });
   const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
   const highlight = el => { el.classList.remove("is-highlight"); void el.offsetWidth; el.classList.add("is-highlight"); };
-  $("#searchForm").addEventListener("submit", e => {
-    e.preventDefault();
-    const q = searchInput.value.trim();
-    if (!q) return;
-    const target = $$(".domain, .process__step, .kids, .clean, .future, .way__item, .machine, .equip, .industry, .gallery figure, .faq__item, .loc__tab")
-      .find(el => norm(el.textContent).includes(norm(q)));
-    if (target) {
-      target.scrollIntoView({ behavior: "smooth", block: "center" });
-      if (target.matches("details")) target.open = true;
-      if (target.matches(".loc__tab")) target.click();
-      highlight(target);
-      searchBar.classList.remove("is-open");
-    } else {
-      searchInput.value = "";
-      searchInput.placeholder = T().noResult(q);
-    }
-  });
+  if (searchBar) {
+    $("#searchBtn").addEventListener("click", () => {
+      searchBar.classList.toggle("is-open");
+      if (searchBar.classList.contains("is-open")) setTimeout(() => searchInput.focus(), 250);
+    });
+    $("#searchForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const q = searchInput.value.trim();
+      if (!q) return;
+      const target = $$(".domain, .sol, .process__step, .kids, .clean, .future, .way__item, .machine, .equip, .industry, .gallery figure, .faq__item, .loc__tab, .office3, .ccard")
+        .find(el => norm(el.textContent).includes(norm(q)));
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "center" });
+        if (target.matches("details")) target.open = true;
+        if (target.matches(".loc__tab, .office3")) target.click();
+        highlight(target);
+        searchBar.classList.remove("is-open");
+      } else {
+        searchInput.value = "";
+        searchInput.placeholder = T().noResult(q);
+      }
+    });
+  }
 
   /* =========================================================
-     4. Héro (diaporama)
+     4. Héro (diaporama : texte, photo et fond animé synchronisés)
      ========================================================= */
   const slides = $$(".hero2__slide");
+  const bgSlides = $$(".hero3__bg span");
   const dotsWrap = $("#heroDots");
-  const heroEyebrow = $("#heroEyebrow"), heroTitle = $("#heroTitle"), heroText = $("#heroText");
-  let current = 0, timer;
-  slides.forEach((_, i) => {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.addEventListener("click", () => { goTo(i); restart(); });
-    dotsWrap.appendChild(b);
-  });
-  const dots = $$("button", dotsWrap);
-
-  function renderSlide(animate = true) {
-    const s = T().slides[current];
-    heroEyebrow.textContent = s.eyebrow;
-    heroTitle.innerHTML = s.title;
-    heroText.textContent = s.text;
-    if (animate) [heroEyebrow, heroTitle, heroText].forEach(el => { el.classList.remove("hero2__fade"); void el.offsetWidth; el.classList.add("hero2__fade"); });
+  let current = 0, timer, dots = [];
+  if (slides.length && dotsWrap) {
+    const heroEyebrow = $("#heroEyebrow"), heroTitle = $("#heroTitle"), heroText = $("#heroText");
+    slides.forEach((_, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.addEventListener("click", () => { goTo(i); restart(); });
+      dotsWrap.appendChild(b);
+    });
+    dots = $$("button", dotsWrap);
+    const renderSlide = (animate = true) => {
+      const s = T().slides[current % T().slides.length];
+      heroEyebrow.textContent = s.eyebrow;
+      heroTitle.innerHTML = s.title;
+      heroText.textContent = s.text;
+      if (animate) [heroEyebrow, heroTitle, heroText].forEach(el => { el.classList.remove("hero2__fade"); void el.offsetWidth; el.classList.add("hero2__fade"); });
+    };
+    function goTo(i) {
+      current = (i + slides.length) % slides.length;
+      slides.forEach((s, k) => s.classList.toggle("is-active", k === current));
+      bgSlides.forEach((s, k) => s.classList.toggle("is-active", k === current % bgSlides.length));
+      dots.forEach((d, k) => d.classList.toggle("is-active", k === current));
+      renderSlide();
+    }
+    const restart = () => { clearInterval(timer); timer = setInterval(() => goTo(current + 1), 7000); };
+    $("#prevSlide").addEventListener("click", () => { goTo(current - 1); restart(); });
+    $("#nextSlide").addEventListener("click", () => { goTo(current + 1); restart(); });
+    dots[0].classList.add("is-active");
+    restart();
+    onLang.push(() => {
+      renderSlide(false);
+      dots.forEach((d, i) => d.setAttribute("aria-label", `${T().slideAria} ${i + 1}`));
+    });
+  } else if (bgSlides.length > 1) {
+    // Bandeau de page : fond en fondu enchaîné
+    let k = 0;
+    setInterval(() => { bgSlides[k].classList.remove("is-active"); k = (k + 1) % bgSlides.length; bgSlides[k].classList.add("is-active"); }, 6000);
   }
-  function goTo(i) {
-    current = (i + slides.length) % slides.length;
-    slides.forEach((s, k) => s.classList.toggle("is-active", k === current));
-    dots.forEach((d, k) => d.classList.toggle("is-active", k === current));
-    renderSlide();
-  }
-  const restart = () => { clearInterval(timer); timer = setInterval(() => goTo(current + 1), 7000); };
-  $("#prevSlide").addEventListener("click", () => { goTo(current - 1); restart(); });
-  $("#nextSlide").addEventListener("click", () => { goTo(current + 1); restart(); });
-  dots[0].classList.add("is-active");
-  restart();
 
   /* =========================================================
      5. Fenêtre de détail des services
@@ -183,125 +199,287 @@
     enfance: { icon: "fa-solid fa-children", color: "var(--orange)", img: "assets/img/equipe-experts.jpg" }
   };
   const modal = $("#modal");
-  let lastFocus, currentService = null;
-  const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-
-  function fillModal(id) {
-    const f = T().services[id], st = SERVICE_STYLE[id];
-    modal.style.setProperty("--mc", st.color);
-    $("#modalIcon").className = st.icon;
-    $("#modalImg").src = st.img;
-    $("#modalMedia").hidden = !st.img;
-    $("#modalTitle").textContent = f.titre;
-    $("#modalDesc").textContent = f.desc;
-    $("#modalSkills").innerHTML = f.skills.map(s => `<li>${esc(s)}</li>`).join("");
-    $("#modalJobs").innerHTML = f.jobs.map(s => `<li>${esc(s)}</li>`).join("");
-    $("#modalDuree").textContent = f.meta1;
-    $("#modalDiplome").textContent = f.meta2;
-    $("#modalCta").dataset.service = id;
-  }
-  function openModal(id) {
-    if (!T().services[id]) return;
-    lastFocus = document.activeElement;
-    currentService = id;
-    fillModal(id);
-    modal.hidden = false;
-    document.body.style.overflow = "hidden";
-    $(".modal__close", modal).focus();
-  }
-  function closeModal() {
-    modal.hidden = true;
-    currentService = null;
-    document.body.style.overflow = "";
-    if (lastFocus) lastFocus.focus();
-  }
-  $$("[data-open]").forEach(b => {
-    b.addEventListener("click", () => openModal(b.dataset.open));
-    if (b.getAttribute("role") === "button") b.addEventListener("keydown", e => {
-      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openModal(b.dataset.open); }
+  let currentService = null;
+  if (modal) {
+    let lastFocus;
+    const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const fillModal = id => {
+      const f = T().services[id], st = SERVICE_STYLE[id];
+      modal.style.setProperty("--mc", st.color);
+      $("#modalIcon").className = st.icon;
+      $("#modalImg").src = st.img;
+      $("#modalMedia").hidden = !st.img;
+      $("#modalTitle").textContent = f.titre;
+      $("#modalDesc").textContent = f.desc;
+      $("#modalSkills").innerHTML = f.skills.map(s => `<li>${esc(s)}</li>`).join("");
+      $("#modalJobs").innerHTML = f.jobs.map(s => `<li>${esc(s)}</li>`).join("");
+      $("#modalDuree").textContent = f.meta1;
+      $("#modalDiplome").textContent = f.meta2;
+      $("#modalCta").dataset.service = id;
+      $("#modalMore").setAttribute("href", `solutions.html?lang=${lang}#${id}`);
+    };
+    const openModal = id => {
+      if (!T().services[id]) return;
+      lastFocus = document.activeElement;
+      currentService = id;
+      fillModal(id);
+      modal.hidden = false;
+      document.body.style.overflow = "hidden";
+      $(".modal__close", modal).focus();
+    };
+    const closeModal = () => {
+      modal.hidden = true;
+      currentService = null;
+      document.body.style.overflow = "";
+      if (lastFocus) lastFocus.focus();
+    };
+    $$("[data-open]").forEach(b => {
+      b.addEventListener("click", () => openModal(b.dataset.open));
+      if (b.getAttribute("role") === "button") b.addEventListener("keydown", e => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openModal(b.dataset.open); }
+      });
     });
-  });
-  $$("[data-close]", modal).forEach(el => el.addEventListener("click", closeModal));
-  document.addEventListener("keydown", e => { if (e.key === "Escape" && !modal.hidden) closeModal(); });
-
-  const selectService = $("#filiere");
-  $("#modalCta").addEventListener("click", e => { selectService.value = e.currentTarget.dataset.service; });
-  $$("[data-join]").forEach(a => a.addEventListener("click", () => { selectService.value = "membre"; }));
-  $$(".mega [data-activite]").forEach(a => a.addEventListener("click", () => {
-    const tile = $(`.domain[data-open="${a.dataset.activite}"]`);
-    if (tile) setTimeout(() => highlight(tile), 400);
-  }));
+    $$("[data-close]", modal).forEach(el => el.addEventListener("click", closeModal));
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && !modal.hidden) closeModal(); });
+    const selectService = $("#filiere");
+    if (selectService) $("#modalCta").addEventListener("click", e => { selectService.value = e.currentTarget.dataset.service; });
+    onLang.push(() => { if (!modal.hidden && currentService) fillModal(currentService); });
+  }
 
   /* =========================================================
-     6. Formulaire de demande
+     6. Formulaire rapide (page d'accueil)
      ========================================================= */
   const form = $("#signupForm");
-  const success = $("#formSuccess");
-  const rules = {
-    nom: v => v.trim().length >= 2,
-    prenom: v => v.trim().length >= 2,
-    tel: v => /^\+?[\d\s.()-]{8,}$/.test(v.trim()),
-    email: v => !v.trim() || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()),
-    filiere: v => !!v,
-    niveau: v => !!v
-  };
-  function validateField(name) {
-    const input = form.elements[name];
-    const ok = rules[name](input.value);
-    const field = input.closest(".field");
-    field.classList.toggle("is-invalid", !ok);
-    $("small", field).textContent = ok ? "" : T().err[name];
-    return ok;
-  }
-  function refreshErrors() {
-    Object.keys(rules).forEach(n => { if (form.elements[n].closest(".field").classList.contains("is-invalid")) validateField(n); });
-    const ce = $("#consentErr");
-    if (ce.textContent) ce.textContent = T().err.consent;
-  }
-  Object.keys(rules).forEach(n => {
-    form.elements[n].addEventListener("blur", () => validateField(n));
-    form.elements[n].addEventListener("input", () => {
-      if (form.elements[n].closest(".field").classList.contains("is-invalid")) validateField(n);
+  if (form) {
+    const success = $("#formSuccess");
+    const rules = {
+      nom: v => v.trim().length >= 2,
+      prenom: v => v.trim().length >= 2,
+      tel: v => /^\+?[\d\s.()-]{8,}$/.test(v.trim()),
+      email: v => !v.trim() || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()),
+      filiere: v => !!v,
+      niveau: v => !!v
+    };
+    const validateField = name => {
+      const input = form.elements[name];
+      const ok = rules[name](input.value);
+      const field = input.closest(".field");
+      field.classList.toggle("is-invalid", !ok);
+      $("small", field).textContent = ok ? "" : T().err[name];
+      return ok;
+    };
+    Object.keys(rules).forEach(n => {
+      form.elements[n].addEventListener("blur", () => validateField(n));
+      form.elements[n].addEventListener("input", () => {
+        if (form.elements[n].closest(".field").classList.contains("is-invalid")) validateField(n);
+      });
     });
-  });
-  form.addEventListener("submit", e => {
-    e.preventDefault();
-    const ok = Object.keys(rules).map(validateField).every(Boolean);
-    const consent = $("#consent").checked;
-    $("#consentErr").textContent = consent ? "" : T().err.consent;
-    if (!ok || !consent) {
-      const first = $(".is-invalid input, .is-invalid select", form);
-      if (first) first.focus();
-      return;
-    }
-    const prenom = form.elements.prenom.value.trim();
-    const v = form.elements.filiere.value;
-    const label = T().services[v] ? T().services[v].titre : T().requestTypes[v];
-    $("span", success).textContent = T().success(prenom, label);
-    success.hidden = false;
-    form.reset();
-  });
+    $$("[data-join]").forEach(a => a.addEventListener("click", () => { form.elements.filiere.value = "membre"; }));
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      const ok = Object.keys(rules).map(validateField).every(Boolean);
+      const consent = $("#consent").checked;
+      $("#consentErr").textContent = consent ? "" : T().err.consent;
+      if (!ok || !consent) {
+        const first = $(".is-invalid input, .is-invalid select", form);
+        if (first) first.focus();
+        return;
+      }
+      const v = form.elements.filiere.value;
+      const label = T().services[v] ? T().services[v].titre : T().requestTypes[v];
+      $("span", success).textContent = T().success(form.elements.prenom.value.trim(), label);
+      success.hidden = false;
+      form.reset();
+    });
+    onLang.push(() => {
+      Object.keys(rules).forEach(n => { if (form.elements[n].closest(".field").classList.contains("is-invalid")) validateField(n); });
+      const ce = $("#consentErr");
+      if (ce.textContent) ce.textContent = T().err.consent;
+      success.hidden = true;
+    });
+  }
 
   /* =========================================================
-     7. Localisation (onglets + carte)
+     7. Page Contact : formulaire dynamique
+     ========================================================= */
+  const cform = $("#contactForm");
+  if (cform) {
+    const out = $("#cformDone");
+    const progress = $(".form__progress span", cform);
+    const typeOf = () => (cform.querySelector('input[name="type"]:checked') || {}).value || "projet";
+    const visible = el => !el.closest("[hidden]");
+    const showFor = () => {
+      const t = typeOf();
+      cform.dataset.type = t;
+      $$("[data-show]", cform).forEach(el => { el.hidden = !el.dataset.show.split(" ").includes(t); });
+      updateProgress();
+    };
+    const rules = {
+      cnom: v => v.trim().length >= 2,
+      cprenom: v => v.trim().length >= 2,
+      cemail: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()),
+      ctel: v => /^\+?[\d\s.()-]{8,}$/.test(v.trim()),
+      cpays: v => !!v,
+      cdomaine: v => !!v,
+      corg: v => v.trim().length >= 2,
+      corgtype: v => !!v,
+      csujet: v => v.trim().length >= 3,
+      cmessage: v => typeOf() !== "message" || v.trim().length >= 10
+    };
+    const active = () => Object.keys(rules).filter(n => cform.elements[n] && visible(cform.elements[n]));
+    const check = (name, show = true) => {
+      const input = cform.elements[name];
+      const ok = rules[name](input.value);
+      if (show) {
+        const field = input.closest(".field");
+        field.classList.toggle("is-invalid", !ok);
+        $("small", field).textContent = ok ? "" : (T().err[name] || T().err.generic);
+      }
+      return ok;
+    };
+    function updateProgress() {
+      const names = active();
+      const done = names.filter(n => check(n, false)).length + ($("#cconsent").checked ? 1 : 0);
+      progress.style.width = Math.round(done / (names.length + 1) * 100) + "%";
+    }
+    $$('input[name="type"]', cform).forEach(r => r.addEventListener("change", showFor));
+    Object.keys(rules).forEach(n => {
+      const el = cform.elements[n];
+      if (!el) return;
+      el.addEventListener("blur", () => check(n));
+      el.addEventListener("input", () => { if (el.closest(".field").classList.contains("is-invalid")) check(n); updateProgress(); });
+      el.addEventListener("change", updateProgress);
+    });
+    $("#cconsent").addEventListener("change", updateProgress);
+
+    // Puissance estimée : curseur avec affichage
+    const power = $("#cpuissance"), powerOut = $("#cpuissanceOut");
+    const STEPS = [1, 3, 5, 10, 25, 50, 100, 250, 500, 1000, 5000, 10000, 50000, 100000, 500000];
+    const fmtPower = kw => kw >= 1000 ? `${(kw / 1000).toLocaleString(lang)} MW` : `${kw} kW`;
+    const showPower = () => { powerOut.textContent = fmtPower(STEPS[+power.value]); };
+    if (power) { power.max = STEPS.length - 1; power.addEventListener("input", showPower); onLang.push(showPower); }
+
+    // Type présélectionné depuis l'adresse : contact.html#adhesion ou ?type=message
+    const fromHash = { adhesion: "adhesion", partenariat: "partenariat", message: "message" }[location.hash.slice(1)];
+    const fromQuery = new URLSearchParams(location.search).get("type");
+    const pre = fromQuery || fromHash;
+    if (pre && cform.querySelector(`input[name="type"][value="${pre}"]`)) cform.querySelector(`input[name="type"][value="${pre}"]`).checked = true;
+    const preDomain = new URLSearchParams(location.search).get("domaine");
+    if (preDomain && cform.elements.cdomaine) cform.elements.cdomaine.value = preDomain;
+    $$("[data-pick-type]").forEach(a => a.addEventListener("click", () => {
+      const r = cform.querySelector(`input[name="type"][value="${a.dataset.pickType}"]`);
+      if (r) { r.checked = true; showFor(); }
+    }));
+    showFor();
+
+    cform.addEventListener("submit", e => {
+      e.preventDefault();
+      const ok = active().map(n => check(n)).every(Boolean);
+      const consent = $("#cconsent").checked;
+      $("#cconsentErr").textContent = consent ? "" : T().err.consent;
+      if (!ok || !consent) {
+        const first = $(".is-invalid input, .is-invalid select, .is-invalid textarea", cform);
+        if (first) first.focus();
+        return;
+      }
+      // Récapitulatif + envoi par messagerie
+      const f = cform.elements;
+      const typeLabel = $(`input[name="type"]:checked + span b`, cform).textContent.trim();
+      const lines = [
+        `${T().mail.type} : ${typeLabel}`,
+        `${T().mail.name} : ${f.cprenom.value.trim()} ${f.cnom.value.trim()}`,
+        `${T().mail.email} : ${f.cemail.value.trim()}`,
+        `${T().mail.phone} : ${f.ctel.value.trim()}`,
+        `${T().mail.country} : ${f.cpays.options[f.cpays.selectedIndex].text}`
+      ];
+      const t = typeOf();
+      if (t === "projet") {
+        lines.push(`${T().mail.domain} : ${f.cdomaine.options[f.cdomaine.selectedIndex].text}`);
+        lines.push(`${T().mail.power} : ${powerOut.textContent}`);
+        const sites = $$('input[name="csite"]:checked', cform).map(c => c.nextElementSibling.textContent.trim());
+        if (sites.length) lines.push(`${T().mail.site} : ${sites.join(", ")}`);
+        lines.push(`${T().mail.delay} : ${f.cdelai.options[f.cdelai.selectedIndex].text}`);
+      }
+      if (t === "adhesion" || t === "partenariat") {
+        lines.push(`${T().mail.org} : ${f.corg.value.trim()} (${f.corgtype.options[f.corgtype.selectedIndex].text})`);
+        if (f.cweb.value.trim()) lines.push(`${T().mail.web} : ${f.cweb.value.trim()}`);
+      }
+      if (t === "message") lines.push(`${T().mail.subject} : ${f.csujet.value.trim()}`);
+      if (f.cmessage.value.trim()) lines.push("", f.cmessage.value.trim());
+      const subject = `[ACCEEP] ${typeLabel} – ${f.cprenom.value.trim()} ${f.cnom.value.trim()}`;
+      $("#cformMail").href = `mailto:contact@acceep-group.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
+      $("#cformRecap").textContent = lines.join("\n");
+      $("#cformThanks").textContent = T().successContact(f.cprenom.value.trim());
+      cform.hidden = true;
+      out.hidden = false;
+      out.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    $("#cformAgain").addEventListener("click", () => {
+      cform.reset();
+      out.hidden = true;
+      cform.hidden = false;
+      showFor();
+      if (power) showPower();
+    });
+    onLang.push(() => {
+      active().forEach(n => { if (cform.elements[n].closest(".field").classList.contains("is-invalid")) check(n); });
+      const ce = $("#cconsentErr");
+      if (ce.textContent) ce.textContent = T().err.consent;
+    });
+  }
+
+  /* =========================================================
+     8. Cartes des bureaux (accueil : onglets ; contact : cartes)
      ========================================================= */
   const mapFrame = $("#mapFrame");
-  function setMap(tab) {
-    if (!tab) return;
-    const src = `https://maps.google.com/maps?q=${encodeURIComponent(tab.dataset.map)}&z=15&hl=${lang}&output=embed`;
-    if (mapFrame.getAttribute("src") !== src) mapFrame.setAttribute("src", src);
-  }
-  $$(".loc__tab").forEach(tab => {
-    const select = () => {
-      $$(".loc__tab").forEach(t => { t.classList.toggle("is-active", t === tab); t.setAttribute("aria-selected", String(t === tab)); });
-      setMap(tab);
+  if (mapFrame) {
+    const tabs = $$(".loc__tab, .office3");
+    const setMap = tab => {
+      if (!tab) return;
+      const src = `https://maps.google.com/maps?q=${encodeURIComponent(tab.dataset.map)}&z=15&hl=${lang}&output=embed`;
+      if (mapFrame.getAttribute("src") !== src) mapFrame.setAttribute("src", src);
     };
-    tab.addEventListener("click", e => { if (!e.target.closest("a")) select(); });
-    tab.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(); } });
-  });
+    tabs.forEach(tab => {
+      const select = () => {
+        tabs.forEach(t => { t.classList.toggle("is-active", t === tab); t.setAttribute("aria-selected", String(t === tab)); });
+        setMap(tab);
+      };
+      tab.addEventListener("click", e => { if (!e.target.closest("a")) select(); });
+      tab.addEventListener("keydown", e => { if (e.target === tab && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); select(); } });
+    });
+    onLang.push(() => setMap(tabs.find(t => t.classList.contains("is-active"))));
+  }
 
   /* =========================================================
-     8. Compteurs et apparitions au défilement
+     9. Page Solutions : galeries et sous-navigation
+     ========================================================= */
+  $$(".sol__media").forEach(media => {
+    const imgs = $$(".sol__main img", media), thumbs = $$(".sol__thumbs button", media);
+    if (imgs.length < 2) return;
+    let i = 0, auto;
+    const show = k => {
+      i = (k + imgs.length) % imgs.length;
+      imgs.forEach((im, n) => im.classList.toggle("is-active", n === i));
+      thumbs.forEach((t, n) => { t.classList.toggle("is-active", n === i); t.setAttribute("aria-pressed", String(n === i)); });
+    };
+    const play = () => { clearInterval(auto); auto = setInterval(() => show(i + 1), 5000); };
+    thumbs.forEach((t, n) => t.addEventListener("click", () => { show(n); play(); }));
+    show(0);
+    play();
+  });
+  const subLinks = $$(".subnav a");
+  if (subLinks.length) {
+    const solSpy = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        subLinks.forEach(l => l.classList.toggle("is-current", l.getAttribute("href") === "#" + e.target.id));
+      });
+    }, { rootMargin: "-40% 0px -55% 0px" });
+    $$(".sol").forEach(s => solSpy.observe(s));
+  }
+
+  /* =========================================================
+     10. Compteurs et apparitions au défilement
      ========================================================= */
   const counters = new IntersectionObserver(entries => {
     entries.forEach(e => {
@@ -319,7 +497,7 @@
   }, { threshold: .5 });
   $$("[data-count]").forEach(el => counters.observe(el));
 
-  const revealEls = $$(".section__head, .domain, .process__step, .kids__photo, .clean__img, .future__box, .about2, .way__item, .stat, .equip__img, .industry__media, .machine, .gallery figure, .signup__info, .form, .faq__item, .loc__tab, .loc__map");
+  const revealEls = $$(".section__head, .domain, .process__step, .kids__photo, .clean__img, .future__box, .about2, .way__item, .stat, .equip__img, .industry__media, .machine, .gallery figure, .signup__info, #signupForm, .faq__item, .loc__tab, .loc__map, .sol__media, .ccard, .office3");
   revealEls.forEach(el => el.classList.add("reveal"));
   const revealer = new IntersectionObserver(entries => {
     entries.forEach(e => {
@@ -332,7 +510,11 @@
   }, { threshold: .12 });
   revealEls.forEach((el, i) => { el.style.transitionDelay = (i % 4) * 80 + "ms"; revealer.observe(el); });
 
-  $("#year").textContent = new Date().getFullYear();
+  const year = $("#year");
+  if (year) year.textContent = new Date().getFullYear();
+
+  // Mouvement réduit : on fige aussi les animations SVG du paysage
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) $$("svg").forEach(s => s.pauseAnimations && s.pauseAnimations());
 
   /* Langue initiale (URL ?lang=, choix mémorisé, puis langue du navigateur) */
   applyLang(initialLang());

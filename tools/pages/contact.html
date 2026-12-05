@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="meta.contactTitle">Contact – ACCEEP Group : devis, adhésion, partenariat</title>
+  <meta name="description" data-i18n-attr="content:meta.contactDesc" content="Contactez ACCEEP Group : demande de devis, adhésion au consortium, partenariat ou question. Bureaux à Fremont (USA), Lubumbashi (RDC) et Lomé (Togo).">
+<!--@HEAD-->
+</head>
+<body>
+<!--@HEADER-->
+
+<main>
+<!-- ============ BANDEAU ============ -->
+<section class="page-hero">
+  <div class="hero3__bg" aria-hidden="true">
+    <span class="is-active" style="background-image:url('assets/img/ingenieurs-site.jpg')"></span>
+    <span style="background-image:url('assets/img/vehicules.jpg')"></span>
+  </div>
+  <div class="hero3__particles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="container">
+    <div>
+      <p class="crumbs"><a href="index.html" data-i18n="nav.home">Accueil</a> <i class="fa-solid fa-chevron-right"></i> <span data-i18n="nav.contact">Contact</span></p>
+      <h1 data-i18n="cp.title">Contactez ACCEEP <span>dès aujourd'hui !</span></h1>
+      <p data-i18n="join.lead">L'avenir d'une énergie propre et équitable commence maintenant.</p>
+    </div>
+    <!--@SUNLOGO-->
+  </div>
+  <!--@SCENE-->
+</section>
+
+<!-- ============ ACCÈS RAPIDES ============ -->
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div class="contact-cards">
+      <div class="ccard" style="--c:var(--green)"><span class="ccard__icon"><i class="fa-solid fa-file-invoice"></i></span><h3 data-i18n="cta.quote">Demander un devis</h3><p data-i18n="cp.c1">Solaire, éolien, machines, ingénierie : décrivez votre projet.</p><a href="#formulaire" class="ccard__link" data-pick-type="projet"><span data-i18n="cp.go">Commencer</span> <i class="fa-solid fa-arrow-right"></i></a></div>
+      <div class="ccard" style="--c:var(--blue)"><span class="ccard__icon"><i class="fa-solid fa-handshake"></i></span><h3 data-i18n="nav.join">Rejoindre le consortium</h3><p data-i18n="cp.c2">Entreprises, institutions et partenaires techniques.</p><a href="#formulaire" class="ccard__link" data-pick-type="adhesion"><span data-i18n="cp.go">Commencer</span> <i class="fa-solid fa-arrow-right"></i></a></div>
+      <div class="ccard" style="--c:var(--orange)"><span class="ccard__icon"><i class="fa-solid fa-hand-holding-dollar"></i></span><h3 data-i18n="cp.t3">Partenariat &amp; investissement</h3><p data-i18n="cp.c3">Financer ou co-développer des projets d'énergie propre.</p><a href="#formulaire" class="ccard__link" data-pick-type="partenariat"><span data-i18n="cp.go">Commencer</span> <i class="fa-solid fa-arrow-right"></i></a></div>
+      <div class="ccard" style="--c:var(--navy)"><span class="ccard__icon"><i class="fa-solid fa-phone-volume"></i></span><h3 data-i18n="join.call">Appeler un bureau</h3><p data-i18n="cp.c4">USA, RD Congo ou Togo : parlez directement à notre équipe.</p><a href="#bureaux" class="ccard__link"><span data-i18n="cp.see">Voir les bureaux</span> <i class="fa-solid fa-arrow-right"></i></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FORMULAIRE ============ -->
+<section class="section section--tint" id="formulaire">
+  <div class="container cform">
+    <aside class="cform__aside">
+      <span class="eyebrow eyebrow--left" style="color:var(--orange)" data-i18n="future.eyebrow">Lançons-nous !</span>
+      <h2 data-i18n="cp.asideTitle">Une seule conversation peut tout changer</h2>
+      <p data-i18n="join.text">Changez le cours de votre avenir grâce à une seule conversation avec ACCEEP. Chaque année, nos projets améliorent la vie de personnes et de communautés à travers le monde.</p>
+      <ul>
+        <li><i class="fa-solid fa-clock"></i><span><b data-i18n="cp.a1">Réponse rapide</b><small data-i18n="cp.a1d">Un ingénieur étudie votre demande.</small></span></li>
+        <li><i class="fa-solid fa-ruler-combined"></i><span><b data-i18n="cp.a2">Étude sur mesure</b><small data-i18n="cp.a2d">Solution dimensionnée selon votre site.</small></span></li>
+        <li><i class="fa-solid fa-shield-halved"></i><span><b data-i18n="cp.a3">Données protégées</b><small data-i18n="cp.a3d">Utilisées uniquement pour vous répondre.</small></span></li>
+      </ul>
+      <p style="margin:0"><i class="fa-solid fa-envelope" style="color:var(--orange)"></i> <a href="mailto:contact@acceep-group.com" style="color:#fff">contact@acceep-group.com</a></p>
+    </aside>
+
+    <div>
+      <form class="form" id="contactForm" novalidate data-type="projet">
+        <h3 class="form__title"><i class="fa-regular fa-pen-to-square"></i> <span data-i18n="cp.formTitle">Votre demande</span></h3>
+        <div class="form__progress" aria-hidden="true"><span></span></div>
+
+        <fieldset class="types" style="border:0;padding:0;margin:0 0 1.6rem">
+          <legend class="sr-only" data-i18n="cp.typeLegend">Type de demande</legend>
+          <label class="type" style="--c:var(--green)"><input type="radio" name="type" value="projet" checked><span><i class="fa-solid fa-solar-panel"></i><b data-i18n="cp.type1">Devis projet</b></span></label>
+          <label class="type" style="--c:var(--blue)"><input type="radio" name="type" value="adhesion"><span><i class="fa-solid fa-handshake"></i><b data-i18n="cp.type2">Adhésion</b></span></label>
+          <label class="type" style="--c:var(--orange)"><input type="radio" name="type" value="partenariat"><span><i class="fa-solid fa-hand-holding-dollar"></i><b data-i18n="cp.type3">Partenariat</b></span></label>
+          <label class="type" style="--c:var(--navy)"><input type="radio" name="type" value="message"><span><i class="fa-regular fa-envelope"></i><b data-i18n="cp.type4">Question</b></span></label>
+        </fieldset>
+
+        <div class="form__row">
+          <div class="field"><label for="cnom" data-i18n="form.last">Nom *</label><input id="cnom" name="cnom" type="text" autocomplete="family-name"><small></small></div>
+          <div class="field"><label for="cprenom" data-i18n="form.first">Prénom(s) *</label><input id="cprenom" name="cprenom" type="text" autocomplete="given-name"><small></small></div>
+        </div>
+        <div class="form__row">
+          <div class="field"><label for="cemail" data-i18n="cp.email">E-mail *</label><input id="cemail" name="cemail" type="email" data-i18n-attr="placeholder:form.emailPh" placeholder="exemple@mail.com" autocomplete="email"><small></small></div>
+          <div class="field"><label for="ctel" data-i18n="form.phone">Téléphone *</label><input id="ctel" name="ctel" type="tel" data-i18n-attr="placeholder:form.phonePh" placeholder="Votre numéro" autocomplete="tel"><small></small></div>
+        </div>
+        <div class="field"><label for="cpays" data-i18n="form.country">Pays *</label>
+          <select id="cpays" name="cpays">
+            <option value="" data-i18n="form.choose">— Choisir —</option>
+            <option value="TG">Togo</option><option value="CD" data-i18n="country.cd">RD Congo</option><option value="US" data-i18n="country.us">États-Unis</option><option value="other" data-i18n="country.other">Autre pays</option>
+          </select><small></small></div>
+
+        <!-- Projet -->
+        <div data-show="projet">
+          <div class="form__row">
+            <div class="field"><label for="cdomaine" data-i18n="cp.domain">Domaine *</label>
+              <select id="cdomaine" name="cdomaine">
+                <option value="" data-i18n="form.choose">— Choisir —</option>
+                <option value="solaire" data-i18n="svc.solar">Systèmes solaires</option>
+                <option value="eolien" data-i18n="svc.wind">Systèmes éoliens</option>
+                <option value="industrie" data-i18n="form.optIndustry">Fabrication avancée &amp; machines</option>
+                <option value="ingenierie" data-i18n="svc.eng">Ingénierie &amp; conception</option>
+                <option value="agricole" data-i18n="svc.agri">Agriculture &amp; irrigation</option>
+                <option value="enfance" data-i18n="svc.kids">Développement de l'enfant</option>
+              </select><small></small></div>
+            <div class="field"><label for="cdelai" data-i18n="cp.delay">Délai souhaité</label>
+              <select id="cdelai" name="cdelai">
+                <option value="1" data-i18n="cp.d1">Moins de 3 mois</option>
+                <option value="2" data-i18n="cp.d2">3 à 6 mois</option>
+                <option value="3" data-i18n="cp.d3">6 à 12 mois</option>
+                <option value="4" data-i18n="cp.d4">Plus de 12 mois</option>
+              </select></div>
+          </div>
+          <div class="field"><label for="cpuissance"><span data-i18n="cp.power">Puissance estimée</span> : <output class="range-out" id="cpuissanceOut" for="cpuissance">10 kW</output></label>
+            <input type="range" id="cpuissance" name="cpuissance" min="0" max="14" value="3" step="1"></div>
+          <div class="field"><span class="label-like" data-i18n="cp.site">Type de site</span>
+            <div class="chips-input">
+              <label><input type="checkbox" name="csite" value="res"><span data-i18n="cp.s1">Résidentiel</span></label>
+              <label><input type="checkbox" name="csite" value="com"><span data-i18n="cp.s2">Commercial</span></label>
+              <label><input type="checkbox" name="csite" value="ind"><span data-i18n="cp.s3">Industriel</span></label>
+              <label><input type="checkbox" name="csite" value="agri"><span data-i18n="cp.s4">Agricole</span></label>
+              <label><input type="checkbox" name="csite" value="pub"><span data-i18n="cp.s5">Collectivité</span></label>
+              <label><input type="checkbox" name="csite" value="iso"><span data-i18n="cp.s6">Site isolé</span></label>
+            </div></div>
+        </div>
+
+        <!-- Adhésion / partenariat -->
+        <div data-show="adhesion partenariat">
+          <div class="form__row">
+            <div class="field"><label for="corg" data-i18n="cp.org">Organisation *</label><input id="corg" name="corg" type="text" autocomplete="organization"><small></small></div>
+            <div class="field"><label for="corgtype" data-i18n="cp.orgType">Type d'organisation *</label>
+              <select id="corgtype" name="corgtype">
+                <option value="" data-i18n="form.choose">— Choisir —</option>
+                <option value="ent" data-i18n="cp.o1">Entreprise</option>
+                <option value="pub" data-i18n="cp.o2">Institution publique</option>
+                <option value="inv" data-i18n="cp.o3">Investisseur</option>
+                <option value="ong" data-i18n="cp.o4">ONG / bailleur</option>
+                <option value="uni" data-i18n="cp.o5">Université / école</option>
+                <option value="aut" data-i18n="cp.o6">Autre</option>
+              </select><small></small></div>
+          </div>
+          <div class="field"><label for="cweb" data-i18n="cp.web">Site web</label><input id="cweb" name="cweb" type="url" placeholder="https://"></div>
+        </div>
+
+        <!-- Question -->
+        <div data-show="message">
+          <div class="field"><label for="csujet" data-i18n="cp.subject">Sujet *</label><input id="csujet" name="csujet" type="text"><small></small></div>
+        </div>
+
+        <div class="field"><label for="cmessage" data-i18n="form.msg">Décrivez votre projet</label><textarea id="cmessage" name="cmessage" rows="4" data-i18n-attr="placeholder:form.msgPh" placeholder="Localisation, puissance souhaitée, surface à irriguer, machine recherchée, délais…"></textarea><small></small></div>
+        <label class="check"><input type="checkbox" id="cconsent"> <span data-i18n="form.consent">J'accepte d'être recontacté(e) par ACCEEP Group.</span></label>
+        <small class="check__err" id="cconsentErr"></small>
+        <button type="submit" class="btn btn--green btn--block btn--glow"><i class="fa-solid fa-paper-plane"></i> <span data-i18n="form.send">Envoyer ma demande</span></button>
+      </form>
+
+      <div class="form cform__done" id="cformDone" hidden>
+        <div class="cform__ok"><i class="fa-solid fa-circle-check"></i></div>
+        <h3 id="cformThanks"></h3>
+        <p data-i18n="cp.doneText">Dernière étape : envoyez ce récapitulatif à notre équipe depuis votre messagerie.</p>
+        <pre id="cformRecap" class="cform__recap"></pre>
+        <div class="sol__cta">
+          <a id="cformMail" href="#" class="btn btn--green"><i class="fa-solid fa-envelope"></i> <span data-i18n="cp.sendMail">Envoyer par e-mail</span></a>
+          <button type="button" id="cformAgain" class="btn btn--outline-blue"><i class="fa-solid fa-rotate-left"></i> <span data-i18n="cp.again">Nouvelle demande</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BUREAUX ============ -->
+<section class="section" id="bureaux">
+  <div class="container">
+    <div class="section__head">
+      <span class="eyebrow" data-i18n="nav.offices">Nos implantations</span>
+      <h2 class="section__title" data-i18n="loc.title">Trois bureaux, une même mission</h2>
+      <p class="section__sub" data-i18n="loc.sub">Choisissez un bureau pour l'afficher sur la carte.</p>
+    </div>
+    <div class="offices3">
+      <article class="office3 is-active" tabindex="0" role="button" aria-selected="true" data-map="4009 Pestana Place Suite B, Fremont, CA 94538, USA">
+        <div class="office3__head"><span class="office__flag" aria-hidden="true"><svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#fff"/><g fill="#b22234"><rect width="60" height="3.08"/><rect y="6.15" width="60" height="3.08"/><rect y="12.3" width="60" height="3.08"/><rect y="18.46" width="60" height="3.08"/><rect y="24.6" width="60" height="3.08"/><rect y="30.77" width="60" height="3.08"/><rect y="36.92" width="60" height="3.08"/></g><rect width="26" height="21.5" fill="#3c3b6e"/></svg></span><div><small data-i18n="cp.hq">Siège</small><h3 data-i18n="loc.us">Fremont – États-Unis</h3></div></div>
+        <div class="office3__body"><p><i class="fa-solid fa-location-dot"></i> <span>4009 Pestana Place Suite B, Fremont, CA 94538</span></p><p><i class="fa-solid fa-phone"></i> <span>+1 510 774 8495</span></p></div>
+        <div class="office3__actions"><a href="tel:+15107748495" class="btn btn--green btn--sm"><i class="fa-solid fa-phone"></i> <span data-i18n="cp.call">Appeler</span></a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=4009%20Pestana%20Place%20Suite%20B%2C%20Fremont%2C%20CA%2094538" target="_blank" rel="noopener" class="btn btn--outline-blue btn--sm"><i class="fa-solid fa-diamond-turn-right"></i> <span data-i18n="cp.route">Itinéraire</span></a></div>
+      </article>
+      <article class="office3" tabindex="0" role="button" aria-selected="false" data-map="Makutano, Lubumbashi, Haut-Katanga, RD Congo">
+        <div class="office3__head"><span class="office__flag" aria-hidden="true"><svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#007fff"/><path d="M0 40 L0 32 L48 0 L60 0 L60 8 L12 40 Z" fill="#f7d618"/><path d="M0 40 L0 36 L54 0 L60 0 L60 4 L6 40 Z" fill="#ce1021"/><polygon points="10,4 11.8,9.4 17.5,9.4 12.9,12.7 14.6,18 10,14.7 5.4,18 7.1,12.7 2.5,9.4 8.2,9.4" fill="#f7d618"/></svg></span><div><small data-i18n="cp.africa">Afrique centrale</small><h3 data-i18n="loc.cd">Lubumbashi – RD Congo</h3></div></div>
+        <div class="office3__body"><p><i class="fa-solid fa-location-dot"></i> <span data-i18n="loc.cdAddr">13053 Mamayemo, Makutano, Commune et Ville de Lubumbashi, Province du Haut-Katanga</span></p><p><i class="fa-solid fa-phone"></i> <span>+243 840 615 823</span></p></div>
+        <div class="office3__actions"><a href="tel:+243840615823" class="btn btn--green btn--sm"><i class="fa-solid fa-phone"></i> <span data-i18n="cp.call">Appeler</span></a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Makutano%2C%20Lubumbashi" target="_blank" rel="noopener" class="btn btn--outline-blue btn--sm"><i class="fa-solid fa-diamond-turn-right"></i> <span data-i18n="cp.route">Itinéraire</span></a></div>
+      </article>
+      <article class="office3" tabindex="0" role="button" aria-selected="false" data-map="Boulevard de la CEDEAO, Lomé, Togo">
+        <div class="office3__head"><span class="office__flag" aria-hidden="true"><svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#006a4e"/><rect y="8" width="60" height="8" fill="#ffce00"/><rect y="24" width="60" height="8" fill="#ffce00"/><rect width="24" height="24" fill="#d21034"/><polygon points="12,4.5 13.9,10 19.6,10 15,13.4 16.7,19 12,15.6 7.3,19 9,13.4 4.4,10 10.1,10" fill="#fff"/></svg></span><div><small data-i18n="cp.west">Afrique de l'Ouest</small><h3 data-i18n="loc.tg">Lomé – Togo</h3></div></div>
+        <div class="office3__body"><p><i class="fa-solid fa-location-dot"></i> <span data-i18n="loc.tgAddr">Contournement du Boulevard de la CEDEAO</span></p><p><i class="fa-solid fa-phone"></i> <span>+228 90 77 77 44</span></p></div>
+        <div class="office3__actions"><a href="tel:+22890777744" class="btn btn--green btn--sm"><i class="fa-solid fa-phone"></i> <span data-i18n="cp.call">Appeler</span></a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Boulevard%20de%20la%20CEDEAO%2C%20Lom%C3%A9" target="_blank" rel="noopener" class="btn btn--outline-blue btn--sm"><i class="fa-solid fa-diamond-turn-right"></i> <span data-i18n="cp.route">Itinéraire</span></a></div>
+      </article>
+    </div>
+    <div class="map-wide"><iframe id="mapFrame" data-i18n-attr="title:loc.mapTitle" title="Carte du bureau ACCEEP sélectionné" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=4009%20Pestana%20Place%20Suite%20B%2C%20Fremont%2C%20CA%2094538&amp;z=15&amp;hl=fr&amp;output=embed"></iframe></div>
+  </div>
+</section>
+
+<!-- ============ ADHÉSION ============ -->
+<section class="cta-band" id="adhesion">
+  <div class="container cta-band__inner">
+    <div>
+      <h2 data-i18n="join.cardTitle">Rejoignez le consortium</h2>
+      <p data-i18n="join.cardText">ACCEEP recherche en permanence de nouvelles organisations membres : entreprises, institutions, investisseurs et partenaires techniques.</p>
+      <div class="cta-band__actions"><a href="#formulaire" class="btn btn--white btn--sm" data-pick-type="adhesion"><i class="fa-solid fa-handshake"></i> <span data-i18n="join.btn1">Devenir membre</span></a></div>
+    </div>
+    <div class="cta-band__card">
+      <h3 data-i18n="future.boxTitle">L'avenir vous attend</h3>
+      <ul class="cp__mini">
+        <li><i class="fa-solid fa-check"></i> <span data-i18n="future.l1">Des coûts énergétiques réduits</span></li>
+        <li><i class="fa-solid fa-check"></i> <span data-i18n="future.l2">De nouveaux emplois porteurs de sens</span></li>
+        <li><i class="fa-solid fa-check"></i> <span data-i18n="future.l5">Des communautés connectées</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<!--@FOOTER-->
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
