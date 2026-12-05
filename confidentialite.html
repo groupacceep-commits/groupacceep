@@ -126,6 +126,7 @@
       <ul>
         <li><b>Formulaires de contact, de devis, d'adhésion et de partenariat</b> : nom, prénom, e-mail, téléphone, pays, organisation, type d'organisation, site web, domaine du projet, puissance estimée, délais, sujet et message.</li>
         <li><b>Compte client ou partenaire</b> : e-mail, mot de passe (enregistré sous forme chiffrée, nous ne le voyons jamais), nom, prénom, téléphone, organisation, pays et type de compte. Si vous vous connectez avec <b>Google</b> ou <b>Apple</b>, nous recevons votre nom et votre adresse e-mail ; avec votre <b>numéro de téléphone</b>, nous recevons ce numéro.</li>
+        <li><b>Lettre d'information</b> : votre adresse e-mail et votre langue, uniquement si vous vous abonnez et confirmez votre inscription par e-mail.</li>
         <li><b>Suivi de vos dossiers</b> : vos demandes, les messages échangés avec notre équipe, les documents que vous déposez, ainsi que les devis et commandes vous concernant.</li>
         <li><b>Données techniques</b> : le navigateur conserve votre choix de langue et, si vous êtes connecté, votre session sécurisée. Les journaux techniques de nos hébergeurs (adresse IP, date, page demandée) servent uniquement à la sécurité et au bon fonctionnement.</li>
       </ul>
@@ -136,6 +137,7 @@
         <li>Répondre à vos demandes, établir des devis et étudier les dossiers d'adhésion ou de partenariat (mesures précontractuelles à votre demande).</li>
         <li>Créer et gérer votre espace, vous permettre de suivre vos dossiers et d'échanger avec nous (exécution du service).</li>
         <li>Gérer les ventes, la facturation et la livraison (contrat et obligations légales).</li>
+        <li>Vous envoyer la lettre d'information, si vous y êtes abonné(e) (consentement, retirable en un clic).</li>
         <li>Sécuriser le site et prévenir les abus (intérêt légitime).</li>
       </ul>
 
@@ -143,6 +145,7 @@
       <p>Seules les personnes habilitées d'ACCEEP y ont accès, selon leur rôle (devis, partenariats, ventes) : chaque accès est attribué par la Direction générale et les actions sont tracées. Nous faisons appel à des prestataires techniques qui traitent les données pour notre compte :</p>
       <ul>
         <li><b>Supabase</b> : base de données, authentification et stockage sécurisé des documents ;</li>
+        <li><b>Resend</b> : envoi des e-mails (confirmations, réponses, lettre d'information) ;</li>
         <li><b>Vercel</b> : hébergement du site ;</li>
         <li><b>Google</b> et <b>Apple</b> : connexion, si vous choisissez ces options ; <b>Google Maps</b> : cartes de nos bureaux ;</li>
         <li>un prestataire d'envoi de SMS, si vous vous connectez par téléphone ;</li>
@@ -154,6 +157,7 @@
       <ul>
         <li>Demandes sans suite : 3 ans après le dernier contact.</li>
         <li>Compte client ou partenaire : tant que le compte est actif. Vous pouvez demander sa suppression à tout moment.</li>
+        <li>Lettre d'information : jusqu'à votre désabonnement ; une inscription non confirmée est supprimée après 30 jours.</li>
         <li>Devis, commandes et factures : pendant la durée imposée par les obligations comptables et légales applicables.</li>
       </ul>
 
@@ -181,6 +185,7 @@
       <ul>
         <li><b>Contact, quote, membership and partnership forms</b>: last name, first name, email, phone, country, organization, organization type, website, project field, estimated capacity, timeline, subject and message.</li>
         <li><b>Client or partner account</b>: email, password (stored encrypted, we never see it), name, phone, organization, country and account type. If you sign in with <b>Google</b> or <b>Apple</b>, we receive your name and email address; with your <b>phone number</b>, we receive that number.</li>
+        <li><b>Newsletter</b>: your email address and language, only if you subscribe and confirm your subscription by email.</li>
         <li><b>Case tracking</b>: your requests, messages exchanged with our team, documents you upload, and quotes and orders concerning you.</li>
         <li><b>Technical data</b>: your browser stores your language choice and, when signed in, your secure session. Our hosting providers' technical logs (IP address, date, requested page) are used only for security and proper operation.</li>
       </ul>
@@ -191,6 +196,7 @@
         <li>To answer your requests, prepare quotes and review membership or partnership applications (pre-contractual steps at your request).</li>
         <li>To create and manage your account, let you track your cases and talk with us (providing the service).</li>
         <li>To manage sales, invoicing and delivery (contract and legal obligations).</li>
+        <li>To send you the newsletter, if you subscribed (consent, withdrawable in one click).</li>
         <li>To secure the site and prevent abuse (legitimate interest).</li>
       </ul>
 
@@ -198,6 +204,7 @@
       <p>Only authorized ACCEEP staff can access it, according to their role (quotes, partnerships, sales): each access is granted by senior management and actions are logged. We use technical providers that process data on our behalf:</p>
       <ul>
         <li><b>Supabase</b>: database, authentication and secure document storage;</li>
+        <li><b>Resend</b>: email delivery (confirmations, replies, newsletter);</li>
         <li><b>Vercel</b>: website hosting;</li>
         <li><b>Google</b> and <b>Apple</b>: sign-in, if you choose these options; <b>Google Maps</b>: maps of our offices;</li>
         <li>an SMS provider, if you sign in by phone;</li>
@@ -209,6 +216,7 @@
       <ul>
         <li>Requests that do not proceed: 3 years after the last contact.</li>
         <li>Client or partner account: as long as the account is active. You can ask for its deletion at any time.</li>
+        <li>Newsletter: until you unsubscribe; an unconfirmed subscription is deleted after 30 days.</li>
         <li>Quotes, orders and invoices: for the period required by applicable accounting and legal obligations.</li>
       </ul>
 
@@ -231,6 +239,20 @@
 <!-- ============ PIED DE PAGE ============ -->
 <footer class="footer footer2">
   <div class="footer__stripe"><span></span><span></span><span></span><span></span></div>
+  <div class="container news" id="newsletter">
+    <div class="news__txt">
+      <span class="news__icon" aria-hidden="true"><i class="fa-solid fa-envelope-open-text"></i></span>
+      <div><h4 data-i18n="news.title">La lettre d'information ACCEEP</h4><p data-i18n="news.lead">Projets, innovations solaires et éoliennes, événements : recevez l'essentiel, une à deux fois par mois.</p></div>
+    </div>
+    <form class="news__form" data-newsletter novalidate>
+      <div class="news__row">
+        <label class="sr-only" for="newsEmail" data-i18n="cp.email">E-mail *</label>
+        <input type="email" id="newsEmail" name="email" autocomplete="email" required data-i18n-attr="placeholder:news.ph" placeholder="Votre adresse e-mail">
+        <button type="submit" class="btn btn--green"><i class="fa-solid fa-paper-plane"></i> <span data-i18n="news.btn">Je m'abonne</span></button>
+      </div>
+      <p class="news__note" data-msg><span data-i18n="news.note">Désabonnement en un clic. Voir notre <a href="confidentialite.html">politique de confidentialité</a>.</span></p>
+    </form>
+  </div>
   <div class="container footer2__grid">
     <div class="footer2__brand">
       <div class="footer__logo"><img src="assets/img/logo-acceep-300.png" alt="Logo ACCEEP Group"></div>

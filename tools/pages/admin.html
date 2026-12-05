@@ -35,6 +35,7 @@
         <a href="#ventes" data-view="ventes" data-perm="ventes"><i class="fa-solid fa-cash-register"></i> Ventes</a>
         <span class="sep">Site</span>
         <a href="#contenu" data-view="contenu" data-perm="contenu"><i class="fa-solid fa-pen-ruler"></i> Contenu du site</a>
+        <a href="#newsletter" data-view="newsletter" data-perm="newsletter"><i class="fa-solid fa-envelope-open-text"></i> Newsletter</a>
         <span class="sep">Direction</span>
         <a href="#utilisateurs" data-view="utilisateurs" data-perm="utilisateurs"><i class="fa-solid fa-users-gear"></i> Utilisateurs &amp; accès</a>
         <a href="#journal" data-view="journal" data-perm="dg"><i class="fa-solid fa-clock-rotate-left"></i> Journal</a>
@@ -138,6 +139,29 @@
         </div>
       </section>
 
+      <!-- ============ Newsletter ============ -->
+      <section class="view" data-view="newsletter" hidden>
+        <div class="app__hello">
+          <div><h1>Lettre d'information</h1><p>Abonnés inscrits depuis le site (avec confirmation par e-mail) et envoi des campagnes.</p></div>
+          <button type="button" class="btn btn--green btn--sm" id="newCampaign"><i class="fa-solid fa-pen-to-square"></i> Nouvelle campagne</button>
+        </div>
+        <div class="kpis" id="newsKpis"></div>
+        <div class="grid-2">
+          <div class="panel">
+            <div class="panel__head"><h2>Campagnes</h2></div>
+            <div id="campList"></div>
+          </div>
+          <div class="panel">
+            <div class="panel__head"><h2>Abonnés</h2><button type="button" class="btn btn--outline-blue btn--sm" id="subCsv"><i class="fa-solid fa-file-csv"></i> Exporter</button></div>
+            <div class="toolbar">
+              <input type="search" id="subSearch" placeholder="Rechercher une adresse…" aria-label="Rechercher un abonné">
+              <select id="subStatut" aria-label="Statut"><option value="">Tous</option><option value="actif">Actifs</option><option value="en_attente">En attente de confirmation</option><option value="desabonne">Désabonnés</option></select>
+            </div>
+            <div id="subList"></div>
+          </div>
+        </div>
+      </section>
+
       <!-- ============ Utilisateurs ============ -->
       <section class="view" data-view="utilisateurs" hidden>
         <div class="app__hello"><div><h1>Utilisateurs &amp; accès</h1><p id="usersSub">Le Directeur Général attribue les rôles et les droits d'administration.</p></div></div>
@@ -219,11 +243,40 @@
           <label class="check"><input type="checkbox" value="partenariats"> Partenariats</label>
           <label class="check"><input type="checkbox" value="ventes"> Ventes</label>
           <label class="check"><input type="checkbox" value="contenu"> Contenu du site</label>
+          <label class="check"><input type="checkbox" value="newsletter"> Newsletter</label>
           <label class="check"><input type="checkbox" value="utilisateurs"> Voir les utilisateurs</label>
         </div>
       </fieldset>
       <label class="check"><input type="checkbox" id="uActif"> Compte actif</label>
       <div class="btn-row"><button type="submit" class="btn btn--green btn--sm"><i class="fa-solid fa-user-shield"></i> Enregistrer les droits</button></div>
+    </div>
+  </form>
+</dialog>
+
+<!-- Fenêtre : campagne -->
+<dialog class="dlg dlg--wide" id="campDlg">
+  <form method="dialog" id="campForm" novalidate>
+    <div class="dlg__head"><h2 id="campDlgTitle">Nouvelle campagne</h2><button type="button" class="dlg__close" data-close aria-label="Fermer">&times;</button></div>
+    <div class="dlg__body">
+      <div class="seg" id="campLang" style="margin-bottom:1rem"><button type="button" data-l="fr" class="is-active">Français</button><button type="button" data-l="en">English</button></div>
+      <div data-cl="fr">
+        <div class="field"><label for="cSujetFr">Objet de l'e-mail *</label><input id="cSujetFr" type="text" maxlength="200" placeholder="ex. ACCEEP inaugure une ferme solaire de 5 MW à Lomé"><small></small></div>
+        <div class="field"><label for="cTexteFr">Texte *</label><textarea id="cTexteFr" rows="10" maxlength="20000" placeholder="Écrivez simplement. Laissez une ligne vide entre deux paragraphes."></textarea><small></small></div>
+        <div class="field"><label for="cBtnFr">Texte du bouton</label><input id="cBtnFr" type="text" maxlength="80" placeholder="ex. Découvrir le projet"></div>
+      </div>
+      <div data-cl="en" hidden>
+        <p class="muted" style="margin-top:0">Facultatif : les abonnés anglophones recevront cette version. Sinon, ils reçoivent la version française.</p>
+        <div class="field"><label for="cSujetEn">Email subject</label><input id="cSujetEn" type="text" maxlength="200"></div>
+        <div class="field"><label for="cTexteEn">Text</label><textarea id="cTexteEn" rows="10" maxlength="20000"></textarea></div>
+        <div class="field"><label for="cBtnEn">Button text</label><input id="cBtnEn" type="text" maxlength="80"></div>
+      </div>
+      <div class="field"><label for="cLien">Lien du bouton (facultatif)</label><input id="cLien" type="url" maxlength="500" placeholder="https://www.acceep.group/solutions"><small></small></div>
+      <div class="btn-row">
+        <button type="submit" class="btn btn--blue btn--sm"><i class="fa-solid fa-floppy-disk"></i> Enregistrer</button>
+        <button type="button" class="btn btn--outline-blue btn--sm" id="campTest"><i class="fa-solid fa-vial"></i> M'envoyer un test</button>
+        <button type="button" class="btn btn--green btn--sm" id="campSend"><i class="fa-solid fa-paper-plane"></i> Envoyer aux abonnés</button>
+        <button type="button" class="btn btn--danger btn--sm" id="campDelete" hidden><i class="fa-solid fa-trash"></i> Supprimer</button>
+      </div>
     </div>
   </form>
 </dialog>

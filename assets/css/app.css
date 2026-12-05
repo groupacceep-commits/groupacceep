@@ -296,3 +296,5 @@ p.empty i { display: inline; font-size: 1rem; color: var(--muted); }
   .admin-top a.lnk span { display: none; }
   .thread__form { grid-template-columns: 1fr; }
 }
+
+.dlg--wide { width: min(94vw, 760px); }

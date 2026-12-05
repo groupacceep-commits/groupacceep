@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#002B4F">
+  <title data-i18n="meta.newsTitle">Lettre d'information | ACCEEP Group</title>
+  <meta name="description" data-i18n-attr="content:meta.newsDesc" content="Abonnez-vous à la lettre d'information ACCEEP Group : projets solaires et éoliens, innovations et événements.">
+<!--@HEAD-->
+</head>
+<body>
+<!--@HEADER-->
+
+<main>
+<section class="page-hero page-hero--legal">
+  <div class="container">
+    <div>
+      <p class="crumbs"><a href="index.html" data-i18n="nav.home">Accueil</a> <i class="fa-solid fa-chevron-right"></i> <span data-i18n="news.crumb">Lettre d'information</span></p>
+      <h1 data-i18n="news.title">La lettre d'information ACCEEP</h1>
+      <p data-i18n="news.lead">Projets, innovations solaires et éoliennes, événements : recevez l'essentiel, une à deux fois par mois.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="news-card" id="newsState" hidden>
+      <span class="news-card__icon" id="newsStateIcon"><i class="fa-solid fa-circle-check"></i></span>
+      <h2 id="newsStateTitle"></h2>
+      <p id="newsStateText"></p>
+      <a href="index.html" class="btn btn--green btn--sm"><i class="fa-solid fa-house"></i> <span data-i18n="news.home">Retour à l'accueil</span></a>
+    </div>
+
+    <div class="news-card" id="newsJoin">
+      <span class="news-card__icon"><i class="fa-solid fa-envelope-open-text"></i></span>
+      <h2 data-i18n="news.joinTitle">Abonnez-vous gratuitement</h2>
+      <ul class="news-card__list">
+        <li><i class="fa-solid fa-solar-panel"></i> <span data-i18n="news.b1">Nos nouveaux projets d'énergie propre</span></li>
+        <li><i class="fa-solid fa-lightbulb"></i> <span data-i18n="news.b2">Innovations, équipements et conseils techniques</span></li>
+        <li><i class="fa-solid fa-calendar-check"></i> <span data-i18n="news.b3">Événements, partenariats et opportunités</span></li>
+      </ul>
+      <form class="news__form" data-newsletter novalidate>
+        <div class="news__row">
+          <label class="sr-only" for="newsEmail2" data-i18n="cp.email">E-mail *</label>
+          <input type="email" id="newsEmail2" name="email" autocomplete="email" required data-i18n-attr="placeholder:news.ph" placeholder="Votre adresse e-mail">
+          <button type="submit" class="btn btn--green"><i class="fa-solid fa-paper-plane"></i> <span data-i18n="news.btn">Je m'abonne</span></button>
+        </div>
+        <p class="news__note" data-msg><span data-i18n="news.note">Désabonnement en un clic. Voir notre <a href="confidentialite.html">politique de confidentialité</a>.</span></p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<!--@FOOTER-->
+<script src="assets/js/config.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/newsletter.js"></script>
+</body>
+</html>

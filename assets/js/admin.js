@@ -49,6 +49,7 @@ function route() {
   $$(".app__nav a[data-view]").forEach(a => a.classList.toggle("is-current", a.dataset.view === v));
   if (v === "contenu") cmsInit();
   if (v === "journal") loadJournal();
+  if (v === "newsletter" && !newsLoaded) loadNews();
   window.scrollTo({ top: 0 });
 }
 window.addEventListener("hashchange", route);
@@ -459,6 +460,129 @@ $("#publishBtn").addEventListener("click", async () => {
   if (error) return toast("Publication impossible : " + error.message, "err");
   toast(data ? `${data} texte(s) publié(s) sur le site.` : "Aucune modification en attente.");
   loadContenus();
+});
+
+/* ---------- Newsletter ---------- */
+const NEWS_ST = { actif: { fr: "Actif", c: "green" }, en_attente: { fr: "À confirmer", c: "orange" }, desabonne: { fr: "Désabonné", c: "red" } };
+let abonnes = [], campagnes = [], newsLoaded = false, editingCamp = null;
+const campDlg = $("#campDlg");
+
+async function loadNews() {
+  if (!can("newsletter")) return;
+  const [a, c] = await Promise.all([
+    sb.from("abonnes").select("*").order("created_at", { ascending: false }).limit(5000),
+    sb.from("campagnes").select("*").order("created_at", { ascending: false }).limit(200)
+  ]);
+  if (a.error) return toast("Newsletter indisponible : exécutez schema-v4-newsletter.sql dans Supabase.", "err");
+  abonnes = a.data || []; campagnes = c.data || [];
+  newsLoaded = true;
+  renderNews();
+}
+function renderNews() {
+  const cnt = s => abonnes.filter(a => a.statut === s).length;
+  $("#newsKpis").innerHTML = `
+    <div class="kpi" style="--c:var(--green)"><i class="fa-solid fa-user-check"></i><b>${cnt("actif")}</b><small>Abonnés actifs</small></div>
+    <div class="kpi" style="--c:var(--orange)"><i class="fa-solid fa-hourglass-half"></i><b>${cnt("en_attente")}</b><small>En attente de confirmation</small></div>
+    <div class="kpi" style="--c:var(--navy)"><i class="fa-solid fa-paper-plane"></i><b>${campagnes.filter(c => c.envoye_at).length}</b><small>Campagnes envoyées</small></div>
+    <div class="kpi" style="--c:var(--blue)"><i class="fa-solid fa-user-xmark"></i><b>${cnt("desabonne")}</b><small>Désabonnés</small></div>`;
+  $("#campList").innerHTML = campagnes.length ? campagnes.map(c => `
+    <button type="button" class="req" data-camp="${c.id}">
+      <span class="req__icon"><i class="fa-solid ${c.envoye_at ? "fa-envelope-circle-check" : "fa-pen-to-square"}"></i></span>
+      <span class="req__main"><b>${esc(c.sujet_fr)}</b><small>${c.envoye_at ? `Envoyée le ${fmtDateTime(c.envoye_at, "fr")} · ${c.destinataires} destinataire(s)` : `Brouillon · ${fmtDate(c.created_at, "fr")}`}</small></span>
+      <span class="badge badge--${c.envoye_at ? "green" : "orange"}">${c.envoye_at ? "Envoyée" : "Brouillon"}</span>
+    </button>`).join("") : `<div class="empty"><i class="fa-solid fa-envelope-open-text"></i><p>Aucune campagne. Cliquez sur « Nouvelle campagne ».</p></div>`;
+  $$("[data-camp]", $("#campList")).forEach(b => b.addEventListener("click", () => openCamp(campagnes.find(c => c.id === b.dataset.camp))));
+  const q = $("#subSearch").value.trim().toLowerCase(), st = $("#subStatut").value;
+  const rows = abonnes.filter(a => (!st || a.statut === st) && (!q || a.email.includes(q)));
+  $("#subList").innerHTML = rows.length ? `
+    <div class="table-wrap"><table class="table">
+      <thead><tr><th>E-mail</th><th>Langue</th><th>Statut</th><th>Inscrit le</th><th></th></tr></thead>
+      <tbody>${rows.slice(0, 300).map(a => `<tr><td>${esc(a.email)}</td><td>${a.langue.toUpperCase()}</td><td>${badge(NEWS_ST, a.statut, "fr")}</td><td>${fmtDate(a.created_at, "fr")}</td>
+        <td class="actions"><button type="button" class="icon-act icon-act--red" data-unsub="${a.id}" aria-label="Retirer"><i class="fa-solid fa-user-minus"></i></button></td></tr>`).join("")}</tbody>
+    </table></div>${rows.length > 300 ? `<p class="muted">300 premiers résultats affichés sur ${rows.length}. Utilisez la recherche ou l'export.</p>` : ""}`
+    : `<div class="empty"><i class="fa-solid fa-users"></i><p>Aucun abonné pour le moment.</p></div>`;
+  $$("[data-unsub]", $("#subList")).forEach(b => b.addEventListener("click", async () => {
+    const a = abonnes.find(x => x.id === b.dataset.unsub);
+    if (!confirm(`Supprimer définitivement ${a.email} de la liste ?`)) return;
+    const { error } = await sb.from("abonnes").delete().eq("id", a.id);
+    if (error) return toast("Suppression impossible : " + error.message, "err");
+    await journal("abonné supprimé", a.email);
+    abonnes = abonnes.filter(x => x.id !== a.id);
+    renderNews();
+  }));
+}
+["input", "change"].forEach(ev => { $("#subSearch").addEventListener(ev, renderNews); $("#subStatut").addEventListener(ev, renderNews); });
+$("#subCsv").addEventListener("click", () => csv("acceep-abonnes.csv", abonnes, ["email", "langue", "statut", "source", "created_at", "confirme_at", "desabonne_at"]));
+
+$$("#campLang button").forEach(b => b.addEventListener("click", () => {
+  $$("#campLang button").forEach(x => x.classList.toggle("is-active", x === b));
+  $$("[data-cl]", campDlg).forEach(d => { d.hidden = d.dataset.cl !== b.dataset.l; });
+}));
+function openCamp(c) {
+  editingCamp = c || null;
+  const sent = !!c?.envoye_at;
+  $("#campDlgTitle").textContent = c ? (sent ? "Campagne envoyée" : "Modifier la campagne") : "Nouvelle campagne";
+  $("#cSujetFr").value = c?.sujet_fr || ""; $("#cTexteFr").value = c?.contenu_fr || ""; $("#cBtnFr").value = c?.lien_texte_fr || "";
+  $("#cSujetEn").value = c?.sujet_en || ""; $("#cTexteEn").value = c?.contenu_en || ""; $("#cBtnEn").value = c?.lien_texte_en || "";
+  $("#cLien").value = c?.lien || "";
+  $$("#campForm input, #campForm textarea").forEach(el => { el.disabled = sent; });
+  $('#campForm button[type="submit"]').hidden = sent;
+  $("#campSend").hidden = sent;
+  $("#campDelete").hidden = !c;
+  $$("#campForm .field").forEach(f => { f.classList.remove("is-invalid"); const s = $("small", f); if (s) s.textContent = ""; });
+  $("#campLang button").click();
+  campDlg.showModal();
+}
+$("#newCampaign").addEventListener("click", () => openCamp(null));
+
+async function saveCamp() {
+  const lien = $("#cLien").value.trim();
+  const ok = [
+    ferr($("#cSujetFr"), $("#cSujetFr").value.trim() ? "" : "Champ obligatoire."),
+    ferr($("#cTexteFr"), $("#cTexteFr").value.trim() ? "" : "Champ obligatoire."),
+    ferr($("#cLien"), !lien || /^https?:\/\//.test(lien) ? "" : "L'adresse doit commencer par https://")
+  ].every(Boolean);
+  if (!ok) { $("#campLang button").click(); return null; }
+  const row = {
+    sujet_fr: $("#cSujetFr").value.trim(), contenu_fr: $("#cTexteFr").value.trim(), lien_texte_fr: $("#cBtnFr").value.trim() || null,
+    sujet_en: $("#cSujetEn").value.trim() || null, contenu_en: $("#cTexteEn").value.trim() || null, lien_texte_en: $("#cBtnEn").value.trim() || null,
+    lien: lien || null
+  };
+  const q = editingCamp ? sb.from("campagnes").update(row).eq("id", editingCamp.id) : sb.from("campagnes").insert(row);
+  const { data, error } = await q.select().single();
+  if (error) { toast("Enregistrement impossible : " + error.message, "err"); return null; }
+  if (editingCamp) Object.assign(editingCamp, data); else { campagnes.unshift(data); editingCamp = data; }
+  $("#campDelete").hidden = false;
+  renderNews();
+  return data;
+}
+$("#campForm").addEventListener("submit", async e => { e.preventDefault(); if (await saveCamp()) toast("Brouillon enregistré."); });
+$("#campTest").addEventListener("click", async () => {
+  const c = editingCamp?.envoye_at ? editingCamp : await saveCamp();
+  if (!c) return;
+  const { error } = await sb.rpc("envoyer_newsletter", { p_campagne: c.id, p_test: true });
+  if (error) return toast("Test impossible : " + error.message, "err");
+  toast(`Test envoyé à ${user.email}.`);
+});
+$("#campSend").addEventListener("click", async () => {
+  const c = await saveCamp();
+  if (!c) return;
+  const n = abonnes.filter(a => a.statut === "actif").length;
+  if (!n) return toast("Aucun abonné actif pour le moment.", "err");
+  if (!confirm(`Envoyer « ${c.sujet_fr} » à ${n} abonné(s) ? Cette action est définitive.`)) return;
+  const { data, error } = await sb.rpc("envoyer_newsletter", { p_campagne: c.id, p_test: false });
+  if (error) return toast("Envoi impossible : " + error.message, "err");
+  campDlg.close();
+  toast(`Campagne envoyée à ${data} abonné(s).`);
+  loadNews();
+});
+$("#campDelete").addEventListener("click", async () => {
+  if (!editingCamp || !confirm("Supprimer cette campagne ?")) return;
+  const { error } = await sb.from("campagnes").delete().eq("id", editingCamp.id);
+  if (error) return toast("Suppression impossible : " + error.message, "err");
+  campagnes = campagnes.filter(c => c.id !== editingCamp.id);
+  campDlg.close();
+  renderNews();
 });
 
 /* ---------- Utilisateurs ---------- */

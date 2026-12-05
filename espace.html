@@ -218,6 +218,20 @@
 <!-- ============ PIED DE PAGE ============ -->
 <footer class="footer footer2">
   <div class="footer__stripe"><span></span><span></span><span></span><span></span></div>
+  <div class="container news" id="newsletter">
+    <div class="news__txt">
+      <span class="news__icon" aria-hidden="true"><i class="fa-solid fa-envelope-open-text"></i></span>
+      <div><h4 data-i18n="news.title">La lettre d'information ACCEEP</h4><p data-i18n="news.lead">Projets, innovations solaires et éoliennes, événements : recevez l'essentiel, une à deux fois par mois.</p></div>
+    </div>
+    <form class="news__form" data-newsletter novalidate>
+      <div class="news__row">
+        <label class="sr-only" for="newsEmail" data-i18n="cp.email">E-mail *</label>
+        <input type="email" id="newsEmail" name="email" autocomplete="email" required data-i18n-attr="placeholder:news.ph" placeholder="Votre adresse e-mail">
+        <button type="submit" class="btn btn--green"><i class="fa-solid fa-paper-plane"></i> <span data-i18n="news.btn">Je m'abonne</span></button>
+      </div>
+      <p class="news__note" data-msg><span data-i18n="news.note">Désabonnement en un clic. Voir notre <a href="confidentialite.html">politique de confidentialité</a>.</span></p>
+    </form>
+  </div>
   <div class="container footer2__grid">
     <div class="footer2__brand">
       <div class="footer__logo"><img src="assets/img/logo-acceep-300.png" alt="Logo ACCEEP Group"></div>

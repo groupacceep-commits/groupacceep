@@ -676,6 +676,35 @@
   // Mouvement réduit : on fige aussi les animations SVG du paysage
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) $$("svg").forEach(s => s.pauseAnimations && s.pauseAnimations());
 
+  /* Lettre d'information : inscription (confirmation par e-mail) */
+  const NEWS_MSG = {
+    fr: { bad: "Adresse e-mail invalide.", ok: "Presque fini ! Confirmez votre inscription grâce au lien envoyé par e-mail.", err: "Inscription impossible pour le moment. Réessayez plus tard." },
+    en: { bad: "Invalid email address.", ok: "Almost done! Confirm your subscription with the link we emailed you.", err: "Subscription is unavailable right now. Please try again later." }
+  };
+  $$("[data-newsletter]").forEach(form => form.addEventListener("submit", async e => {
+    e.preventDefault();
+    const input = form.elements.email;
+    const out = $("[data-msg]", form);
+    const m = NEWS_MSG[lang] || NEWS_MSG.fr;
+    const say = (text, type) => { out.textContent = text; out.className = `news__note news__note--${type}`; };
+    const email = input.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { say(m.bad, "err"); input.focus(); return; }
+    if (!CFG.supabaseUrl) { say(m.err, "err"); return; }
+    const btn = $('button[type="submit"]', form);
+    btn.disabled = true;
+    try {
+      const res = await fetch(`${CFG.supabaseUrl}/rest/v1/rpc/inscrire_newsletter`, {
+        method: "POST",
+        headers: { apikey: CFG.supabaseAnonKey, "Content-Type": "application/json" },
+        body: JSON.stringify({ p_email: email, p_langue: lang, p_source: location.pathname.split("/").pop() || "index" })
+      });
+      if (!res.ok) throw new Error(res.status);
+      say(m.ok, "ok");
+      input.value = "";
+    } catch (err) { say(m.err, "err"); }
+    btn.disabled = false;
+  }));
+
   /* En-tête : « Mon espace » si connecté */
   const accountLinks = $$("[data-account]");
   if (accountLinks.length && authToken()) accountLinks.forEach(a => {
