@@ -113,6 +113,7 @@
         <a href="#demandes" data-view="demandes"><i class="fa-solid fa-list-check"></i> <span data-i18n="space.requests">Mes demandes</span> <em class="app__count" id="cntReq"></em></a>
         <a href="#nouvelle" data-view="nouvelle"><i class="fa-solid fa-circle-plus"></i> <span data-i18n="space.new">Nouvelle demande</span></a>
         <a href="#commandes" data-view="commandes"><i class="fa-solid fa-receipt"></i> <span data-i18n="space.orders">Mes commandes</span></a>
+        <a href="#carte" data-view="carte" id="navCard" hidden><i class="fa-solid fa-id-card"></i> <span data-i18n="space.card">Ma carte</span></a>
         <a href="#profil" data-view="profil"><i class="fa-solid fa-user-gear"></i> <span data-i18n="space.profile">Mon profil</span></a>
         <a href="admin.html" id="toAdmin" hidden><i class="fa-solid fa-screwdriver-wrench"></i> <span data-i18n="space.admin">Logiciel de gestion</span></a>
         <button type="button" id="logout"><i class="fa-solid fa-right-from-bracket"></i> <span data-i18n="space.logout">Se déconnecter</span></button>
@@ -183,6 +184,23 @@
       <section class="view" data-view="commandes" hidden>
         <div class="app__hello"><div><h1 data-i18n="space.orders">Mes commandes</h1><p data-i18n="space.ordersSub">Devis validés, commandes, paiements et livraisons.</p></div></div>
         <div class="panel"><div id="orderList"></div></div>
+      </section>
+
+      <!-- Ma carte -->
+      <section class="view" data-view="carte" hidden>
+        <div class="app__hello"><div><h1 data-i18n="space.card">Ma carte</h1><p data-i18n="space.cardSub">Votre carte officielle ACCEEP Group. Le QR code au verso permet de vérifier sa validité.</p></div></div>
+        <div class="panel">
+          <div class="my-card">
+            <canvas id="myRecto" class="card-canvas" width="1011" height="638"></canvas>
+            <canvas id="myVerso" class="card-canvas" width="1011" height="638"></canvas>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn--green btn--sm" data-my="pdf"><i class="fa-regular fa-file-pdf"></i> PDF</button>
+            <button type="button" class="btn btn--outline-blue btn--sm" data-my="png"><i class="fa-regular fa-image"></i> PNG</button>
+            <button type="button" class="btn btn--outline-blue btn--sm" data-my="jpeg"><i class="fa-regular fa-file-image"></i> JPEG</button>
+            <button type="button" class="btn btn--outline-blue btn--sm" data-my="print"><i class="fa-solid fa-print"></i> <span data-i18n="space.print">Imprimer</span></button>
+          </div>
+        </div>
       </section>
 
       <!-- Mon profil -->

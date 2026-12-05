@@ -447,3 +447,8 @@ html[lang="en"] .legal__fr, html:not([lang="en"]) .legal__en { display: none; }
 .news-card .news__note--err { color: var(--danger); }
 @media (max-width: 900px) { .news { grid-template-columns: 1fr; gap: 1.2rem; } }
 @media (max-width: 480px) { .news__row { flex-direction: column; } .news__row .btn { width: 100%; justify-content: center; } .news-card { padding: 1.5rem 1.1rem; } }
+/* ---------- Vérification de carte ---------- */
+.verif--bad { border-top-color: var(--danger); }
+.verif__dl { display: grid; grid-template-columns: max-content 1fr; gap: .5rem 1.2rem; text-align: left; max-width: 420px; margin: 1.4rem auto 0; padding: 1rem 1.2rem; background: var(--tint); border-radius: 12px; }
+.verif__dl dt { color: var(--muted); font-size: .85rem; }
+.verif__dl dd { margin: 0; font-weight: 700; color: var(--navy); }

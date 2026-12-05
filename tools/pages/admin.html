@@ -33,11 +33,12 @@
         <a href="#devis" data-view="devis" data-perm="devis"><i class="fa-solid fa-file-invoice-dollar"></i> Devis &amp; demandes <em class="app__count" id="cntDevis"></em></a>
         <a href="#partenariats" data-view="partenariats" data-perm="partenariats"><i class="fa-solid fa-handshake"></i> Partenariats <em class="app__count" id="cntPart"></em></a>
         <a href="#ventes" data-view="ventes" data-perm="ventes"><i class="fa-solid fa-cash-register"></i> Ventes</a>
+        <a href="#cartes" data-view="cartes" data-perm="cartes"><i class="fa-solid fa-id-card"></i> Cartes pro</a>
         <span class="sep">Site</span>
         <a href="#contenu" data-view="contenu" data-perm="contenu"><i class="fa-solid fa-pen-ruler"></i> Contenu du site</a>
         <a href="#newsletter" data-view="newsletter" data-perm="newsletter"><i class="fa-solid fa-envelope-open-text"></i> Newsletter</a>
         <span class="sep">Direction</span>
-        <a href="#utilisateurs" data-view="utilisateurs" data-perm="utilisateurs"><i class="fa-solid fa-users-gear"></i> Utilisateurs &amp; accès</a>
+        <a href="#utilisateurs" data-view="utilisateurs" data-perm="utilisateurs"><i class="fa-solid fa-users-gear"></i> Comptes &amp; accès <em class="app__count" id="cntUsers"></em></a>
         <a href="#journal" data-view="journal" data-perm="dg"><i class="fa-solid fa-clock-rotate-left"></i> Journal</a>
         <button type="button" id="logout"><i class="fa-solid fa-right-from-bracket"></i> Se déconnecter</button>
       </nav>
@@ -60,9 +61,15 @@
           <div class="panel"><h2>Demandes par statut</h2><div class="bars" id="barsStatut"></div></div>
           <div class="panel"><h2>Demandes par type</h2><div class="bars" id="barsType"></div></div>
         </div>
-        <div class="panel" style="margin-top:1.2rem">
-          <div class="panel__head"><h2>Dernières demandes</h2></div>
-          <div id="latestAdmin"></div>
+        <div class="grid-2" style="margin-top:1.2rem">
+          <div class="panel">
+            <div class="panel__head"><h2>Dernières demandes</h2></div>
+            <div id="latestAdmin"></div>
+          </div>
+          <div class="panel">
+            <div class="panel__head"><h2>Derniers inscrits</h2><a href="#utilisateurs" class="link-btn">Tous les comptes</a></div>
+            <div id="latestUsers"></div>
+          </div>
         </div>
       </section>
 
@@ -91,6 +98,20 @@
           <button type="button" class="btn btn--outline-blue btn--sm" id="saleCsv"><i class="fa-solid fa-file-csv"></i> Exporter</button>
         </div>
         <div class="panel"><div id="saleList"></div></div>
+      </section>
+
+      <!-- ============ Cartes professionnelles ============ -->
+      <section class="view" data-view="cartes" hidden>
+        <div class="app__hello">
+          <div><h1>Cartes clients &amp; partenaires</h1><p>Cartes au format carte bancaire (85,6 × 54 mm), recto/verso, avec QR code de vérification.</p></div>
+          <button type="button" class="btn btn--green btn--sm" id="newCard"><i class="fa-solid fa-id-card"></i> Nouvelle carte</button>
+        </div>
+        <div class="toolbar">
+          <input type="search" id="cardSearch" placeholder="Rechercher (nom, n°, organisation)…" aria-label="Rechercher une carte">
+          <select id="cardType" aria-label="Type"><option value="">Clients et partenaires</option><option value="client">Clients</option><option value="partenaire">Partenaires</option></select>
+          <select id="cardStatut" aria-label="Statut"><option value="">Tous les statuts</option><option value="active">Actives</option><option value="suspendue">Suspendues</option><option value="revoquee">Révoquées</option></select>
+        </div>
+        <div class="panel"><div id="cardList"></div></div>
       </section>
 
       <!-- ============ Contenu du site ============ -->
@@ -244,6 +265,7 @@
           <label class="check"><input type="checkbox" value="ventes"> Ventes</label>
           <label class="check"><input type="checkbox" value="contenu"> Contenu du site</label>
           <label class="check"><input type="checkbox" value="newsletter"> Newsletter</label>
+          <label class="check"><input type="checkbox" value="cartes"> Cartes pro</label>
           <label class="check"><input type="checkbox" value="utilisateurs"> Voir les utilisateurs</label>
         </div>
       </fieldset>
@@ -276,6 +298,57 @@
         <button type="button" class="btn btn--outline-blue btn--sm" id="campTest"><i class="fa-solid fa-vial"></i> M'envoyer un test</button>
         <button type="button" class="btn btn--green btn--sm" id="campSend"><i class="fa-solid fa-paper-plane"></i> Envoyer aux abonnés</button>
         <button type="button" class="btn btn--danger btn--sm" id="campDelete" hidden><i class="fa-solid fa-trash"></i> Supprimer</button>
+      </div>
+    </div>
+  </form>
+</dialog>
+
+<!-- Fenêtre : carte professionnelle -->
+<dialog class="dlg dlg--card" id="cardDlg">
+  <form method="dialog" id="cardForm" novalidate>
+    <div class="dlg__head"><h2 id="cardDlgTitle">Nouvelle carte</h2><button type="button" class="dlg__close" data-close aria-label="Fermer">&times;</button></div>
+    <div class="dlg__body card-edit">
+      <div class="card-edit__form">
+        <div class="field"><label for="kCompte">Compte lié (client ou partenaire inscrit)</label><select id="kCompte"><option value="">— Sans compte —</option></select></div>
+        <div class="seg" id="kType" style="margin-bottom:1rem"><button type="button" data-t="client" class="is-active">Client</button><button type="button" data-t="partenaire">Partenaire</button></div>
+        <div class="form__row">
+          <div class="field"><label for="kPrenom">Prénom(s)</label><input id="kPrenom" type="text" maxlength="80"></div>
+          <div class="field"><label for="kNom">Nom *</label><input id="kNom" type="text" maxlength="80"><small></small></div>
+        </div>
+        <div class="form__row">
+          <div class="field"><label for="kFonction">Fonction</label><input id="kFonction" type="text" maxlength="80" placeholder="ex. Directeur technique"></div>
+          <div class="field"><label for="kOrg">Organisation</label><input id="kOrg" type="text" maxlength="120"></div>
+        </div>
+        <div class="form__row">
+          <div class="field"><label for="kPays">Pays</label><input id="kPays" type="text" maxlength="60"></div>
+          <div class="field"><label for="kTel">Téléphone</label><input id="kTel" type="tel" maxlength="40"></div>
+        </div>
+        <div class="field"><label for="kEmail">E-mail (pour l'envoi de la carte)</label><input id="kEmail" type="email" maxlength="200"><small></small></div>
+        <div class="field"><label for="kPhoto">Photo d'identité (JPEG/PNG, 5 Mo max.)</label><input id="kPhoto" type="file" accept="image/jpeg,image/png,image/webp"></div>
+        <div class="form__row">
+          <div class="field"><label for="kEmise">Émise le</label><input id="kEmise" type="date"></div>
+          <div class="field"><label for="kExpire">Valide jusqu'au</label><input id="kExpire" type="date"></div>
+        </div>
+        <div class="form__row">
+          <div class="field"><label for="kStatut">Statut</label><select id="kStatut"><option value="active">Active</option><option value="suspendue">Suspendue</option><option value="revoquee">Révoquée</option></select></div>
+          <div class="field" style="justify-content:flex-end"><label class="check"><input type="checkbox" id="kVisible"> Disponible dans l'espace du titulaire</label></div>
+        </div>
+      </div>
+      <div class="card-edit__preview">
+        <p class="muted" style="margin:0 0 .4rem">Aperçu recto</p>
+        <canvas id="cardRecto" class="card-canvas" width="1011" height="638"></canvas>
+        <p class="muted" style="margin:.8rem 0 .4rem">Aperçu verso</p>
+        <canvas id="cardVerso" class="card-canvas" width="1011" height="638"></canvas>
+        <p class="muted" style="font-size:.78rem;margin:.5rem 0 0" id="cardHint">Enregistrez la carte pour obtenir son numéro et son QR code définitifs.</p>
+      </div>
+      <div class="btn-row card-edit__actions">
+        <button type="submit" class="btn btn--green btn--sm"><i class="fa-solid fa-floppy-disk"></i> Enregistrer</button>
+        <button type="button" class="btn btn--outline-blue btn--sm" data-exp="png"><i class="fa-regular fa-image"></i> PNG</button>
+        <button type="button" class="btn btn--outline-blue btn--sm" data-exp="jpeg"><i class="fa-regular fa-file-image"></i> JPEG</button>
+        <button type="button" class="btn btn--outline-blue btn--sm" data-exp="pdf"><i class="fa-regular fa-file-pdf"></i> PDF</button>
+        <button type="button" class="btn btn--outline-blue btn--sm" data-exp="print"><i class="fa-solid fa-print"></i> Imprimer</button>
+        <button type="button" class="btn btn--blue btn--sm" id="cardMail"><i class="fa-regular fa-envelope"></i> Envoyer par e-mail</button>
+        <button type="button" class="btn btn--danger btn--sm" id="cardDelete" hidden><i class="fa-solid fa-trash"></i> Supprimer</button>
       </div>
     </div>
   </form>

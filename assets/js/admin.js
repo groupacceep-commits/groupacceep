@@ -4,11 +4,12 @@
    dans Supabase (règles RLS), qui fait foi.
    ========================================================= */
 import { sb, $, $$, esc, profil, estStaff, aPermission, fmtDate, fmtDateTime, fmtMoney, STATUTS, TYPES, VENTE_STATUTS, badge, toast, listerDocuments, deposerDocument, lienDocument } from "./supa.js";
+import { drawRecto, drawVerso, exportImages, exportPDF, pdfBase64, imprimer } from "./carte.js";
 
 const PART_TYPES = ["adhesion", "partenariat"];
 const ORDER = Object.keys(STATUTS);
 let me = null, user = null;
-let demandes = [], ventes = [], profils = [];
+let demandes = [], ventes = [], profils = [], cartes = [];
 const byId = {};            // profils indexés par id
 const current = {};         // demande ouverte par écran
 
@@ -68,6 +69,11 @@ async function loadAll() {
   profils = p.data || [];
   ventes = v.data || [];
   profils.forEach(x => { byId[x.id] = x; });
+  if (can("cartes")) {
+    const k = await sb.from("cartes").select("*").order("created_at", { ascending: false }).limit(2000);
+    cartes = k.error ? [] : (k.data || []);
+    renderCards();
+  }
   renderDashboard();
   renderList("devis");
   renderList("partenariats");
@@ -104,6 +110,15 @@ function renderDashboard() {
   bars($("#barsType"), Object.keys(TYPES).map(k => ({ label: TYPES[k].fr, n: demandes.filter(d => d.type === k).length })));
   $("#latestAdmin").innerHTML = demandes.length ? demandes.slice(0, 6).map(d => reqRow(d, isPart(d) ? "partenariats" : "devis")).join("") : `<div class="empty"><i class="fa-regular fa-folder-open"></i><p>Aucune demande pour le moment.</p></div>`;
   bindRows($("#latestAdmin"));
+  const membres = profils.filter(p => p.role === "membre");
+  const recents = membres.filter(p => Date.now() - new Date(p.created_at) < 7 * 864e5).length;
+  $("#cntUsers").textContent = recents || "";
+  $("#latestUsers").innerHTML = membres.length ? membres.slice(0, 6).map(p => `
+    <a href="#utilisateurs" class="req">
+      <span class="req__icon"><i class="fa-solid ${p.type_compte === "partenaire" ? "fa-handshake" : "fa-user"}"></i></span>
+      <span class="req__main"><b>${esc(fullName(p))}</b><small>${esc(p.email || p.telephone || "")}${p.organisation ? " · " + esc(p.organisation) : ""} · ${fmtDate(p.created_at, "fr")}</small></span>
+      <span class="badge badge--${p.type_compte === "partenaire" ? "blue" : "green"}">${p.type_compte === "partenaire" ? "Partenaire" : "Client"}</span>
+    </a>`).join("") : `<div class="empty"><i class="fa-solid fa-user-plus"></i><p>Aucun inscrit pour le moment.</p></div>`;
   $("#cntDevis").textContent = scope("devis").filter(d => d.statut === "nouvelle").length || "";
   $("#cntPart").textContent = scope("partenariats").filter(d => d.statut === "nouvelle").length || "";
 }
@@ -462,6 +477,177 @@ $("#publishBtn").addEventListener("click", async () => {
   loadContenus();
 });
 
+/* ---------- Cartes professionnelles ---------- */
+const CARD_ST = { active: { fr: "Active", c: "green" }, suspendue: { fr: "Suspendue", c: "orange" }, revoquee: { fr: "Révoquée", c: "red" } };
+const cardDlg = $("#cardDlg");
+let editingCard = null, cardType = "client", photoUrl = null, photoFile = null, drawTimer = null;
+const today = () => new Date().toISOString().slice(0, 10);
+const plus2ans = () => { const d = new Date(); d.setFullYear(d.getFullYear() + 2); return d.toISOString().slice(0, 10); };
+
+function renderCards() {
+  if (!can("cartes")) return;
+  const q = $("#cardSearch").value.trim().toLowerCase(), ty = $("#cardType").value, st = $("#cardStatut").value;
+  const rows = cartes.filter(k => (!ty || k.type === ty) && (!st || k.statut === st) &&
+    (!q || [k.numero, k.nom, k.prenom, k.organisation, k.email].join(" ").toLowerCase().includes(q)));
+  $("#cardList").innerHTML = rows.length ? `
+    <div class="table-wrap"><table class="table">
+      <thead><tr><th>N°</th><th>Titulaire</th><th>Type</th><th>Statut</th><th>Valide jusqu'au</th><th>Espace</th><th></th></tr></thead>
+      <tbody>${rows.map(k => `<tr>
+        <td><b>${esc(k.numero)}</b></td>
+        <td>${esc([k.prenom, k.nom].filter(Boolean).join(" "))}${k.organisation ? `<br><small class="muted">${esc(k.organisation)}</small>` : ""}</td>
+        <td><span class="badge badge--${k.type === "partenaire" ? "blue" : "green"}">${k.type === "partenaire" ? "Partenaire" : "Client"}</span></td>
+        <td>${badge(CARD_ST, k.statut, "fr")}</td>
+        <td>${fmtDate(k.expire_le, "fr")}</td>
+        <td>${k.visible_client ? '<i class="fa-solid fa-check" style="color:var(--green)" title="Visible dans son espace"></i>' : '<span class="muted">—</span>'}</td>
+        <td class="actions"><button type="button" class="icon-act" data-card="${k.id}" aria-label="Ouvrir la carte"><i class="fa-solid fa-pen"></i></button></td></tr>`).join("")}</tbody>
+    </table></div>` : `<div class="empty"><i class="fa-solid fa-id-card"></i><p>Aucune carte. Créez-en une, ou depuis « Comptes &amp; accès » (icône carte).</p></div>`;
+  $$("[data-card]", $("#cardList")).forEach(b => b.addEventListener("click", () => openCard(cartes.find(k => k.id === b.dataset.card))));
+}
+["input", "change"].forEach(ev => ["#cardSearch", "#cardType", "#cardStatut"].forEach(s => $(s).addEventListener(ev, renderCards)));
+$("#newCard").addEventListener("click", () => openCard(null));
+
+function cardForUser(uid) {
+  const existing = cartes.find(k => k.user_id === uid);
+  if (existing) return openCard(existing);
+  const p = byId[uid];
+  openCard(null, p);
+}
+function setType(t) { cardType = t; $$("#kType button").forEach(b => b.classList.toggle("is-active", b.dataset.t === t)); }
+$$("#kType button").forEach(b => b.addEventListener("click", () => { setType(b.dataset.t); redraw(); }));
+
+function cardData() {
+  return {
+    ...(editingCard || {}),
+    type: cardType, prenom: $("#kPrenom").value.trim(), nom: $("#kNom").value.trim(), fonction: $("#kFonction").value.trim(),
+    organisation: $("#kOrg").value.trim(), pays: $("#kPays").value.trim(), telephone: $("#kTel").value.trim(), email: $("#kEmail").value.trim(),
+    emise_le: $("#kEmise").value || today(), expire_le: $("#kExpire").value || plus2ans(), statut: $("#kStatut").value,
+    visible_client: $("#kVisible").checked, user_id: $("#kCompte").value || null
+  };
+}
+function redraw() {
+  clearTimeout(drawTimer);
+  drawTimer = setTimeout(async () => {
+    const d = cardData();
+    try { await Promise.all([drawRecto($("#cardRecto"), d, photoUrl), drawVerso($("#cardVerso"), d)]); }
+    catch (e) { toast("Aperçu indisponible : " + e.message, "err"); }
+  }, 150);
+}
+$$("#cardForm input, #cardForm select").forEach(el => el.addEventListener("input", redraw));
+$("#kCompte").addEventListener("change", e => {
+  const p = byId[e.target.value];
+  if (!p) return;
+  $("#kPrenom").value = p.prenom || ""; $("#kNom").value = p.nom || ""; $("#kOrg").value = p.organisation || "";
+  $("#kPays").value = p.pays || ""; $("#kTel").value = p.telephone || ""; $("#kEmail").value = p.email || "";
+  setType(p.type_compte === "partenaire" ? "partenaire" : "client");
+  redraw();
+});
+$("#kPhoto").addEventListener("change", e => {
+  const f = e.target.files[0];
+  if (!f) return;
+  if (f.size > 5 * 1024 * 1024) { e.target.value = ""; return toast("Photo trop lourde (5 Mo max.).", "err"); }
+  photoFile = f;
+  photoUrl = URL.createObjectURL(f);
+  redraw();
+});
+
+async function openCard(k, fromProfile = null) {
+  editingCard = k || null; photoFile = null; photoUrl = null;
+  $("#kPhoto").value = "";
+  const members = profils.filter(p => p.role === "membre");
+  $("#kCompte").innerHTML = `<option value="">— Sans compte —</option>` + members.map(p => `<option value="${p.id}">${esc(fullName(p))}${p.organisation ? " – " + esc(p.organisation) : ""}</option>`).join("");
+  const src = k || {
+    user_id: fromProfile?.id || "", prenom: fromProfile?.prenom, nom: fromProfile?.nom, organisation: fromProfile?.organisation,
+    pays: fromProfile?.pays, telephone: fromProfile?.telephone, email: fromProfile?.email, type: fromProfile?.type_compte === "partenaire" ? "partenaire" : "client",
+    emise_le: today(), expire_le: plus2ans(), statut: "active", visible_client: !!fromProfile
+  };
+  $("#kCompte").value = src.user_id || "";
+  setType(src.type || "client");
+  $("#kPrenom").value = src.prenom || ""; $("#kNom").value = src.nom || ""; $("#kFonction").value = src.fonction || "";
+  $("#kOrg").value = src.organisation || ""; $("#kPays").value = src.pays || ""; $("#kTel").value = src.telephone || ""; $("#kEmail").value = src.email || "";
+  $("#kEmise").value = src.emise_le || today(); $("#kExpire").value = src.expire_le || plus2ans();
+  $("#kStatut").value = src.statut || "active"; $("#kVisible").checked = !!src.visible_client;
+  $("#cardDlgTitle").textContent = k ? `Carte ${k.numero}` : "Nouvelle carte";
+  $("#cardDelete").hidden = !k;
+  $("#cardHint").hidden = !!k;
+  $$("#cardForm .field").forEach(f => { f.classList.remove("is-invalid"); const s = $("small", f); if (s) s.textContent = ""; });
+  if (k?.photo) {
+    const { data } = await sb.storage.from("photos-cartes").createSignedUrl(k.photo, 600);
+    photoUrl = data?.signedUrl || null;
+  }
+  cardDlg.showModal();
+  redraw();
+}
+
+async function saveCard() {
+  const d = cardData();
+  const ok = [
+    ferr($("#kNom"), d.nom ? "" : "Champ obligatoire."),
+    ferr($("#kEmail"), !d.email || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email) ? "" : "Adresse invalide.")
+  ].every(Boolean);
+  if (!ok) return null;
+  const row = { type: d.type, prenom: d.prenom || null, nom: d.nom, fonction: d.fonction || null, organisation: d.organisation || null, pays: d.pays || null,
+    telephone: d.telephone || null, email: d.email || null, emise_le: d.emise_le, expire_le: d.expire_le, statut: d.statut, visible_client: d.visible_client, user_id: d.user_id };
+  const q = editingCard ? sb.from("cartes").update(row).eq("id", editingCard.id) : sb.from("cartes").insert(row);
+  let { data, error } = await q.select().single();
+  if (error) { toast("Enregistrement impossible : " + error.message, "err"); return null; }
+  if (photoFile) {
+    const path = `${data.id}/${Date.now()}.${(photoFile.type.split("/")[1] || "jpg").replace("jpeg", "jpg")}`;
+    const up = await sb.storage.from("photos-cartes").upload(path, photoFile, { upsert: true, contentType: photoFile.type });
+    if (up.error) toast("Photo non enregistrée : " + up.error.message, "err");
+    else {
+      if (data.photo) await sb.storage.from("photos-cartes").remove([data.photo]);
+      const r = await sb.from("cartes").update({ photo: path }).eq("id", data.id).select().single();
+      if (!r.error) data = r.data;
+      photoFile = null;
+    }
+  }
+  await journal(editingCard ? "carte modifiée" : "carte créée", data.numero, { titulaire: [data.prenom, data.nom].filter(Boolean).join(" "), statut: data.statut });
+  if (editingCard) { Object.assign(editingCard, data); } else { cartes.unshift(data); editingCard = data; }
+  $("#cardDlgTitle").textContent = `Carte ${data.numero}`;
+  $("#cardDelete").hidden = false; $("#cardHint").hidden = true;
+  renderCards();
+  redraw();
+  return data;
+}
+$("#cardForm").addEventListener("submit", async e => { e.preventDefault(); if (await saveCard()) toast("Carte enregistrée."); });
+
+// Exports : la carte est enregistrée d'abord, pour que numéro et QR code soient définitifs
+$$("[data-exp]", cardDlg).forEach(b => b.addEventListener("click", async () => {
+  const k = await saveCard();
+  if (!k) return;
+  await new Promise(r => setTimeout(r, 400));
+  const recto = $("#cardRecto"), verso = $("#cardVerso"), t = b.dataset.exp;
+  try {
+    if (t === "png" || t === "jpeg") exportImages(recto, verso, k, t);
+    if (t === "pdf") await exportPDF(recto, verso, k);
+    if (t === "print" && !imprimer(recto, verso, k)) toast("Autorisez les fenêtres pop-up pour imprimer.", "err");
+  } catch (e) { toast("Export impossible : " + e.message, "err"); }
+}));
+$("#cardMail").addEventListener("click", async () => {
+  const k = await saveCard();
+  if (!k) return;
+  const dest = k.email || byId[k.user_id]?.email;
+  if (!dest) return toast("Renseignez l'e-mail du titulaire.", "err");
+  if (!confirm(`Envoyer la carte ${k.numero} (PDF) à ${dest} ?`)) return;
+  await new Promise(r => setTimeout(r, 400));
+  try {
+    const pdf = await pdfBase64($("#cardRecto"), $("#cardVerso"));
+    const { error } = await sb.rpc("envoyer_carte", { p_carte: k.id, p_pdf: pdf });
+    if (error) throw error;
+    toast(`Carte envoyée à ${dest}.`);
+  } catch (e) { toast("Envoi impossible : " + e.message, "err"); }
+});
+$("#cardDelete").addEventListener("click", async () => {
+  if (!editingCard || !confirm(`Supprimer définitivement la carte ${editingCard.numero} ? (Pour l'invalider sans la supprimer, choisissez le statut « Révoquée ».)`)) return;
+  const { error } = await sb.from("cartes").delete().eq("id", editingCard.id);
+  if (error) return toast("Suppression impossible : " + error.message, "err");
+  if (editingCard.photo) await sb.storage.from("photos-cartes").remove([editingCard.photo]);
+  await journal("carte supprimée", editingCard.numero);
+  cartes = cartes.filter(k => k.id !== editingCard.id);
+  cardDlg.close();
+  renderCards();
+});
+
 /* ---------- Newsletter ---------- */
 const NEWS_ST = { actif: { fr: "Actif", c: "green" }, en_attente: { fr: "À confirmer", c: "orange" }, desabonne: { fr: "Désabonné", c: "red" } };
 let abonnes = [], campagnes = [], newsLoaded = false, editingCamp = null;
@@ -605,9 +791,10 @@ function renderUsers() {
         <td><span class="role-tag role-tag--${p.role}">${roleLbl[p.role]}</span>${p.actif ? "" : ' <span class="badge badge--red">Désactivé</span>'}</td>
         <td><small>${p.role === "dg" ? "Toutes" : p.role === "admin" ? esc((p.permissions || []).join(", ") || "Aucune") : "—"}</small></td>
         <td>${fmtDate(p.created_at, "fr")}</td>
-        <td class="actions">${isDG ? `<button type="button" class="icon-act" data-user="${p.id}" aria-label="Modifier les droits"><i class="fa-solid fa-user-shield"></i></button>` : ""}</td></tr>`).join("")}</tbody>
+        <td class="actions">${can("cartes") && p.role === "membre" ? `<button type="button" class="icon-act" data-card-user="${p.id}" aria-label="Carte professionnelle" title="Carte professionnelle"><i class="fa-solid fa-id-card"></i></button> ` : ""}${isDG ? `<button type="button" class="icon-act" data-user="${p.id}" aria-label="Modifier les droits" title="Droits"><i class="fa-solid fa-user-shield"></i></button>` : ""}</td></tr>`).join("")}</tbody>
     </table></div>` : `<div class="empty"><i class="fa-solid fa-users"></i><p>Aucun utilisateur.</p></div>`;
   $$("[data-user]", $("#userList")).forEach(b => b.addEventListener("click", () => openUser(byId[b.dataset.user])));
+  $$("[data-card-user]", $("#userList")).forEach(b => b.addEventListener("click", () => cardForUser(b.dataset.cardUser)));
 }
 $("#userSearch").addEventListener("input", renderUsers);
 $$("#userRole button").forEach(b => b.addEventListener("click", () => {

@@ -228,8 +228,34 @@ $("#passForm").addEventListener("submit", async e => {
 
 $("#logout").addEventListener("click", async () => { await sb.auth.signOut(); location.replace(`index.html?lang=${lang()}`); });
 
+/* ---------- Ma carte (si ACCEEP l'a mise à disposition) ---------- */
+let myCard = null, myPhoto = null;
+async function loadCard() {
+  const { data } = await sb.from("cartes").select("*").eq("user_id", user.id).eq("visible_client", true).order("created_at", { ascending: false }).limit(1);
+  myCard = (data || [])[0] || null;
+  $("#navCard").hidden = !myCard;
+  if (!myCard) { if (location.hash === "#carte") location.hash = "#accueil"; return; }
+  if (myCard.photo) {
+    const s = await sb.storage.from("photos-cartes").createSignedUrl(myCard.photo, 600);
+    myPhoto = s.data?.signedUrl || null;
+  }
+  const { drawRecto, drawVerso } = await import("./carte.js");
+  await Promise.all([drawRecto($("#myRecto"), myCard, myPhoto), drawVerso($("#myVerso"), myCard)]);
+}
+$$("[data-my]").forEach(b => b.addEventListener("click", async () => {
+  if (!myCard) return;
+  const m = await import("./carte.js");
+  const r = $("#myRecto"), v = $("#myVerso"), kind = b.dataset.my;
+  try {
+    if (kind === "pdf") await m.exportPDF(r, v, myCard);
+    else if (kind === "print") m.imprimer(r, v, myCard);
+    else m.exportImages(r, v, myCard, kind);
+  } catch (e) { toast(t("error"), "err"); }
+}));
+
 document.addEventListener("acceep:lang", () => { renderUser(); render(); });
 
 renderUser();
 route();
 await load();
+loadCard().catch(() => {});

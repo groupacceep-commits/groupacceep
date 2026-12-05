@@ -298,3 +298,11 @@ p.empty i { display: inline; font-size: 1rem; color: var(--muted); }
 }
 
 .dlg--wide { width: min(94vw, 760px); }
+
+/* ---------- Cartes professionnelles ---------- */
+.dlg--card { width: min(96vw, 1180px); }
+.card-edit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 1.4rem; align-items: start; }
+.card-edit__actions { grid-column: 1 / -1; margin-top: 0; padding-top: 1rem; border-top: 1px solid var(--line); }
+.card-canvas { display: block; width: 100%; height: auto; aspect-ratio: 1011 / 638; border-radius: 14px; box-shadow: 0 8px 26px rgba(0, 43, 79, .18); background: #fff; }
+.my-card { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-bottom: 1.2rem; }
+@media (max-width: 900px) { .card-edit, .my-card { grid-template-columns: minmax(0, 1fr); } }
