@@ -37,6 +37,7 @@ window.ACCEEP_I18N = {
     "nav.join": "Join the consortium",
     "nav.location": "Locations",
     "nav.menu": "Open menu",
+    "nav.menuLbl": "Menu",
     "mega.solar": "From single homes to solar farms of hundreds of megawatts.",
     "mega.wind": "Wind turbines and wind farms up to 500 MW.",
     "mega.manuf": "CNC machines, machining and hybrid manufacturing.",

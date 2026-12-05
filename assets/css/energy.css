@@ -336,3 +336,31 @@ body { overflow-x: hidden; }
   .features__grid { grid-template-columns: 1fr; gap: .2rem; }
   .feature { padding: .7rem .25rem; }
 }
+
+/* Bouton menu mobile : bien visible, aux couleurs ACCEEP */
+@media (max-width: 900px) {
+  .burger {
+    width: auto; height: 46px; padding: 0 14px 0 12px; gap: .55rem; border-radius: 12px;
+    background: var(--green); flex-direction: row; align-items: center; justify-content: center;
+    box-shadow: 0 6px 16px rgba(98, 167, 59, .45); position: relative;
+  }
+  .burger::before { content: ""; position: absolute; inset: -4px; border-radius: 15px; border: 2px solid var(--green); opacity: .35; }
+  .burger .burger__bars { display: flex; flex-direction: column; justify-content: space-between; width: 22px; height: 16px; }
+  .burger > span.burger__bars, .burger > span.burger__label { background: none; border-radius: 0; }
+  .burger > span.burger__bars { display: flex; flex-direction: column; justify-content: space-between; width: 22px; height: 16px; }
+  .burger > span.burger__label { height: auto; }
+  .burger.is-open > span.burger__bars, .burger.is-open > span.burger__label { transform: none; opacity: 1; }
+  .burger .burger__bars span { display: block; background: #fff; height: 2.5px; width: 22px; border-radius: 2px; transition: .3s; }
+  .burger__label { color: #fff; font: 700 .82rem "Montserrat", sans-serif; letter-spacing: .02em; }
+  .burger:active { transform: scale(.96); }
+  .burger.is-open { background: var(--navy); box-shadow: 0 6px 16px rgba(0, 43, 79, .4); }
+  .burger.is-open::before { border-color: var(--navy); }
+  .burger.is-open .burger__bars span:nth-child(1) { transform: translateY(6.75px) rotate(45deg); }
+  .burger.is-open .burger__bars span:nth-child(2) { opacity: 0; }
+  .burger.is-open .burger__bars span:nth-child(3) { transform: translateY(-6.75px) rotate(-45deg); }
+  .burger:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+}
+@media (max-width: 380px) {
+  .burger__label { display: none; }
+  .burger { padding: 0 12px; }
+}
