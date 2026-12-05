@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /espace
+Disallow: /verifier
+
+Sitemap: https://www.acceep.group/sitemap.xml

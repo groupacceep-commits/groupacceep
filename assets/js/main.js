@@ -730,6 +730,87 @@
     location.href = `index.html?lang=${lang}`;
   }));
 
+  /* ---------- Application installable (PWA) ---------- */
+  (() => {
+    if ("serviceWorker" in navigator && window.isSecureContext) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
+    }
+    if (EDIT || window.self !== window.top) return;   // pas de bannière dans l'éditeur CMS / les aperçus
+    const P = {
+      fr: { title: "Installez l'application ACCEEP", text: "Accédez au site en un geste depuis votre écran d'accueil, même avec une connexion faible.",
+            install: "Installer", later: "Plus tard",
+            ios: "Sur iPhone / iPad : touchez <b>Partager</b> <i class=\"fa-solid fa-arrow-up-from-bracket\"></i> puis <b>« Sur l'écran d'accueil »</b> <i class=\"fa-regular fa-square-plus\"></i>.",
+            thanks: "Merci ! ACCEEP Group est installée sur votre appareil. Retrouvez-la sur votre écran d'accueil.", ok: "Fermer" },
+      en: { title: "Install the ACCEEP app", text: "Open the site in one tap from your home screen, even on a weak connection.",
+            install: "Install", later: "Later",
+            ios: "On iPhone / iPad: tap <b>Share</b> <i class=\"fa-solid fa-arrow-up-from-bracket\"></i> then <b>“Add to Home Screen”</b> <i class=\"fa-regular fa-square-plus\"></i>.",
+            thanks: "Thank you! ACCEEP Group is now installed on your device. Find it on your home screen.", ok: "Close" }
+    };
+    const standalone = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+    const ua = navigator.userAgent;
+    const isIOS = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    const isSafari = /safari/i.test(ua) && !/crios|fxios|edgios|opios/i.test(ua);
+    const DISMISS = "acceep-pwa-dismissed";
+    const dismissedRecently = () => { const d = +localStorage.getItem(DISMISS) || 0; return Date.now() - d < 14 * 864e5; };
+    let deferred = null, bar = null, mode = "";
+
+    const render = () => {
+      if (!bar) return;
+      const m = P[lang] || P.fr;
+      if (mode === "thanks") {
+        bar.innerHTML = `<i class="fa-solid fa-circle-check pwa__ico pwa__ico--ok"></i><div class="pwa__txt"><strong>${m.thanks}</strong></div>
+          <div class="pwa__act"><button type="button" class="pwa__btn" data-pwa="close">${m.ok}</button></div>`;
+      } else {
+        bar.innerHTML = `<img src="/assets/img/icon-192.png" alt="" class="pwa__ico" width="44" height="44">
+          <div class="pwa__txt"><strong>${m.title}</strong><span>${mode === "ios" ? m.ios : m.text}</span></div>
+          <div class="pwa__act">${mode === "ios" ? "" : `<button type="button" class="pwa__btn" data-pwa="install">${m.install}</button>`}
+          <button type="button" class="pwa__later" data-pwa="later">${mode === "ios" ? m.ok : m.later}</button></div>`;
+      }
+    };
+    const show = m => {
+      mode = m;
+      if (!bar) {
+        bar = document.createElement("div");
+        bar.className = "pwa";
+        bar.setAttribute("role", "dialog");
+        bar.setAttribute("aria-live", "polite");
+        document.body.appendChild(bar);
+        bar.addEventListener("click", async e => {
+          const b = e.target.closest("[data-pwa]");
+          if (!b) return;
+          const act = b.dataset.pwa;
+          if (act === "install" && deferred) {
+            deferred.prompt();
+            const choice = await deferred.userChoice.catch(() => ({}));
+            deferred = null;
+            if (choice.outcome === "accepted") { show("thanks"); return; }
+            localStorage.setItem(DISMISS, Date.now());
+          } else if (act === "later") localStorage.setItem(DISMISS, Date.now());
+          hide();
+        });
+      }
+      render();
+      requestAnimationFrame(() => bar.classList.add("is-on"));
+    };
+    const hide = () => { if (bar) { bar.classList.remove("is-on"); setTimeout(() => { if (bar) { bar.remove(); bar = null; } }, 350); } };
+    document.addEventListener("acceep:lang", render);
+
+    window.addEventListener("beforeinstallprompt", e => {
+      e.preventDefault();
+      deferred = e;
+      if (!standalone && !dismissedRecently()) setTimeout(() => show("install"), 2500);
+    });
+    window.addEventListener("appinstalled", () => { deferred = null; show("thanks"); setTimeout(hide, 9000); });
+
+    // Ouverture depuis l'icône pour la première fois : on remercie une seule fois (utile sur iPhone)
+    if (standalone && !localStorage.getItem("acceep-pwa-thanked")) {
+      localStorage.setItem("acceep-pwa-thanked", "1");
+      setTimeout(() => { show("thanks"); setTimeout(hide, 9000); }, 1200);
+    } else if (isIOS && isSafari && !standalone && !dismissedRecently()) {
+      setTimeout(() => { if (!deferred) show("ios"); }, 3000);
+    }
+  })();
+
   /* Langue initiale (URL ?lang=, choix mémorisé, puis langue du navigateur) */
   applyLang(initialLang());
   loadCms().finally(() => { if (EDIT) sendInventory(); });

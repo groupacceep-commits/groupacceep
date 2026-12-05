@@ -1,0 +1,25 @@
+{
+  "name": "ACCEEP Group – Énergie propre",
+  "short_name": "ACCEEP",
+  "description": "Solaire, éolien, fabrication avancée et ingénierie. Suivez vos demandes, devis et cartes ACCEEP Group.",
+  "id": "/",
+  "start_url": "/?source=app",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#ffffff",
+  "theme_color": "#002B4F",
+  "lang": "fr",
+  "dir": "ltr",
+  "categories": ["business", "utilities"],
+  "icons": [
+    { "src": "/assets/img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/img/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Demander un devis", "short_name": "Devis", "url": "/contact#formulaire", "icons": [{ "src": "/assets/img/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Mon espace", "short_name": "Mon espace", "url": "/espace", "icons": [{ "src": "/assets/img/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Nos solutions", "short_name": "Solutions", "url": "/solutions", "icons": [{ "src": "/assets/img/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
