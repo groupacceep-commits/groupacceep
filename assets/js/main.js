@@ -11,31 +11,31 @@
   const ACTIVITES = {
     solaire: {
       titre: "Énergie solaire", icon: "fa-solid fa-solar-panel", color: "var(--orange)",
-      desc: "ACCEEP Group conçoit et installe des systèmes photovoltaïques à toutes les échelles, du système domestique aux fermes solaires de plusieurs centaines de mégawatts.",
-      skills: ["Étude de site et dimensionnement", "Systèmes solaires résidentiels (à partir de 10 kW)", "Installations pour entreprises et collectivités", "Fermes solaires de grande puissance", "Mise en service et suivi"],
+      desc: "ACCEEP Group conçoit et installe des systèmes photovoltaïques à toutes les échelles, du système domestique aux fermes solaires de grande puissance.",
+      skills: ["Étude de site et dimensionnement", "Systèmes solaires résidentiels et kits autonomes", "Installations pour entreprises et collectivités", "Fermes solaires de grande puissance", "Panneaux ACCEEP 450 W et onduleurs hybrides", "Installation, mise en service et maintenance"],
       jobs: ["Particuliers", "Entreprises", "Collectivités", "États et opérateurs"],
-      duree: "De 10 kW à plusieurs centaines de MW", diplome: "Projets menés avec les acteurs locaux"
+      duree: "Du foyer à la centrale solaire", diplome: "Projets menés avec les acteurs locaux"
     },
-    eolien: {
-      titre: "Énergie éolienne", icon: "fa-solid fa-wind", color: "var(--blue)",
-      desc: "Pour les territoires bien exposés au vent, ACCEEP Group développe des parcs éoliens capables d'alimenter des régions entières.",
-      skills: ["Évaluation du potentiel éolien", "Conception de parcs éoliens", "Installation et raccordement", "Exploitation et maintenance"],
-      jobs: ["Collectivités", "États et opérateurs", "Industriels"],
-      duree: "Parcs jusqu'à 500 MW", diplome: "Projets menés avec les acteurs locaux"
+    irrigation: {
+      titre: "Irrigation durable", icon: "fa-solid fa-droplet", color: "var(--blue)",
+      desc: "L'eau au bon moment, grâce au soleil : ACCEEP Group installe des systèmes de pompage et d'irrigation solaires qui fonctionnent sans carburant et sans réseau électrique.",
+      skills: ["Étude des besoins en eau et du site", "Pompage solaire (forage, puits, rivière)", "Réseaux d'irrigation goutte-à-goutte et aspersion", "Stockage de l'eau", "Maintenance des installations"],
+      jobs: ["Agriculteurs", "Coopératives", "Maraîchers", "Collectivités"],
+      duree: "Sans carburant, sans réseau", diplome: "Formation des utilisateurs incluse"
     },
-    industrie: {
-      titre: "Appui à l'industrie", icon: "fa-solid fa-industry", color: "var(--red)",
-      desc: "Une énergie fiable est la base d'une production locale. ACCEEP Group accompagne les unités de fabrication pour qu'elles produisent mieux et plus durablement.",
-      skills: ["Appui aux unités de fabrication", "Alimentation énergétique des sites de production", "Amélioration de l'efficacité énergétique", "Accompagnement de projets industriels"],
-      jobs: ["Industriels", "PME", "Porteurs de projets"],
-      duree: "Accompagnement sur mesure", diplome: "Développement économique local"
+    agricole: {
+      titre: "Solutions agricoles", icon: "fa-solid fa-seedling", color: "var(--green)",
+      desc: "Cultiver avec la force du soleil : nous apportons l'énergie, l'eau et les équipements qui rendent les exploitations plus productives et plus durables.",
+      skills: ["Électrification solaire des exploitations", "Conservation et transformation des récoltes", "Équipements agricoles alimentés au solaire", "Accompagnement technique des producteurs"],
+      jobs: ["Exploitations agricoles", "Coopératives", "Agro-industries", "Projets de développement"],
+      duree: "Solutions sur mesure", diplome: "Avec les acteurs locaux"
     },
-    education: {
-      titre: "Enfance & éducation", icon: "fa-solid fa-children", color: "var(--green)",
-      desc: "Le développement passe aussi par les personnes. ACCEEP Group mène des programmes pour l'épanouissement des enfants et la formation des enseignants.",
-      skills: ["Programmes de développement de l'enfant", "Formation des enseignants", "Soutien aux écoles des zones desservies"],
-      jobs: ["Enfants", "Enseignants", "Écoles", "Communautés"],
-      duree: "Programmes de terrain", diplome: "Avec les communautés locales"
+    conseil: {
+      titre: "Conseil & formation", icon: "fa-solid fa-graduation-cap", color: "var(--navy)",
+      desc: "Un partenaire à chaque étape : de l'étude de faisabilité à la formation de vos équipes, ACCEEP Group vous aide à réussir votre transition énergétique.",
+      skills: ["Études de faisabilité et dimensionnement", "Accompagnement de projets énergétiques", "Formation à l'installation et à la maintenance", "Conseil en efficacité énergétique"],
+      jobs: ["Entreprises", "Collectivités", "ONG", "Techniciens"],
+      duree: "Accompagnement de A à Z", diplome: "Formation pratique sur site"
     }
   };
 
@@ -91,7 +91,7 @@
     const q = searchInput.value.trim();
     if (!q) return;
     const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
-    const target = $$(".card, .news__item, .faq__item, .contact-card")
+    const target = $$(".card, .office, .equip, .gallery figure, .faq__item, .contact-card")
       .find(el => norm(el.textContent).includes(norm(q)));
     if (target) {
       target.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -108,9 +108,9 @@
 
   /* ---------- Slider héro ---------- */
   const SLIDES = [
-    { title: "L'énergie propre <span>là où elle manque</span>", text: "ACCEEP Group installe des systèmes d'énergie solaire et éolienne pour réduire le déficit énergétique des régions historiquement sous-équipées." },
-    { title: "Du soleil et du vent <span>pour alimenter des régions</span>", text: "Des systèmes domestiques de 10 kW aux parcs de 500 MW : une solution adaptée à chaque besoin." },
-    { title: "Avec les acteurs locaux, <span>pour les populations</span>", text: "Énergie, appui à l'industrie, enfance et formation des enseignants : nous construisons le développement avec les territoires." }
+    { title: "Cultiver avec <span>la force du soleil</span>", text: "Des solutions solaires et agricoles durables pour un avenir meilleur, aux États-Unis, en RDC et au Togo." },
+    { title: "ACCEEP Brings <span>Clean Energy Technology to You</span>", text: "Panneaux photovoltaïques ACCEEP 450 W, onduleurs hybrides : des équipements fiables, installés par nos équipes." },
+    { title: "Électricité propre <span>sans délai</span>", text: "Installation, maintenance, conseil et formation : un partenaire local à vos côtés à chaque étape." }
   ];
   const slides = $$(".hero__slide");
   const dotsWrap = $("#heroDots");
@@ -185,8 +185,8 @@
     prenom: v => v.trim().length >= 2 || "Veuillez indiquer votre prénom.",
     tel: v => /^\+?[\d\s.-]{8,}$/.test(v.trim()) || "Numéro de téléphone invalide.",
     email: v => !v.trim() || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) || "Adresse e-mail invalide.",
-    filiere: v => !!v || "Veuillez choisir un domaine.",
-    niveau: v => !!v || "Veuillez préciser qui vous êtes."
+    filiere: v => !!v || "Veuillez choisir un service.",
+    niveau: v => !!v || "Veuillez choisir votre pays."
   };
   function validateField(name) {
     const input = form.elements[name];
@@ -237,7 +237,7 @@
   $$("[data-count]").forEach(el => counters.observe(el));
 
   /* ---------- Apparition au défilement ---------- */
-  const revealEls = $$(".section__head, .card, .about, .news, .stat, .signup__info, .form, .faq__item, .contact-card");
+  const revealEls = $$(".section__head, .card, .about, .news, .stat, .equip__img, .gallery figure, .signup__info, .form, .faq__item, .contact-card");
   revealEls.forEach(el => el.classList.add("reveal"));
   const revealer = new IntersectionObserver(entries => {
     entries.forEach(e => {
