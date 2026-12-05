@@ -11,7 +11,7 @@
 -- chiffré de Supabase (Vault) par une commande séparée (voir la fin du fichier).
 -- =====================================================================
 
-create extension if not exists pg_net;
+create extension if not exists pg_net with schema extensions;
 
 -- Schéma privé : invisible depuis le site (l'API publique ne l'expose pas)
 create schema if not exists prive;
