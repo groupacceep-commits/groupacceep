@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#002B4F">
+  <meta name="robots" content="noindex">
+  <title data-i18n="meta.spaceTitle">Mon espace | ACCEEP Group</title>
+<!--@HEAD-->
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body class="app-page">
+<!--@HEADER-->
+
+<main class="app" id="app" hidden>
+  <div class="container app__grid">
+    <!-- Navigation de l'espace -->
+    <aside class="app__side">
+      <div class="app__user">
+        <span class="app__avatar" id="uAvatar">A</span>
+        <div><b id="uName">—</b><small id="uType">—</small></div>
+      </div>
+      <nav class="app__nav" data-i18n-attr="aria-label:space.nav" aria-label="Mon espace">
+        <a href="#accueil" data-view="accueil"><i class="fa-solid fa-gauge-high"></i> <span data-i18n="space.dash">Tableau de bord</span></a>
+        <a href="#demandes" data-view="demandes"><i class="fa-solid fa-list-check"></i> <span data-i18n="space.requests">Mes demandes</span> <em class="app__count" id="cntReq"></em></a>
+        <a href="#nouvelle" data-view="nouvelle"><i class="fa-solid fa-circle-plus"></i> <span data-i18n="space.new">Nouvelle demande</span></a>
+        <a href="#commandes" data-view="commandes"><i class="fa-solid fa-receipt"></i> <span data-i18n="space.orders">Mes commandes</span></a>
+        <a href="#profil" data-view="profil"><i class="fa-solid fa-user-gear"></i> <span data-i18n="space.profile">Mon profil</span></a>
+        <a href="admin.html" id="toAdmin" hidden><i class="fa-solid fa-screwdriver-wrench"></i> <span data-i18n="space.admin">Logiciel de gestion</span></a>
+        <button type="button" id="logout"><i class="fa-solid fa-right-from-bracket"></i> <span data-i18n="space.logout">Se déconnecter</span></button>
+      </nav>
+    </aside>
+
+    <div class="app__main">
+      <!-- Tableau de bord -->
+      <section class="view" data-view="accueil">
+        <div class="app__hello">
+          <div><h1><span data-i18n="space.hello">Bonjour</span> <span id="helloName"></span> 👋</h1><p data-i18n="space.helloSub">Voici le suivi de vos projets avec ACCEEP.</p></div>
+          <a href="#nouvelle" class="btn btn--green"><i class="fa-solid fa-circle-plus"></i> <span data-i18n="space.new">Nouvelle demande</span></a>
+        </div>
+        <div class="banner" id="profileBanner" hidden><i class="fa-solid fa-circle-info"></i> <span data-i18n="space.completeProfile">Complétez votre profil pour que nos équipes puissent vous recontacter.</span> <a href="#profil" data-i18n="space.complete">Compléter</a></div>
+        <div class="kpis">
+          <div class="kpi" style="--c:var(--blue)"><i class="fa-solid fa-hourglass-half"></i><b id="kOpen">0</b><small data-i18n="space.kOpen">Demandes en cours</small></div>
+          <div class="kpi" style="--c:var(--orange)"><i class="fa-solid fa-file-invoice-dollar"></i><b id="kQuote">0</b><small data-i18n="space.kQuote">Devis reçus</small></div>
+          <div class="kpi" style="--c:var(--green)"><i class="fa-solid fa-circle-check"></i><b id="kDone">0</b><small data-i18n="space.kDone">Projets terminés</small></div>
+          <div class="kpi" style="--c:var(--navy)"><i class="fa-solid fa-receipt"></i><b id="kOrders">0</b><small data-i18n="space.kOrders">Commandes</small></div>
+        </div>
+        <div class="panel">
+          <div class="panel__head"><h2 data-i18n="space.latest">Dernières demandes</h2><a href="#demandes" class="link-btn" data-i18n="space.seeAll">Tout voir</a></div>
+          <div id="latestList"></div>
+        </div>
+      </section>
+
+      <!-- Mes demandes -->
+      <section class="view" data-view="demandes" hidden>
+        <div class="app__hello"><div><h1 data-i18n="space.requests">Mes demandes</h1><p data-i18n="space.requestsSub">Cliquez sur une demande pour voir son avancement, échanger avec l'équipe et déposer des documents.</p></div></div>
+        <div class="split">
+          <div class="panel"><div id="reqList"></div></div>
+          <div class="panel detail" id="reqDetail"><p class="empty"><i class="fa-regular fa-hand-pointer"></i> <span data-i18n="space.pick">Sélectionnez une demande.</span></p></div>
+        </div>
+      </section>
+
+      <!-- Nouvelle demande -->
+      <section class="view" data-view="nouvelle" hidden>
+        <div class="app__hello"><div><h1 data-i18n="space.new">Nouvelle demande</h1><p data-i18n="space.newSub">Vos coordonnées sont reprises de votre profil.</p></div></div>
+        <form class="panel form-app" id="newReq" novalidate>
+          <fieldset class="types">
+            <legend class="sr-only" data-i18n="cp.typeLegend">Type de demande</legend>
+            <label class="type" style="--c:var(--green)"><input type="radio" name="nType" value="projet" checked><span><i class="fa-solid fa-solar-panel"></i><b data-i18n="cp.type1">Devis projet</b></span></label>
+            <label class="type" style="--c:var(--blue)"><input type="radio" name="nType" value="adhesion"><span><i class="fa-solid fa-handshake"></i><b data-i18n="cp.type2">Adhésion</b></span></label>
+            <label class="type" style="--c:var(--orange)"><input type="radio" name="nType" value="partenariat"><span><i class="fa-solid fa-hand-holding-dollar"></i><b data-i18n="cp.type3">Partenariat</b></span></label>
+            <label class="type" style="--c:var(--navy)"><input type="radio" name="nType" value="message"><span><i class="fa-regular fa-envelope"></i><b data-i18n="cp.type4">Question</b></span></label>
+          </fieldset>
+          <div class="form__row" data-show-type="projet">
+            <div class="field"><label for="nDomaine" data-i18n="cp.domain">Domaine *</label>
+              <select id="nDomaine">
+                <option value="" data-i18n="form.choose">— Choisir —</option>
+                <option value="solaire" data-i18n="svc.solar">Systèmes solaires</option>
+                <option value="eolien" data-i18n="svc.wind">Systèmes éoliens</option>
+                <option value="industrie" data-i18n="form.optIndustry">Fabrication avancée &amp; machines</option>
+                <option value="ingenierie" data-i18n="svc.eng">Ingénierie &amp; conception</option>
+                <option value="agricole" data-i18n="svc.agri">Agriculture &amp; irrigation</option>
+                <option value="enfance" data-i18n="svc.kids">Développement de l'enfant</option>
+              </select><small></small></div>
+            <div class="field"><label for="nPuissance" data-i18n="cp.power">Puissance estimée</label><input id="nPuissance" type="text" placeholder="ex. 10 kW, 2 MW"></div>
+          </div>
+          <div class="field"><label for="nSujet" data-i18n="cp.subject">Sujet *</label><input id="nSujet" type="text" maxlength="200"><small></small></div>
+          <div class="field"><label for="nMsg" data-i18n="form.msg">Décrivez votre projet</label><textarea id="nMsg" rows="5" maxlength="5000"></textarea><small></small></div>
+          <div class="field"><label for="nFiles" data-i18n="space.attach">Documents (facultatif, 20 Mo max. par fichier)</label><input id="nFiles" type="file" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png"></div>
+          <button type="submit" class="btn btn--green"><i class="fa-solid fa-paper-plane"></i> <span data-i18n="form.send">Envoyer ma demande</span></button>
+        </form>
+      </section>
+
+      <!-- Mes commandes -->
+      <section class="view" data-view="commandes" hidden>
+        <div class="app__hello"><div><h1 data-i18n="space.orders">Mes commandes</h1><p data-i18n="space.ordersSub">Devis validés, commandes, paiements et livraisons.</p></div></div>
+        <div class="panel"><div id="orderList"></div></div>
+      </section>
+
+      <!-- Mon profil -->
+      <section class="view" data-view="profil" hidden>
+        <div class="app__hello"><div><h1 data-i18n="space.profile">Mon profil</h1><p id="pEmail"></p></div></div>
+        <form class="panel form-app" id="profileForm" novalidate>
+          <div class="form__row">
+            <div class="field"><label for="pNom" data-i18n="form.last">Nom *</label><input id="pNom" type="text" autocomplete="family-name"><small></small></div>
+            <div class="field"><label for="pPrenom" data-i18n="form.first">Prénom(s) *</label><input id="pPrenom" type="text" autocomplete="given-name"><small></small></div>
+          </div>
+          <div class="form__row">
+            <div class="field"><label for="pTel" data-i18n="form.phone">Téléphone *</label><input id="pTel" type="tel" autocomplete="tel"><small></small></div>
+            <div class="field"><label for="pOrg" data-i18n="cp.org">Organisation</label><input id="pOrg" type="text" autocomplete="organization"></div>
+          </div>
+          <div class="form__row">
+            <div class="field"><label for="pPays" data-i18n="form.country">Pays *</label>
+              <select id="pPays"><option value="" data-i18n="form.choose">— Choisir —</option><option value="Togo">Togo</option><option value="RD Congo" data-i18n="country.cd">RD Congo</option><option value="États-Unis" data-i18n="country.us">États-Unis</option><option value="Autre" data-i18n="country.other">Autre pays</option></select><small></small></div>
+            <div class="field"><label for="pType" data-i18n="auth.accType">Type de compte</label>
+              <select id="pType"><option value="client" data-i18n="auth.client">Client</option><option value="partenaire" data-i18n="auth.partner">Partenaire</option></select></div>
+          </div>
+          <button type="submit" class="btn btn--green"><i class="fa-solid fa-floppy-disk"></i> <span data-i18n="auth.save">Enregistrer</span></button>
+        </form>
+        <form class="panel form-app" id="passForm" novalidate>
+          <h2 data-i18n="space.changePass">Changer de mot de passe</h2>
+          <div class="field"><label for="pPass" data-i18n="auth.passNew">Mot de passe * (8 caractères minimum)</label><input id="pPass" type="password" autocomplete="new-password" minlength="8"><small></small></div>
+          <button type="submit" class="btn btn--outline-blue"><i class="fa-solid fa-key"></i> <span data-i18n="auth.save">Enregistrer</span></button>
+        </form>
+      </section>
+    </div>
+  </div>
+</main>
+
+<div class="app-loading" id="appLoading"><span class="spinner"></span></div>
+
+<!--@FOOTER-->
+<script src="assets/js/config.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/main.js"></script>
+<script type="module" src="assets/js/espace.js"></script>
+</body>
+</html>

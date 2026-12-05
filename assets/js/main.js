@@ -28,6 +28,105 @@
     frAttrs.set(el, store);
   });
 
+  /* ---------- Textes modifiés depuis le logiciel de gestion ---------- */
+  const CMS_CFG = window.ACCEEP_CONFIG || {};
+  const EDIT = new URLSearchParams(location.search).get("edit") === "1";
+  // Nettoyage : seules les balises de mise en forme simples sont conservées
+  const ALLOWED = new Set(["STRONG", "B", "EM", "I", "SPAN", "BR", "SMALL", "A"]);
+  function clean(html) {
+    const tpl = document.createElement("template");
+    tpl.innerHTML = String(html ?? "");
+    const walk = node => [...node.childNodes].forEach(n => {
+      if (n.nodeType !== 1) return;
+      if (!ALLOWED.has(n.tagName)) { n.replaceWith(document.createTextNode(n.textContent)); return; }
+      [...n.attributes].forEach(a => {
+        const ok = (a.name === "class") || (n.tagName === "A" && a.name === "href" && /^(https?:|mailto:|tel:|#|[\w-]+\.html)/i.test(a.value));
+        if (!ok) n.removeAttribute(a.name);
+      });
+      walk(n);
+    });
+    walk(tpl.content);
+    return tpl.innerHTML;
+  }
+  function applyOverrides(rows) {
+    const map = {};
+    (rows || []).forEach(r => { map[r.cle] = r; });
+    textEls.forEach(el => {
+      const r = map[el.dataset.i18n];
+      if (r && r.fr != null && r.fr !== "") el.dataset.fr = clean(r.fr);
+    });
+    attrEls.forEach(el => parseAttrs(el).forEach(([attr, key]) => {
+      const r = map[key];
+      if (r && r.fr) frAttrs.get(el)[attr] = r.fr.replace(/<[^>]*>/g, "");
+    }));
+    Object.values(map).forEach(r => { if (r.en != null && r.en !== "") I18N.en[r.cle] = clean(r.en); });
+  }
+  const CMS_CACHE = "acceep-cms";
+  if (!EDIT) { try { applyOverrides(JSON.parse(localStorage.getItem(CMS_CACHE) || "[]")); } catch (e) { /* cache illisible */ } }
+
+  function authToken() {
+    try {
+      const ref = new URL(CMS_CFG.supabaseUrl).hostname.split(".")[0];
+      const s = JSON.parse(localStorage.getItem(`sb-${ref}-auth-token`) || "null");
+      return s && s.access_token && s.expires_at * 1000 > Date.now() ? s : null;
+    } catch (e) { return null; }
+  }
+
+  async function loadCms() {
+    if (!CMS_CFG.supabaseUrl) return;
+    const tok = authToken();
+    const headers = { apikey: CMS_CFG.supabaseAnonKey };
+    if (EDIT && tok) headers.Authorization = `Bearer ${tok.access_token}`;
+    try {
+      // Mode édition : brouillons visibles ; sinon : textes publiés uniquement
+      const url = EDIT ? "contenus?select=cle,fr,en,fr_brouillon,en_brouillon" : "contenus_publics?select=cle,fr,en";
+      const res = await fetch(`${CMS_CFG.supabaseUrl}/rest/v1/${url}`, { headers });
+      if (!res.ok) return;
+      let rows = await res.json();
+      if (EDIT) rows = rows.map(r => ({ cle: r.cle, fr: r.fr_brouillon ?? r.fr, en: r.en_brouillon ?? r.en }));
+      else {
+        const before = localStorage.getItem(CMS_CACHE);
+        const now = JSON.stringify(rows);
+        try { localStorage.setItem(CMS_CACHE, now); } catch (e) { /* */ }
+        if (before === now) return;
+      }
+      applyOverrides(rows);
+      applyLang(lang);
+    } catch (e) { /* hors ligne : on garde les textes d'origine */ }
+  }
+
+  /* Mode édition (dans le logiciel de gestion) : cliquer sur un texte pour le modifier */
+  const parentOrigin = location.origin === "null" ? "*" : location.origin;
+  function sendInventory() {
+    const seen = {};
+    textEls.forEach(el => { const k = el.dataset.i18n; if (!seen[k]) seen[k] = { key: k, fr: el.dataset.fr, en: I18N.en[k] ?? "" }; });
+    attrEls.forEach(el => parseAttrs(el).forEach(([attr, k]) => { if (!seen[k]) seen[k] = { key: k, fr: frAttrs.get(el)[attr], en: I18N.en[k] ?? "", attr: true }; }));
+    window.parent.postMessage({ type: "cms-keys", page: location.pathname.split("/").pop() || "index.html", items: Object.values(seen) }, parentOrigin);
+  }
+  if (EDIT) {
+    document.documentElement.classList.add("cms-edit");
+    document.addEventListener("click", e => {
+      const el = e.target.closest("[data-i18n]");
+      if (e.target.closest(".lang-switch")) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      if (!el) return;
+      const k = el.dataset.i18n;
+      $$(".cms-picked").forEach(x => x.classList.remove("cms-picked"));
+      $$(`[data-i18n="${CSS.escape(k)}"]`).forEach(x => x.classList.add("cms-picked"));
+      window.parent.postMessage({ type: "cms-pick", key: k, fr: el.dataset.fr, en: I18N.en[k] ?? "" }, parentOrigin);
+    }, true);
+    window.addEventListener("message", e => {
+      if (e.source !== window.parent || (parentOrigin !== "*" && e.origin !== location.origin)) return;
+      const d = e.data || {};
+      if (d.type === "cms-update") {
+        applyOverrides([{ cle: d.key, fr: d.fr, en: d.en }]);
+        applyLang(lang);
+      }
+      if (d.type === "cms-lang") applyLang(d.lang);
+    });
+  }
+
   function applyLang(next) {
     lang = LANGS.includes(next) ? next : "fr";
     const dict = I18N.en;
@@ -58,6 +157,7 @@
       a.setAttribute("href", `${path.split("?")[0]}?lang=${lang}${hash ? "#" + hash : ""}`);
     });
     onLang.forEach(fn => fn());
+    document.dispatchEvent(new CustomEvent("acceep:lang", { detail: lang }));
   }
 
   function initialLang() {
@@ -270,6 +370,9 @@
       const headers = { apikey: CFG.supabaseAnonKey, "Content-Type": "application/json", Prefer: "return=minimal" };
       // Les anciennes clés « anon » (JWT) passent aussi en Bearer ; les clés sb_publishable_ non.
       if (!CFG.supabaseAnonKey.startsWith("sb_")) headers.Authorization = `Bearer ${CFG.supabaseAnonKey}`;
+      // Visiteur connecté : la demande est rattachée à son espace
+      const tok = authToken();
+      if (tok && tok.user) { headers.Authorization = `Bearer ${tok.access_token}`; row = { ...row, user_id: tok.user.id }; }
       const res = await fetch(`${CFG.supabaseUrl.replace(/\/$/, "")}/rest/v1/${CFG.table || "demandes"}`, {
         method: "POST",
         headers,
@@ -573,6 +676,15 @@
   // Mouvement réduit : on fige aussi les animations SVG du paysage
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) $$("svg").forEach(s => s.pauseAnimations && s.pauseAnimations());
 
+  /* En-tête : « Mon espace » si connecté */
+  const accountLinks = $$("[data-account]");
+  if (accountLinks.length && authToken()) accountLinks.forEach(a => {
+    a.setAttribute("href", "espace.html");
+    const lbl = $("[data-i18n]", a);
+    if (lbl) { lbl.dataset.i18n = "nav.mySpace"; lbl.dataset.fr = "Mon espace"; }
+  });
+
   /* Langue initiale (URL ?lang=, choix mémorisé, puis langue du navigateur) */
   applyLang(initialLang());
+  loadCms().finally(() => { if (EDIT) sendInventory(); });
 })();

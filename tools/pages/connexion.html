@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#002B4F">
+  <title data-i18n="meta.authTitle">Espace client et partenaire – Connexion | ACCEEP Group</title>
+  <meta name="description" data-i18n-attr="content:meta.authDesc" content="Connectez-vous à votre espace ACCEEP Group pour suivre vos demandes, vos devis, vos dossiers de partenariat et vos commandes.">
+<!--@HEAD-->
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body class="auth-page">
+<!--@HEADER-->
+
+<main class="auth">
+  <div class="container auth__grid">
+    <!-- Présentation -->
+    <aside class="auth__aside">
+      <!--@SUNLOGO-->
+      <span class="eyebrow eyebrow--left" style="color:var(--orange)" data-i18n="auth.eyebrow">Espace client &amp; partenaire</span>
+      <h1 data-i18n="auth.title">Votre espace ACCEEP</h1>
+      <p data-i18n="auth.lead">Suivez vos projets d'énergie propre en temps réel, échangez avec nos ingénieurs et retrouvez tous vos documents au même endroit.</p>
+      <ul class="auth__perks">
+        <li><i class="fa-solid fa-list-check"></i> <span data-i18n="auth.p1">Suivi de vos demandes et devis</span></li>
+        <li><i class="fa-regular fa-comments"></i> <span data-i18n="auth.p2">Messagerie directe avec l'équipe</span></li>
+        <li><i class="fa-solid fa-folder-open"></i> <span data-i18n="auth.p3">Dossiers de partenariat et documents</span></li>
+        <li><i class="fa-solid fa-receipt"></i> <span data-i18n="auth.p4">Historique de vos commandes</span></li>
+      </ul>
+    </aside>
+
+    <!-- Carte de connexion -->
+    <section class="auth__card" aria-live="polite">
+      <div class="auth__tabs" role="tablist">
+        <button type="button" role="tab" class="is-active" data-tab="login" aria-selected="true"><i class="fa-solid fa-right-to-bracket"></i> <span data-i18n="auth.tabLogin">Se connecter</span></button>
+        <button type="button" role="tab" data-tab="signup" aria-selected="false"><i class="fa-solid fa-user-plus"></i> <span data-i18n="auth.tabSignup">Créer un compte</span></button>
+      </div>
+
+      <div class="auth__social" id="authSocial">
+        <button type="button" class="social-btn social-btn--google" data-provider="google"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg> <span data-i18n="auth.google">Continuer avec Google</span></button>
+        <button type="button" class="social-btn social-btn--apple" data-provider="apple"><i class="fa-brands fa-apple"></i> <span data-i18n="auth.apple">Continuer avec Apple</span></button>
+        <button type="button" class="social-btn social-btn--phone" data-provider="phone"><i class="fa-solid fa-mobile-screen-button"></i> <span data-i18n="auth.phone">Continuer avec mon numéro</span></button>
+        <p class="auth__or"><span data-i18n="auth.or">ou avec votre e-mail</span></p>
+      </div>
+
+      <!-- Connexion -->
+      <form class="auth__form" id="loginForm" data-panel="login" novalidate>
+        <div class="field"><label for="lEmail" data-i18n="cp.email">E-mail *</label><input id="lEmail" type="email" autocomplete="email" required><small></small></div>
+        <div class="field"><label for="lPass" data-i18n="auth.pass">Mot de passe *</label>
+          <div class="pass"><input id="lPass" type="password" autocomplete="current-password" required><button type="button" class="pass__eye" data-i18n-attr="aria-label:auth.show" aria-label="Afficher le mot de passe"><i class="fa-regular fa-eye"></i></button></div><small></small></div>
+        <div class="auth__row"><button type="button" class="link-btn" id="forgotBtn" data-i18n="auth.forgot">Mot de passe oublié ?</button><button type="button" class="link-btn" id="magicBtn" data-i18n="auth.magic">Recevoir un lien de connexion</button></div>
+        <button type="submit" class="btn btn--green btn--block"><i class="fa-solid fa-right-to-bracket"></i> <span data-i18n="auth.tabLogin">Se connecter</span></button>
+      </form>
+
+      <!-- Inscription -->
+      <form class="auth__form" id="signupForm2" data-panel="signup" hidden novalidate>
+        <fieldset class="types types--2">
+          <legend class="sr-only" data-i18n="auth.accType">Type de compte</legend>
+          <label class="type" style="--c:var(--green)"><input type="radio" name="acc" value="client" checked><span><i class="fa-solid fa-user"></i><b data-i18n="auth.client">Client</b></span></label>
+          <label class="type" style="--c:var(--blue)"><input type="radio" name="acc" value="partenaire"><span><i class="fa-solid fa-handshake"></i><b data-i18n="auth.partner">Partenaire</b></span></label>
+        </fieldset>
+        <div class="form__row">
+          <div class="field"><label for="sNom" data-i18n="form.last">Nom *</label><input id="sNom" type="text" autocomplete="family-name" required><small></small></div>
+          <div class="field"><label for="sPrenom" data-i18n="form.first">Prénom(s) *</label><input id="sPrenom" type="text" autocomplete="given-name" required><small></small></div>
+        </div>
+        <div class="form__row">
+          <div class="field"><label for="sEmail" data-i18n="cp.email">E-mail *</label><input id="sEmail" type="email" autocomplete="email" required><small></small></div>
+          <div class="field"><label for="sTel" data-i18n="form.phone">Téléphone *</label><input id="sTel" type="tel" autocomplete="tel" placeholder="+228 90 00 00 00" required><small></small></div>
+        </div>
+        <div class="form__row">
+          <div class="field"><label for="sOrg"><span data-i18n="cp.org">Organisation</span> <span class="opt" data-show-acc="client" data-i18n="auth.optional">(facultatif)</span></label><input id="sOrg" type="text" autocomplete="organization"><small></small></div>
+          <div class="field"><label for="sPays" data-i18n="form.country">Pays *</label>
+            <select id="sPays" required>
+              <option value="" data-i18n="form.choose">— Choisir —</option>
+              <option value="Togo">Togo</option><option value="RD Congo" data-i18n="country.cd">RD Congo</option><option value="États-Unis" data-i18n="country.us">États-Unis</option><option value="Autre" data-i18n="country.other">Autre pays</option>
+            </select><small></small></div>
+        </div>
+        <div class="field"><label for="sPass" data-i18n="auth.passNew">Mot de passe * (8 caractères minimum)</label>
+          <div class="pass"><input id="sPass" type="password" autocomplete="new-password" minlength="8" required><button type="button" class="pass__eye" data-i18n-attr="aria-label:auth.show" aria-label="Afficher le mot de passe"><i class="fa-regular fa-eye"></i></button></div>
+          <div class="pass-meter" aria-hidden="true"><span></span></div><small></small></div>
+        <label class="check"><input type="checkbox" id="sConsent"> <span data-i18n="auth.consent">J'accepte que mes informations soient utilisées par ACCEEP Group pour gérer mon compte et mes demandes.</span></label>
+        <small class="check__err" id="sConsentErr"></small>
+        <button type="submit" class="btn btn--green btn--block"><i class="fa-solid fa-user-plus"></i> <span data-i18n="auth.create">Créer mon compte</span></button>
+      </form>
+
+      <!-- Téléphone (code SMS) -->
+      <form class="auth__form" id="phoneForm" data-panel="phone" hidden novalidate>
+        <button type="button" class="link-btn auth__back" data-back><i class="fa-solid fa-arrow-left"></i> <span data-i18n="auth.back">Retour</span></button>
+        <h2 class="auth__h" data-i18n="auth.phoneTitle">Connexion par numéro de téléphone</h2>
+        <div class="field" id="phoneStep1"><label for="pTel" data-i18n="auth.phoneLbl">Numéro avec indicatif pays *</label><input id="pTel" type="tel" autocomplete="tel" placeholder="+228 90 00 00 00"><small></small></div>
+        <div class="field" id="phoneStep2" hidden><label for="pCode" data-i18n="auth.code">Code reçu par SMS *</label><input id="pCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" class="otp"><small></small></div>
+        <button type="submit" class="btn btn--green btn--block"><i class="fa-solid fa-paper-plane"></i> <span id="phoneBtnLbl" data-i18n="auth.sendCode">Recevoir le code</span></button>
+      </form>
+
+      <!-- Nouveau mot de passe (après lien de réinitialisation) -->
+      <form class="auth__form" id="resetForm" data-panel="reset" hidden novalidate>
+        <h2 class="auth__h" data-i18n="auth.resetTitle">Choisissez un nouveau mot de passe</h2>
+        <div class="field"><label for="rPass" data-i18n="auth.passNew">Mot de passe * (8 caractères minimum)</label><div class="pass"><input id="rPass" type="password" autocomplete="new-password" minlength="8"><button type="button" class="pass__eye" data-i18n-attr="aria-label:auth.show" aria-label="Afficher le mot de passe"><i class="fa-regular fa-eye"></i></button></div><small></small></div>
+        <button type="submit" class="btn btn--green btn--block"><i class="fa-solid fa-key"></i> <span data-i18n="auth.save">Enregistrer</span></button>
+      </form>
+
+      <div class="auth__msg" id="authMsg" hidden></div>
+      <p class="auth__legal"><i class="fa-solid fa-lock"></i> <span data-i18n="auth.secure">Connexion sécurisée. Vos données ne sont jamais partagées.</span></p>
+    </section>
+  </div>
+</main>
+
+<!--@FOOTER-->
+<script src="assets/js/config.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/main.js"></script>
+<script type="module" src="assets/js/connexion.js"></script>
+</body>
+</html>

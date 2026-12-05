@@ -9,5 +9,12 @@
 window.ACCEEP_CONFIG = {
   supabaseUrl: "https://avwlouwnhrhdaflvxkls.supabase.co",
   supabaseAnonKey: "sb_publishable_2C-I2UvqSLo-56Ng33W5kw_Tx9NTJE-",
-  table: "demandes"
+  table: "demandes",
+  // Moyens de connexion : passer à true une fois le fournisseur activé dans
+  // Supabase > Authentication > Sign In / Providers.
+  auth: {
+    google: false,   // nécessite un identifiant OAuth Google Cloud
+    apple: false,    // nécessite un compte Apple Developer
+    phone: false     // nécessite un fournisseur SMS (Twilio, MessageBird, Vonage…)
+  }
 };

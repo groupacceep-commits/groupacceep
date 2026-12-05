@@ -364,3 +364,17 @@ body { overflow-x: hidden; }
   .burger__label { display: none; }
   .burger { padding: 0 12px; }
 }
+
+/* ---------- Bouton « Connexion / Mon espace » dans l'en-tête ---------- */
+.account-btn { display: inline-flex; align-items: center; gap: .45rem; height: 42px; padding: 0 .95rem; border-radius: 999px; border: 2px solid var(--navy); color: var(--navy); font-weight: 700; font-size: .85rem; white-space: nowrap; transition: background .2s, color .2s; }
+.account-btn i { font-size: 1.1rem; }
+.account-btn:hover, .account-btn:focus-visible { background: var(--navy); color: #fff; }
+.nav__mobile-only { display: none; }
+@media (max-width: 1400px) { .account-btn { width: 42px; padding: 0; justify-content: center; } .account-btn .lbl { display: none; } }
+@media (max-width: 900px) { .nav__mobile-only { display: block; } }
+@media (max-width: 480px) { .account-btn { display: none; } }
+
+/* ---------- Mode édition (aperçu dans le logiciel de gestion) ---------- */
+html.cms-edit [data-i18n] { cursor: text; outline: 1px dashed transparent; outline-offset: 3px; transition: outline-color .15s, background-color .15s; }
+html.cms-edit [data-i18n]:hover { outline-color: var(--blue); background-color: rgba(0, 135, 205, .06); }
+html.cms-edit .cms-picked { outline: 2px solid var(--orange) !important; outline-offset: 3px; background-color: rgba(247, 148, 29, .1); }

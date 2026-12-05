@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#002B4F">
+  <title data-i18n="meta.authTitle">Espace client et partenaire – Connexion | ACCEEP Group</title>
+  <meta name="description" data-i18n-attr="content:meta.authDesc" content="Connectez-vous à votre espace ACCEEP Group pour suivre vos demandes, vos devis, vos dossiers de partenariat et vos commandes.">
+  <link rel="icon" type="image/png" href="assets/img/logo-acceep-80.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="alternate" hreflang="fr" href="?lang=fr">
+  <link rel="alternate" hreflang="en" href="?lang=en">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/sections.css">
+  <link rel="stylesheet" href="assets/css/engineering.css">
+  <link rel="stylesheet" href="assets/css/energy.css">
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body class="auth-page">
+<!-- ============ EN-TÊTE ============ -->
+<header class="header" id="header">
+  <div class="container header__inner">
+    <a href="index.html" class="brand" data-i18n-attr="aria-label:nav.homeAria" aria-label="ACCEEP Group – Accueil">
+      <img src="assets/img/logo-acceep-300.png" alt="Logo ACCEEP Group" class="brand__logo">
+      <span class="brand__name"><b>ACCEEP-<span>GROUP</span></b><small data-i18n="brand.slogan">Un avenir plus vert, plus propre et plus sain pour tous</small></span>
+    </a>
+
+    <nav class="nav" id="nav" data-i18n-attr="aria-label:nav.aria" aria-label="Navigation principale">
+      <ul class="nav__list">
+        <li><a href="index.html" class="nav__link" data-i18n="nav.home">Accueil</a></li>
+        <li class="has-dropdown">
+          <a href="index.html#apropos" class="nav__link"><span data-i18n="nav.about">À propos</span> <i class="fa-solid fa-chevron-down"></i></a>
+          <ul class="dropdown">
+            <li><a href="index.html#apropos"><i class="fa-solid fa-building"></i> <span data-i18n="nav.who">Qui sommes-nous</span></a></li>
+            <li><a href="index.html#mission"><i class="fa-solid fa-bullseye"></i> <span data-i18n="nav.mission">Notre mission</span></a></li>
+            <li><a href="index.html#approche"><i class="fa-solid fa-star"></i> <span data-i18n="nav.way">L'approche ACCEEP</span></a></li>
+            <li><a href="index.html#methode"><i class="fa-solid fa-diagram-project"></i> <span data-i18n="nav.method">Notre méthode d'ingénierie</span></a></li>
+            <li><a href="index.html#localisation"><i class="fa-solid fa-earth-africa"></i> <span data-i18n="nav.offices">Nos implantations</span></a></li>
+            <li><a href="index.html#faq"><i class="fa-regular fa-circle-question"></i> <span data-i18n="nav.faq">Questions fréquentes</span></a></li>
+          </ul>
+        </li>
+        <li class="has-dropdown has-mega">
+          <a href="solutions.html" class="nav__link"><span data-i18n="nav.solutions">Solutions</span> <i class="fa-solid fa-chevron-down"></i></a>
+          <div class="mega">
+            <a href="solutions.html#solaire" class="mega__item"><span class="mega__img"><img src="assets/img/ferme-solaire.jpg" alt="" loading="lazy"></span><span class="mega__body"><strong><i class="fa-solid fa-solar-panel"></i> <span data-i18n="svc.solar">Systèmes solaires</span></strong><small data-i18n="mega.solar">Du toit d'une maison aux centrales qui alimentent une ville.</small></span></a>
+            <a href="solutions.html#eolien" class="mega__item"><span class="mega__img"><img src="assets/img/parc-eolien.jpg" alt="" loading="lazy"></span><span class="mega__body"><strong><i class="fa-solid fa-wind"></i> <span data-i18n="svc.wind">Systèmes éoliens</span></strong><small data-i18n="mega.wind">Éoliennes et parcs éoliens jusqu'à 500 MW.</small></span></a>
+            <a href="solutions.html#industrie" class="mega__item"><span class="mega__img"><img src="assets/img/decoupe-laser.jpg" alt="" loading="lazy"></span><span class="mega__body"><strong><i class="fa-solid fa-industry"></i> <span data-i18n="svc.manuf">Fabrication avancée</span></strong><small data-i18n="mega.manuf">Machines CNC, usinage et fabrication hybride.</small></span></a>
+            <a href="solutions.html#ingenierie" class="mega__item"><span class="mega__img"><img src="assets/img/ingenieur-conception.jpg" alt="" loading="lazy"></span><span class="mega__body"><strong><i class="fa-solid fa-compass-drafting"></i> <span data-i18n="svc.eng">Ingénierie &amp; conception</span></strong><small data-i18n="mega.eng">Études, conception, dimensionnement et suivi de projets.</small></span></a>
+            <a href="solutions.html#agricole" class="mega__item"><span class="mega__img"><img src="assets/img/solaire-eolien.jpg" alt="" loading="lazy"></span><span class="mega__body"><strong><i class="fa-solid fa-seedling"></i> <span data-i18n="svc.agri">Agriculture &amp; irrigation</span></strong><small data-i18n="mega.agri">Pompage solaire et solutions agricoles durables.</small></span></a>
+            <a href="solutions.html#enfance" class="mega__item"><span class="mega__img"><img src="assets/img/menu-enfance.jpg" alt="" loading="lazy"></span><span class="mega__body"><strong><i class="fa-solid fa-children"></i> <span data-i18n="svc.kids">Développement de l'enfant</span></strong><small data-i18n="mega.kids">Programmes éducatifs et formation des enseignants.</small></span></a>
+            <div class="mega__foot"><span data-i18n="mega.foot">Un projet ? Nos ingénieurs vous répondent.</span><a href="contact.html#formulaire"><span data-i18n="cta.quote">Demander un devis</span> <i class="fa-solid fa-arrow-right"></i></a></div>
+          </div>
+        </li>
+        <li class="has-dropdown has-mega">
+          <a href="index.html#industrie" class="nav__link"><span data-i18n="nav.industry">Industrie</span> <i class="fa-solid fa-chevron-down"></i></a>
+          <div class="mega mega--3">
+            <a href="solutions.html#industrie" class="mega__item"><span class="mega__img"><img src="assets/img/usinage-precision.jpg" alt="" loading="lazy"></span><span class="mega__body"><strong><i class="fa-solid fa-industry"></i> <span data-i18n="nav.manufacturing">Fabrication de pointe</span></strong><small data-i18n="mega.ind1">Les meilleures technologies de fabrication au monde.</small></span></a>
+            <a href="index.html#machines" class="mega__item"><span class="mega__img"><img src="assets/img/machine-cm2816.jpg" alt="" loading="lazy"></span><span class="mega__body"><strong><i class="fa-solid fa-gears"></i> <span data-i18n="nav.machines">Nos machines</span></strong><small data-i18n="mega.ind2">Centres d'usinage, tours CNC, fabrication hybride.</small></span></a>
+            <a href="index.html#equipements" class="mega__item"><span class="mega__img"><img src="assets/img/equipements-panneau-onduleur.jpg" alt="" loading="lazy"></span><span class="mega__body"><strong><i class="fa-solid fa-bolt"></i> <span data-i18n="nav.equipment">Équipements ACCEEP</span></strong><small data-i18n="mega.ind3">Panneau 450 W et onduleur hybride ACCEEP.</small></span></a>
+          </div>
+        </li>
+        <li class="has-dropdown">
+          <a href="contact.html" class="nav__link"><span data-i18n="nav.contact">Contact</span> <i class="fa-solid fa-chevron-down"></i></a>
+          <ul class="dropdown">
+            <li><a href="contact.html#formulaire"><i class="fa-solid fa-file-invoice"></i> <span data-i18n="nav.quote">Demande de devis</span></a></li>
+            <li><a href="contact.html#adhesion"><i class="fa-solid fa-handshake"></i> <span data-i18n="nav.join">Rejoindre le consortium</span></a></li>
+            <li><a href="contact.html#formulaire" data-contact-type="message"><i class="fa-regular fa-envelope"></i> <span data-i18n="nav.message">Écrire un message</span></a></li>
+            <li><a href="contact.html#bureaux"><i class="fa-solid fa-location-dot"></i> <span data-i18n="nav.location">Localisation</span></a></li>
+          </ul>
+        </li>
+        <li class="nav__mobile-only"><a href="connexion.html" class="nav__link" data-account><i class="fa-regular fa-circle-user"></i> <span data-i18n="nav.account">Connexion</span></a></li>
+      </ul>
+    </nav>
+
+    <div class="header__actions">
+      <div class="lang-switch" role="group" aria-label="Langue / Language">
+        <button type="button" data-lang="fr" class="is-active" aria-pressed="true">FR</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <button class="icon-btn" id="searchBtn" data-i18n-attr="aria-label:search.aria" aria-label="Rechercher"><i class="fa-solid fa-magnifying-glass"></i></button>
+      <a href="connexion.html" class="account-btn" data-account><i class="fa-regular fa-circle-user"></i> <span class="lbl" data-i18n="nav.account">Connexion</span></a>
+      <a href="contact.html#formulaire" class="btn btn--green btn--sm"><i class="fa-solid fa-bolt"></i> <span class="lbl" data-i18n="cta.quoteShort">Devis</span></a>
+      <button class="burger" id="burger" data-i18n-attr="aria-label:nav.menu" aria-label="Ouvrir le menu" aria-expanded="false"><span class="burger__bars"><span></span><span></span><span></span></span><span class="burger__label" data-i18n="nav.menuLbl">Menu</span></button>
+    </div>
+  </div>
+  <div class="search-bar" id="searchBar">
+    <div class="container">
+      <form id="searchForm" class="search-bar__form">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="search" id="searchInput" data-i18n-attr="placeholder:search.ph;aria-label:search.aria" placeholder="Rechercher un service, une machine, un bureau…" aria-label="Rechercher">
+        <button type="submit" class="btn btn--blue btn--sm" data-i18n="search.btn">Rechercher</button>
+      </form>
+    </div>
+  </div>
+</header>
+
+<main class="auth">
+  <div class="container auth__grid">
+    <!-- Présentation -->
+    <aside class="auth__aside">
+      <div class="sunlogo" aria-hidden="true">
+        <svg class="sunlogo__rays" viewBox="0 0 200 200">
+          <defs><path id="ray" d="M97 6 L103 6 L101 30 L99 30 Z"/></defs>
+          <g fill="#F7941D">
+            <use href="#ray"/><use href="#ray" transform="rotate(22.5 100 100)"/><use href="#ray" transform="rotate(45 100 100)"/><use href="#ray" transform="rotate(67.5 100 100)"/>
+            <use href="#ray" transform="rotate(90 100 100)"/><use href="#ray" transform="rotate(112.5 100 100)"/><use href="#ray" transform="rotate(135 100 100)"/><use href="#ray" transform="rotate(157.5 100 100)"/>
+            <use href="#ray" transform="rotate(180 100 100)"/><use href="#ray" transform="rotate(202.5 100 100)"/><use href="#ray" transform="rotate(225 100 100)"/><use href="#ray" transform="rotate(247.5 100 100)"/>
+            <use href="#ray" transform="rotate(270 100 100)"/><use href="#ray" transform="rotate(292.5 100 100)"/><use href="#ray" transform="rotate(315 100 100)"/><use href="#ray" transform="rotate(337.5 100 100)"/>
+          </g>
+        </svg>
+        <span class="sunlogo__orbit sunlogo__orbit--1"><i></i></span>
+        <span class="sunlogo__orbit sunlogo__orbit--2"><i></i></span>
+        <span class="sunlogo__pulse"></span>
+        <div class="sunlogo__disc"><img src="assets/img/logo-acceep-300.png" alt=""></div>
+      </div>
+      <span class="eyebrow eyebrow--left" style="color:var(--orange)" data-i18n="auth.eyebrow">Espace client &amp; partenaire</span>
+      <h1 data-i18n="auth.title">Votre espace ACCEEP</h1>
+      <p data-i18n="auth.lead">Suivez vos projets d'énergie propre en temps réel, échangez avec nos ingénieurs et retrouvez tous vos documents au même endroit.</p>
+      <ul class="auth__perks">
+        <li><i class="fa-solid fa-list-check"></i> <span data-i18n="auth.p1">Suivi de vos demandes et devis</span></li>
+        <li><i class="fa-regular fa-comments"></i> <span data-i18n="auth.p2">Messagerie directe avec l'équipe</span></li>
+        <li><i class="fa-solid fa-folder-open"></i> <span data-i18n="auth.p3">Dossiers de partenariat et documents</span></li>
+        <li><i class="fa-solid fa-receipt"></i> <span data-i18n="auth.p4">Historique de vos commandes</span></li>
+      </ul>
+    </aside>
+
+    <!-- Carte de connexion -->
+    <section class="auth__card" aria-live="polite">
+      <div class="auth__tabs" role="tablist">
+        <button type="button" role="tab" class="is-active" data-tab="login" aria-selected="true"><i class="fa-solid fa-right-to-bracket"></i> <span data-i18n="auth.tabLogin">Se connecter</span></button>
+        <button type="button" role="tab" data-tab="signup" aria-selected="false"><i class="fa-solid fa-user-plus"></i> <span data-i18n="auth.tabSignup">Créer un compte</span></button>
+      </div>
+
+      <div class="auth__social" id="authSocial">
+        <button type="button" class="social-btn social-btn--google" data-provider="google"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg> <span data-i18n="auth.google">Continuer avec Google</span></button>
+        <button type="button" class="social-btn social-btn--apple" data-provider="apple"><i class="fa-brands fa-apple"></i> <span data-i18n="auth.apple">Continuer avec Apple</span></button>
+        <button type="button" class="social-btn social-btn--phone" data-provider="phone"><i class="fa-solid fa-mobile-screen-button"></i> <span data-i18n="auth.phone">Continuer avec mon numéro</span></button>
+        <p class="auth__or"><span data-i18n="auth.or">ou avec votre e-mail</span></p>
+      </div>
+
+      <!-- Connexion -->
+      <form class="auth__form" id="loginForm" data-panel="login" novalidate>
+        <div class="field"><label for="lEmail" data-i18n="cp.email">E-mail *</label><input id="lEmail" type="email" autocomplete="email" required><small></small></div>
+        <div class="field"><label for="lPass" data-i18n="auth.pass">Mot de passe *</label>
+          <div class="pass"><input id="lPass" type="password" autocomplete="current-password" required><button type="button" class="pass__eye" data-i18n-attr="aria-label:auth.show" aria-label="Afficher le mot de passe"><i class="fa-regular fa-eye"></i></button></div><small></small></div>
+        <div class="auth__row"><button type="button" class="link-btn" id="forgotBtn" data-i18n="auth.forgot">Mot de passe oublié ?</button><button type="button" class="link-btn" id="magicBtn" data-i18n="auth.magic">Recevoir un lien de connexion</button></div>
+        <button type="submit" class="btn btn--green btn--block"><i class="fa-solid fa-right-to-bracket"></i> <span data-i18n="auth.tabLogin">Se connecter</span></button>
+      </form>
+
+      <!-- Inscription -->
+      <form class="auth__form" id="signupForm2" data-panel="signup" hidden novalidate>
+        <fieldset class="types types--2">
+          <legend class="sr-only" data-i18n="auth.accType">Type de compte</legend>
+          <label class="type" style="--c:var(--green)"><input type="radio" name="acc" value="client" checked><span><i class="fa-solid fa-user"></i><b data-i18n="auth.client">Client</b></span></label>
+          <label class="type" style="--c:var(--blue)"><input type="radio" name="acc" value="partenaire"><span><i class="fa-solid fa-handshake"></i><b data-i18n="auth.partner">Partenaire</b></span></label>
+        </fieldset>
+        <div class="form__row">
+          <div class="field"><label for="sNom" data-i18n="form.last">Nom *</label><input id="sNom" type="text" autocomplete="family-name" required><small></small></div>
+          <div class="field"><label for="sPrenom" data-i18n="form.first">Prénom(s) *</label><input id="sPrenom" type="text" autocomplete="given-name" required><small></small></div>
+        </div>
+        <div class="form__row">
+          <div class="field"><label for="sEmail" data-i18n="cp.email">E-mail *</label><input id="sEmail" type="email" autocomplete="email" required><small></small></div>
+          <div class="field"><label for="sTel" data-i18n="form.phone">Téléphone *</label><input id="sTel" type="tel" autocomplete="tel" placeholder="+228 90 00 00 00" required><small></small></div>
+        </div>
+        <div class="form__row">
+          <div class="field"><label for="sOrg"><span data-i18n="cp.org">Organisation</span> <span class="opt" data-show-acc="client" data-i18n="auth.optional">(facultatif)</span></label><input id="sOrg" type="text" autocomplete="organization"><small></small></div>
+          <div class="field"><label for="sPays" data-i18n="form.country">Pays *</label>
+            <select id="sPays" required>
+              <option value="" data-i18n="form.choose">— Choisir —</option>
+              <option value="Togo">Togo</option><option value="RD Congo" data-i18n="country.cd">RD Congo</option><option value="États-Unis" data-i18n="country.us">États-Unis</option><option value="Autre" data-i18n="country.other">Autre pays</option>
+            </select><small></small></div>
+        </div>
+        <div class="field"><label for="sPass" data-i18n="auth.passNew">Mot de passe * (8 caractères minimum)</label>
+          <div class="pass"><input id="sPass" type="password" autocomplete="new-password" minlength="8" required><button type="button" class="pass__eye" data-i18n-attr="aria-label:auth.show" aria-label="Afficher le mot de passe"><i class="fa-regular fa-eye"></i></button></div>
+          <div class="pass-meter" aria-hidden="true"><span></span></div><small></small></div>
+        <label class="check"><input type="checkbox" id="sConsent"> <span data-i18n="auth.consent">J'accepte que mes informations soient utilisées par ACCEEP Group pour gérer mon compte et mes demandes.</span></label>
+        <small class="check__err" id="sConsentErr"></small>
+        <button type="submit" class="btn btn--green btn--block"><i class="fa-solid fa-user-plus"></i> <span data-i18n="auth.create">Créer mon compte</span></button>
+      </form>
+
+      <!-- Téléphone (code SMS) -->
+      <form class="auth__form" id="phoneForm" data-panel="phone" hidden novalidate>
+        <button type="button" class="link-btn auth__back" data-back><i class="fa-solid fa-arrow-left"></i> <span data-i18n="auth.back">Retour</span></button>
+        <h2 class="auth__h" data-i18n="auth.phoneTitle">Connexion par numéro de téléphone</h2>
+        <div class="field" id="phoneStep1"><label for="pTel" data-i18n="auth.phoneLbl">Numéro avec indicatif pays *</label><input id="pTel" type="tel" autocomplete="tel" placeholder="+228 90 00 00 00"><small></small></div>
+        <div class="field" id="phoneStep2" hidden><label for="pCode" data-i18n="auth.code">Code reçu par SMS *</label><input id="pCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" class="otp"><small></small></div>
+        <button type="submit" class="btn btn--green btn--block"><i class="fa-solid fa-paper-plane"></i> <span id="phoneBtnLbl" data-i18n="auth.sendCode">Recevoir le code</span></button>
+      </form>
+
+      <!-- Nouveau mot de passe (après lien de réinitialisation) -->
+      <form class="auth__form" id="resetForm" data-panel="reset" hidden novalidate>
+        <h2 class="auth__h" data-i18n="auth.resetTitle">Choisissez un nouveau mot de passe</h2>
+        <div class="field"><label for="rPass" data-i18n="auth.passNew">Mot de passe * (8 caractères minimum)</label><div class="pass"><input id="rPass" type="password" autocomplete="new-password" minlength="8"><button type="button" class="pass__eye" data-i18n-attr="aria-label:auth.show" aria-label="Afficher le mot de passe"><i class="fa-regular fa-eye"></i></button></div><small></small></div>
+        <button type="submit" class="btn btn--green btn--block"><i class="fa-solid fa-key"></i> <span data-i18n="auth.save">Enregistrer</span></button>
+      </form>
+
+      <div class="auth__msg" id="authMsg" hidden></div>
+      <p class="auth__legal"><i class="fa-solid fa-lock"></i> <span data-i18n="auth.secure">Connexion sécurisée. Vos données ne sont jamais partagées.</span></p>
+    </section>
+  </div>
+</main>
+
+<!-- ============ PIED DE PAGE ============ -->
+<footer class="footer footer2">
+  <div class="footer__stripe"><span></span><span></span><span></span><span></span></div>
+  <div class="container footer2__grid">
+    <div class="footer2__brand">
+      <div class="footer__logo"><img src="assets/img/logo-acceep-300.png" alt="Logo ACCEEP Group"></div>
+      <p><strong>ACCEEP-GROUP</strong><br>American Consortium for Clean Electrical Energy Production.<br><span data-i18n="brand.slogan">Un avenir plus vert, plus propre et plus sain pour tous</span></p>
+      <div class="footer__social">
+        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+      </div>
+    </div>
+    <div>
+      <h4 data-i18n="foot.company">L'entreprise</h4>
+      <ul class="footer2__links">
+        <li><a href="index.html#apropos" data-i18n="nav.who">Qui sommes-nous</a></li>
+        <li><a href="index.html#approche" data-i18n="nav.way">L'approche ACCEEP</a></li>
+        <li><a href="index.html#rejoindre" data-i18n="nav.join">Rejoindre le consortium</a></li>
+        <li><a href="index.html#faq" data-i18n="nav.faq">Questions fréquentes</a></li>
+        <li><a href="index.html#devis" data-i18n="nav.quote">Demande de devis</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 data-i18n="foot.solutions">Nos solutions</h4>
+      <ul class="footer2__links">
+        <li><a href="index.html#services" data-i18n="svc.solar">Systèmes solaires</a></li>
+        <li><a href="index.html#services" data-i18n="svc.wind">Systèmes éoliens</a></li>
+        <li><a href="index.html#industrie" data-i18n="svc.manuf">Fabrication avancée</a></li>
+        <li><a href="index.html#methode" data-i18n="svc.eng">Ingénierie &amp; conception</a></li>
+        <li><a href="index.html#services" data-i18n="svc.agri">Agriculture &amp; irrigation</a></li>
+        <li><a href="index.html#enfance" data-i18n="svc.kids">Développement de l'enfant</a></li>
+        <li><a href="index.html#machines" data-i18n="nav.machines">Nos machines</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 data-i18n="nav.offices">Nos implantations</h4>
+      <ul class="footer2__offices">
+        <li><span class="office__flag" aria-hidden="true"><svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#fff"/><g fill="#b22234"><rect width="60" height="3.08"/><rect y="6.15" width="60" height="3.08"/><rect y="12.3" width="60" height="3.08"/><rect y="18.46" width="60" height="3.08"/><rect y="24.6" width="60" height="3.08"/><rect y="30.77" width="60" height="3.08"/><rect y="36.92" width="60" height="3.08"/></g><rect width="26" height="21.5" fill="#3c3b6e"/></svg></span><span><strong data-i18n="loc.us">Fremont – États-Unis</strong><a href="tel:+15107748495">+1 510 774 8495</a></span></li>
+        <li><span class="office__flag" aria-hidden="true"><svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#007fff"/><path d="M0 40 L0 32 L48 0 L60 0 L60 8 L12 40 Z" fill="#f7d618"/><path d="M0 40 L0 36 L54 0 L60 0 L60 4 L6 40 Z" fill="#ce1021"/><polygon points="10,4 11.8,9.4 17.5,9.4 12.9,12.7 14.6,18 10,14.7 5.4,18 7.1,12.7 2.5,9.4 8.2,9.4" fill="#f7d618"/></svg></span><span><strong data-i18n="loc.cd">Lubumbashi – RD Congo</strong><a href="tel:+243840615823">+243 840 615 823</a></span></li>
+        <li><span class="office__flag" aria-hidden="true"><svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#006a4e"/><rect y="8" width="60" height="8" fill="#ffce00"/><rect y="24" width="60" height="8" fill="#ffce00"/><rect width="24" height="24" fill="#d21034"/><polygon points="12,4.5 13.9,10 19.6,10 15,13.4 16.7,19 12,15.6 7.3,19 9,13.4 4.4,10 10.1,10" fill="#fff"/></svg></span><span><strong data-i18n="loc.tg">Lomé – Togo</strong><a href="tel:+22890777744">+228 90 77 77 44</a></span></li>
+        <li><i class="fa-solid fa-envelope" style="color:var(--orange);margin-top:.25rem"></i><a href="mailto:contact@acceep-group.com">contact@acceep-group.com</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer2__bottom">
+    <span>© <span id="year"></span> ACCEEP Group – American Consortium for Clean Electrical Energy Production. <span data-i18n="foot.rights">Tous droits réservés.</span></span>
+    <div class="lang-switch lang-switch--footer" role="group" aria-label="Langue / Language">
+      <button type="button" data-lang="fr" class="is-active" aria-pressed="true">Français</button>
+      <button type="button" data-lang="en" aria-pressed="false">English</button>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" data-i18n-attr="aria-label:ui.top" aria-label="Retour en haut"><i class="fa-solid fa-arrow-up"></i></button>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/main.js"></script>
+<script type="module" src="assets/js/connexion.js"></script>
+</body>
+</html>

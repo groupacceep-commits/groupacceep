@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#002B4F">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Logiciel de gestion | ACCEEP Group</title>
+<!--@HEAD-->
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body class="app-page admin-page">
+
+<header class="admin-top">
+  <div class="container admin-top__in">
+    <a href="admin.html" class="admin-top__brand"><img src="assets/img/logo-acceep-80.png" alt="ACCEEP Group"><span>ACCEEP Group<small>Logiciel de gestion</small></span></a>
+    <span class="admin-top__sp"></span>
+    <a href="index.html" class="lnk" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> <span>Voir le site</span></a>
+    <a href="espace.html" class="lnk"><i class="fa-regular fa-circle-user"></i> <span>Mon espace</span></a>
+  </div>
+</header>
+
+<main class="app" id="app" hidden>
+  <div class="container app__grid">
+    <aside class="app__side">
+      <div class="app__user">
+        <span class="app__avatar" id="uAvatar">A</span>
+        <div><b id="uName">—</b><span class="role-tag" id="uRole">—</span></div>
+      </div>
+      <nav class="app__nav" aria-label="Logiciel de gestion">
+        <a href="#tableau" data-view="tableau"><i class="fa-solid fa-chart-pie"></i> Tableau de bord</a>
+        <span class="sep">Activité</span>
+        <a href="#devis" data-view="devis" data-perm="devis"><i class="fa-solid fa-file-invoice-dollar"></i> Devis &amp; demandes <em class="app__count" id="cntDevis"></em></a>
+        <a href="#partenariats" data-view="partenariats" data-perm="partenariats"><i class="fa-solid fa-handshake"></i> Partenariats <em class="app__count" id="cntPart"></em></a>
+        <a href="#ventes" data-view="ventes" data-perm="ventes"><i class="fa-solid fa-cash-register"></i> Ventes</a>
+        <span class="sep">Site</span>
+        <a href="#contenu" data-view="contenu" data-perm="contenu"><i class="fa-solid fa-pen-ruler"></i> Contenu du site</a>
+        <span class="sep">Direction</span>
+        <a href="#utilisateurs" data-view="utilisateurs" data-perm="utilisateurs"><i class="fa-solid fa-users-gear"></i> Utilisateurs &amp; accès</a>
+        <a href="#journal" data-view="journal" data-perm="dg"><i class="fa-solid fa-clock-rotate-left"></i> Journal</a>
+        <button type="button" id="logout"><i class="fa-solid fa-right-from-bracket"></i> Se déconnecter</button>
+      </nav>
+    </aside>
+
+    <div class="app__main">
+      <!-- ============ Tableau de bord ============ -->
+      <section class="view" data-view="tableau">
+        <div class="app__hello">
+          <div><h1>Bonjour <span id="helloName"></span></h1><p id="helloSub">Vue d'ensemble de l'activité ACCEEP.</p></div>
+          <button type="button" class="btn btn--outline-blue btn--sm" data-refresh><i class="fa-solid fa-rotate"></i> Actualiser</button>
+        </div>
+        <div class="kpis">
+          <div class="kpi" style="--c:var(--blue)"><i class="fa-solid fa-inbox"></i><b id="kNew">0</b><small>Nouvelles demandes</small></div>
+          <div class="kpi" style="--c:var(--orange)"><i class="fa-solid fa-gears"></i><b id="kWork">0</b><small>Dossiers en traitement</small></div>
+          <div class="kpi" style="--c:var(--green)"><i class="fa-solid fa-sack-dollar"></i><b id="kSales">—</b><small id="kSalesLbl">Ventes payées (USD)</small></div>
+          <div class="kpi" style="--c:var(--navy)"><i class="fa-solid fa-users"></i><b id="kUsers">—</b><small>Comptes clients &amp; partenaires</small></div>
+        </div>
+        <div class="grid-2">
+          <div class="panel"><h2>Demandes par statut</h2><div class="bars" id="barsStatut"></div></div>
+          <div class="panel"><h2>Demandes par type</h2><div class="bars" id="barsType"></div></div>
+        </div>
+        <div class="panel" style="margin-top:1.2rem">
+          <div class="panel__head"><h2>Dernières demandes</h2></div>
+          <div id="latestAdmin"></div>
+        </div>
+      </section>
+
+      <!-- ============ Devis & demandes / Partenariats (même écran) ============ -->
+      <section class="view" data-view="devis" hidden>
+        <div class="app__hello"><div><h1>Devis &amp; demandes</h1><p>Demandes de devis, devis rapides et questions reçues par le site.</p></div></div>
+        <div class="toolbar" data-filters="devis"></div>
+        <div class="split"><div class="panel"><div data-list="devis"></div></div><div class="panel detail" data-detail="devis"><p class="empty"><i class="fa-regular fa-hand-pointer"></i> Sélectionnez une demande.</p></div></div>
+      </section>
+      <section class="view" data-view="partenariats" hidden>
+        <div class="app__hello"><div><h1>Dossiers de partenariat</h1><p>Adhésions au consortium et propositions de partenariat.</p></div></div>
+        <div class="toolbar" data-filters="partenariats"></div>
+        <div class="split"><div class="panel"><div data-list="partenariats"></div></div><div class="panel detail" data-detail="partenariats"><p class="empty"><i class="fa-regular fa-hand-pointer"></i> Sélectionnez un dossier.</p></div></div>
+      </section>
+
+      <!-- ============ Ventes ============ -->
+      <section class="view" data-view="ventes" hidden>
+        <div class="app__hello">
+          <div><h1>Ventes &amp; commandes</h1><p>Devis chiffrés, commandes, paiements et livraisons.</p></div>
+          <button type="button" class="btn btn--green btn--sm" id="newSale"><i class="fa-solid fa-plus"></i> Nouvelle vente</button>
+        </div>
+        <div class="kpis" id="salesKpis"></div>
+        <div class="toolbar">
+          <input type="search" id="saleSearch" placeholder="Rechercher (référence, client, produit)…" aria-label="Rechercher une vente">
+          <select id="saleStatut" aria-label="Filtrer par statut"><option value="">Tous les statuts</option></select>
+          <button type="button" class="btn btn--outline-blue btn--sm" id="saleCsv"><i class="fa-solid fa-file-csv"></i> Exporter</button>
+        </div>
+        <div class="panel"><div id="saleList"></div></div>
+      </section>
+
+      <!-- ============ Contenu du site ============ -->
+      <section class="view" data-view="contenu" hidden>
+        <div class="app__hello">
+          <div><h1>Contenu du site</h1><p>Cliquez sur un texte dans l'aperçu pour le modifier en français et en anglais, puis publiez.</p></div>
+          <button type="button" class="btn btn--green btn--sm" id="publishBtn"><i class="fa-solid fa-cloud-arrow-up"></i> Publier <span class="cms__pending" id="pendingCnt"></span></button>
+        </div>
+        <div class="cms">
+          <div class="cms__stage">
+            <div class="cms__bar">
+              <select id="cmsPage" aria-label="Page à modifier">
+                <option value="index.html">Accueil</option>
+                <option value="solutions.html">Solutions</option>
+                <option value="contact.html">Contact</option>
+                <option value="connexion.html">Connexion</option>
+              </select>
+              <div class="seg" id="cmsLang"><button type="button" data-l="fr" class="is-active">FR</button><button type="button" data-l="en">EN</button></div>
+              <div class="seg" id="cmsDevice"><button type="button" data-d="desktop" class="is-active" aria-label="Ordinateur"><i class="fa-solid fa-desktop"></i></button><button type="button" data-d="mobile" aria-label="Téléphone"><i class="fa-solid fa-mobile-screen"></i></button></div>
+              <span class="sp" style="flex:1"></span>
+              <button type="button" class="icon-act" id="cmsReload" aria-label="Recharger l'aperçu"><i class="fa-solid fa-rotate"></i></button>
+            </div>
+            <iframe class="cms__frame" id="cmsFrame" title="Aperçu modifiable du site"></iframe>
+          </div>
+          <div class="cms__side">
+            <div class="panel" id="cmsEditor">
+              <h2><i class="fa-solid fa-i-cursor"></i> Texte sélectionné</h2>
+              <p class="muted" id="cmsHint">Cliquez sur un titre, un paragraphe ou un bouton dans l'aperçu.</p>
+              <form id="cmsForm" hidden>
+                <span class="cms__key" id="cmsKey"></span>
+                <label for="cmsFr">Français</label><textarea id="cmsFr" rows="4"></textarea>
+                <label for="cmsEn">English</label><textarea id="cmsEn" rows="4"></textarea>
+                <p class="muted" style="font-size:.75rem;margin:.4rem 0 0">Mise en forme possible : &lt;strong&gt;gras&lt;/strong&gt;, &lt;em&gt;italique&lt;/em&gt;, &lt;br&gt; retour à la ligne.</p>
+                <div class="btn-row">
+                  <button type="submit" class="btn btn--blue btn--sm"><i class="fa-solid fa-floppy-disk"></i> Enregistrer le brouillon</button>
+                  <button type="button" class="btn btn--danger btn--sm" id="cmsRevert"><i class="fa-solid fa-rotate-left"></i> Texte d'origine</button>
+                </div>
+              </form>
+            </div>
+            <div class="panel">
+              <h2><i class="fa-solid fa-list"></i> Tous les textes de la page</h2>
+              <input type="search" id="cmsFilter" placeholder="Filtrer…" aria-label="Filtrer les textes" style="width:100%;border:1.5px solid var(--line);border-radius:10px;padding:.5rem .7rem;font-family:inherit">
+              <div class="cms__list" id="cmsList"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ Utilisateurs ============ -->
+      <section class="view" data-view="utilisateurs" hidden>
+        <div class="app__hello"><div><h1>Utilisateurs &amp; accès</h1><p id="usersSub">Le Directeur Général attribue les rôles et les droits d'administration.</p></div></div>
+        <div class="toolbar">
+          <input type="search" id="userSearch" placeholder="Rechercher (nom, e-mail, organisation)…" aria-label="Rechercher un utilisateur">
+          <div class="seg" id="userRole"><button type="button" data-r="" class="is-active">Tous</button><button type="button" data-r="staff">Équipe</button><button type="button" data-r="client">Clients</button><button type="button" data-r="partenaire">Partenaires</button></div>
+        </div>
+        <div class="panel"><div id="userList"></div></div>
+      </section>
+
+      <!-- ============ Journal ============ -->
+      <section class="view" data-view="journal" hidden>
+        <div class="app__hello"><div><h1>Journal des actions</h1><p>Qui a fait quoi, et quand (200 dernières actions).</p></div></div>
+        <div class="panel"><div id="journalList"></div></div>
+      </section>
+
+      <!-- Accès refusé -->
+      <section class="view" data-view="refuse" hidden>
+        <div class="panel empty"><i class="fa-solid fa-lock"></i><p>Vous n'avez pas accès à cette rubrique. Demandez au Directeur Général de vous l'ouvrir.</p></div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<!-- Accès réservé -->
+<main class="app" id="noAccess" hidden>
+  <div class="container">
+    <div class="panel empty" style="max-width:560px;margin:3rem auto">
+      <i class="fa-solid fa-user-lock"></i>
+      <h1 style="color:var(--navy);font-size:1.4rem">Espace réservé à l'équipe ACCEEP</h1>
+      <p>Votre compte n'a pas (encore) accès au logiciel de gestion. Le Directeur Général peut vous attribuer un rôle d'administrateur.</p>
+      <a href="espace.html" class="btn btn--green btn--sm">Aller à mon espace</a>
+    </div>
+  </div>
+</main>
+
+<div class="app-loading" id="appLoading"><span class="spinner"></span></div>
+
+<!-- Fenêtre : vente -->
+<dialog class="dlg" id="saleDlg">
+  <form method="dialog" id="saleForm" novalidate>
+    <div class="dlg__head"><h2 id="saleDlgTitle">Nouvelle vente</h2><button type="button" class="dlg__close" data-close aria-label="Fermer">&times;</button></div>
+    <div class="dlg__body">
+      <div class="form__row">
+        <div class="field"><label for="sClient">Client (compte)</label><select id="sClient"><option value="">— Sans compte —</option></select></div>
+        <div class="field"><label for="sClientNom">Nom du client *</label><input id="sClientNom" type="text" maxlength="200"><small></small></div>
+      </div>
+      <div class="field"><label for="sProduit">Produit / prestation *</label><input id="sProduit" type="text" maxlength="300" placeholder="ex. Système solaire 10 kW avec stockage"><small></small></div>
+      <div class="form__row">
+        <div class="field"><label for="sQte">Quantité</label><input id="sQte" type="number" min="0" step="0.01" value="1"></div>
+        <div class="field"><label for="sMontant">Montant total *</label><input id="sMontant" type="number" min="0" step="0.01"><small></small></div>
+      </div>
+      <div class="form__row">
+        <div class="field"><label for="sDevise">Devise</label><select id="sDevise"><option>USD</option><option>EUR</option><option>XOF</option><option>CDF</option></select></div>
+        <div class="field"><label for="sStatut">Statut</label><select id="sStatut"></select></div>
+      </div>
+      <div class="field"><label for="sNotes">Notes internes</label><textarea id="sNotes" rows="3" maxlength="5000"></textarea></div>
+      <input type="hidden" id="sDemande">
+      <div class="btn-row">
+        <button type="submit" class="btn btn--green btn--sm"><i class="fa-solid fa-floppy-disk"></i> Enregistrer</button>
+        <button type="button" class="btn btn--danger btn--sm" id="saleDelete" hidden><i class="fa-solid fa-trash"></i> Supprimer</button>
+      </div>
+    </div>
+  </form>
+</dialog>
+
+<!-- Fenêtre : droits d'un utilisateur (DG) -->
+<dialog class="dlg" id="userDlg">
+  <form method="dialog" id="userForm">
+    <div class="dlg__head"><h2 id="userDlgTitle">Droits</h2><button type="button" class="dlg__close" data-close aria-label="Fermer">&times;</button></div>
+    <div class="dlg__body">
+      <p class="muted" id="userDlgInfo"></p>
+      <div class="field"><label for="uRoleSel">Rôle</label>
+        <select id="uRoleSel"><option value="membre">Membre (client ou partenaire)</option><option value="admin">Administrateur</option><option value="dg">Directeur Général (tous les droits)</option></select></div>
+      <fieldset id="permBox" style="border:0;padding:0;margin:0 0 1rem">
+        <legend class="label-like" style="font-size:.82rem;font-weight:600;color:var(--ink)">Rubriques ouvertes à cet administrateur</legend>
+        <div class="perm-grid">
+          <label class="check"><input type="checkbox" value="devis"> Devis &amp; demandes</label>
+          <label class="check"><input type="checkbox" value="partenariats"> Partenariats</label>
+          <label class="check"><input type="checkbox" value="ventes"> Ventes</label>
+          <label class="check"><input type="checkbox" value="contenu"> Contenu du site</label>
+          <label class="check"><input type="checkbox" value="utilisateurs"> Voir les utilisateurs</label>
+        </div>
+      </fieldset>
+      <label class="check"><input type="checkbox" id="uActif"> Compte actif</label>
+      <div class="btn-row"><button type="submit" class="btn btn--green btn--sm"><i class="fa-solid fa-user-shield"></i> Enregistrer les droits</button></div>
+    </div>
+  </form>
+</dialog>
+
+<script src="assets/js/config.js"></script>
+<script type="module" src="assets/js/admin.js"></script>
+</body>
+</html>
