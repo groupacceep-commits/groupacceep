@@ -378,3 +378,28 @@ body { overflow-x: hidden; }
 html.cms-edit [data-i18n] { cursor: text; outline: 1px dashed transparent; outline-offset: 3px; transition: outline-color .15s, background-color .15s; }
 html.cms-edit [data-i18n]:hover { outline-color: var(--blue); background-color: rgba(0, 135, 205, .06); }
 html.cms-edit .cms-picked { outline: 2px solid var(--orange) !important; outline-offset: 3px; background-color: rgba(247, 148, 29, .1); }
+
+/* ---------- Pages légales ---------- */
+.page-hero--legal { padding: 3.5rem 0 3rem; }
+.page-hero--legal h1 { margin: .4rem 0 .6rem; }
+.legal__wrap { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 3rem; align-items: start; }
+.legal__toc { position: sticky; top: calc(var(--header-h) + 1.5rem); display: grid; gap: .5rem; }
+.legal__toc a { display: flex; align-items: center; gap: .6rem; padding: .8rem 1rem; border-radius: 12px; background: var(--tint); color: var(--navy); font-weight: 600; font-size: .9rem; }
+.legal__toc a i { color: var(--green); }
+.legal__toc a:hover { background: var(--navy); color: #fff; }
+.legal__body { max-width: 760px; color: var(--text); line-height: 1.75; }
+.legal__body h2 { font-size: 1.2rem; color: var(--navy); margin: 2.2rem 0 .7rem; padding-left: .8rem; border-left: 4px solid var(--green); }
+.legal__body ul { padding-left: 1.4rem; list-style: disc; }
+.legal__body li::marker { color: var(--green); }
+.legal__body li { margin-bottom: .45rem; }
+.legal__body a { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
+html[lang="en"] .legal__fr, html:not([lang="en"]) .legal__en { display: none; }
+.footer__legal { display: flex; gap: 1.2rem; flex-wrap: wrap; }
+.footer__legal a { color: inherit; opacity: .85; text-decoration: underline; text-underline-offset: 3px; font-size: .85rem; }
+.footer__legal a:hover { opacity: 1; color: var(--orange); }
+.check a { color: var(--blue); text-decoration: underline; }
+@media (max-width: 900px) {
+  .legal__wrap { grid-template-columns: 1fr; gap: 1.5rem; }
+  .legal__toc { position: static; grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 480px) { .legal__toc { grid-template-columns: 1fr; } }
