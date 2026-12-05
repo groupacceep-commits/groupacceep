@@ -706,12 +706,29 @@
   }));
 
   /* En-tête : « Mon espace » si connecté */
-  const accountLinks = $$("[data-account]");
-  if (accountLinks.length && authToken()) accountLinks.forEach(a => {
-    a.setAttribute("href", "espace.html");
-    const lbl = $("[data-i18n]", a);
-    if (lbl) { lbl.dataset.i18n = "nav.mySpace"; lbl.dataset.fr = "Mon espace"; }
-  });
+  const SB_KEY = (() => { try { return `sb-${new URL(CMS_CFG.supabaseUrl).hostname.split(".")[0]}-auth-token`; } catch (e) { return ""; } })();
+  const stored = (() => { try { return JSON.parse(localStorage.getItem(SB_KEY) || "null"); } catch (e) { return null; } })();
+  const loggedIn = !!(stored && stored.refresh_token);   // session encore renouvelable
+  if (loggedIn) {
+    $$("[data-account]").forEach(a => {
+      a.setAttribute("href", "espace.html");
+      a.classList.add("is-in");
+      const lbl = $("[data-i18n]", a);
+      if (lbl) { lbl.dataset.i18n = "nav.mySpace"; lbl.dataset.fr = "Mon espace"; }
+    });
+    $$("[data-logout]").forEach(b => { b.hidden = false; });
+  }
+  /* Déconnexion depuis n'importe quelle page */
+  $$("[data-logout]").forEach(b => b.addEventListener("click", async e => {
+    e.preventDefault();
+    try {
+      if (stored && stored.access_token) {
+        await fetch(`${CMS_CFG.supabaseUrl}/auth/v1/logout`, { method: "POST", headers: { apikey: CMS_CFG.supabaseAnonKey, Authorization: `Bearer ${stored.access_token}` } });
+      }
+    } catch (err) { /* hors ligne : on efface quand même la session locale */ }
+    Object.keys(localStorage).filter(k => k.startsWith(SB_KEY)).forEach(k => localStorage.removeItem(k));
+    location.href = `index.html?lang=${lang}`;
+  }));
 
   /* Langue initiale (URL ?lang=, choix mémorisé, puis langue du navigateur) */
   applyLang(initialLang());

@@ -372,7 +372,25 @@ body { overflow-x: hidden; }
 .nav__mobile-only { display: none; }
 @media (max-width: 1400px) { .account-btn { width: 42px; padding: 0; justify-content: center; } .account-btn .lbl { display: none; } }
 @media (max-width: 900px) { .nav__mobile-only { display: block; } }
-@media (max-width: 480px) { .account-btn { display: none; } }
+.account-btn.is-in { background: var(--navy); color: #fff; }
+.account-btn.is-in:hover { background: var(--green); border-color: var(--green); }
+.logout-btn { width: 42px; height: 42px; flex: none; border-radius: 50%; border: 2px solid var(--line); background: #fff; color: var(--danger); cursor: pointer; display: inline-grid; place-items: center; font-size: 1rem; }
+.logout-btn:hover { border-color: var(--danger); background: var(--danger); color: #fff; }
+.logout-btn[hidden], [data-logout][hidden] { display: none !important; }
+.nav__link--out, .nav__link--out i { color: var(--danger) !important; }
+@media (max-width: 900px) { .logout-btn { display: none !important; } }
+@media (max-width: 480px) {
+  .account-btn { width: 40px; height: 40px; border-width: 2px; }
+  .account-btn i { font-size: 1.15rem; }
+}
+@media (max-width: 380px) { .header__actions { gap: .4rem; } .burger .burger__label { display: none !important; } .burger { padding-left: .7rem !important; padding-right: .7rem !important; } }
+@media (max-width: 900px) {
+  .nav__mobile-only .nav__link { display: flex !important; align-items: center; justify-content: flex-start !important; gap: .7rem; font-weight: 700; }
+  .nav__mobile-only .nav__link i { font-size: 1.15rem; width: 22px; text-align: center; }
+  .nav__mobile-only .nav__link[data-account] { margin-top: .8rem; background: var(--navy); color: #fff !important; border-radius: 12px; padding: .9rem 1rem; }
+  .nav__mobile-only .nav__link[data-account] i { color: var(--orange); }
+  .nav__mobile-only .nav__link--out { padding: .9rem 1rem; }
+}
 
 /* ---------- Mode édition (aperçu dans le logiciel de gestion) ---------- */
 html.cms-edit [data-i18n] { cursor: text; outline: 1px dashed transparent; outline-offset: 3px; transition: outline-color .15s, background-color .15s; }

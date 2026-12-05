@@ -40,6 +40,7 @@ window.ACCEEP_I18N = {
     "nav.menuLbl": "Menu",
     "nav.account": "Sign in",
     "nav.mySpace": "My account",
+    "nav.logout": "Sign out",
     "meta.authTitle": "Client and partner area – Sign in | ACCEEP Group",
     "meta.authDesc": "Sign in to your ACCEEP Group account to follow your requests, quotes, partnership files and orders.",
     "meta.spaceTitle": "My account | ACCEEP Group",
