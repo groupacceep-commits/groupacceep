@@ -96,7 +96,22 @@
     burger.setAttribute("aria-expanded", String(open));
     document.body.style.overflow = open ? "hidden" : "";
   });
-  $$("a", nav).forEach(a => a.addEventListener("click", closeNav));
+  // Mobile : un toucher sur une rubrique ouvre/ferme ses sous-rubriques (accordéon)
+  const mobileNav = window.matchMedia("(max-width: 900px)");
+  $$(".has-dropdown > .nav__link", nav).forEach(link => link.addEventListener("click", e => {
+    if (!mobileNav.matches) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    const item = link.parentElement;
+    const open = !item.classList.contains("is-open");
+    $$(".has-dropdown", nav).forEach(li => { li.classList.remove("is-open"); $(".nav__link", li).setAttribute("aria-expanded", "false"); });
+    item.classList.toggle("is-open", open);
+    link.setAttribute("aria-expanded", String(open));
+  }));
+  $$("a", nav).forEach(a => a.addEventListener("click", () => {
+    if (mobileNav.matches && a.matches(".has-dropdown > .nav__link")) return;
+    closeNav();
+  }));
 
   // Suivi de la section visible : seulement pour les ancres de la page courante
   const links = $$(".nav__link").filter(l => (l.getAttribute("href") || "").startsWith("#"));
