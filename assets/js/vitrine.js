@@ -10,8 +10,8 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const L = () => (document.documentElement.lang === "en" ? "en" : "fr");
 const T = {
-  fr: { all: "Toutes", sound: "Activer le son", mute: "Couper le son", play: "Lire la vidéo", pause: "Pause", copied: "Lien copié !", empty: "Aucune vidéo dans cette catégorie pour le moment.", views: "vues", now: "En lecture" },
-  en: { all: "All", sound: "Turn sound on", mute: "Mute", play: "Play video", pause: "Pause", copied: "Link copied!", empty: "No video in this category yet.", views: "views", now: "Now playing" }
+  fr: { all: "Toutes", sound: "Activer le son", mute: "Couper le son", play: "Lire la vidéo", pause: "Pause", copied: "Lien copié !", empty: "Aucune vidéo dans cette catégorie pour le moment.", views: "vues", now: "En lecture", by: "Proposé par" },
+  en: { all: "All", sound: "Turn sound on", mute: "Mute", play: "Play video", pause: "Pause", copied: "Link copied!", empty: "No video in this category yet.", views: "views", now: "Now playing", by: "Proposed by" }
 };
 export const CATS = {
   projets: { fr: "Projets", en: "Projects" },
@@ -96,6 +96,8 @@ function renderInfo() {
   if (!current) return;
   $("#vtTitle").textContent = title(current);
   $("#vtDesc").textContent = desc(current);
+  $("#vtBy").hidden = !current.auteur;
+  $("#vtBy").innerHTML = current.auteur ? `<i class="fa-solid fa-user-check"></i> ${t("by")} <b>${esc(current.auteur)}</b>` : "";
   $("#vtCat").textContent = CATS[current.categorie] ? CATS[current.categorie][L()] : (current.categorie || "");
 }
 

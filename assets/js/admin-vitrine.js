@@ -36,8 +36,9 @@ export function initVitrine({ sb, $, $$, esc, toast, journal, fmtDate }) {
     const r = await sb.from("vitrine").select("*").order("vedette", { ascending: false }).order("ordre").order("created_at", { ascending: false });
     $("#vtSetup").hidden = !r.error;
     if (r.error) { rows = []; $("#vtAdminList").innerHTML = ""; return; }
-    rows = r.data || [];
+    rows = (r.data || []).sort((a, b) => (b.soumission === "proposee") - (a.soumission === "proposee"));
     loaded = true;
+    setCount(rows.filter(v => v.soumission === "proposee").length);
     render();
   }
   function render() {
@@ -51,15 +52,17 @@ export function initVitrine({ sb, $, $$, esc, toast, journal, fmtDate }) {
     }
     el.innerHTML = `<div class="table-wrap"><table class="table">
       <thead><tr><th></th><th>Titre</th><th>Sorte</th><th>Catégorie</th><th>État</th><th class="num">Vues</th><th>Modifiée</th><th></th></tr></thead>
-      <tbody>${rows.map(v => `<tr>
+      <tbody>${rows.map(v => `<tr class="${v.soumission === "proposee" ? "vt-wait" : ""}">
         <td><span class="vt-thumb"><img alt="" data-vthumb="${v.id}"></span></td>
-        <td><b>${esc(v.titre_fr)}</b>${v.vedette ? ` <span class="badge badge--orange">Vedette</span>` : ""}<br><small class="muted">${esc(v.titre_en || "")} · ${esc(v.format)}</small></td>
+        <td><b>${esc(v.titre_fr)}</b>${v.vedette ? ` <span class="badge badge--orange">Vedette</span>` : ""}<br><small class="muted">${esc(v.titre_en || "")} · ${esc(v.format)}</small>${v.auteur ? `<br><small><i class="fa-solid fa-user"></i> Proposée par <b>${esc(v.auteur)}</b></small>` : ""}</td>
         <td>${KINDS[v.type] || v.type}</td>
         <td>${esc(CATS[v.categorie] || v.categorie)}</td>
-        <td>${v.publie ? `<span class="badge badge--green">Publiée</span>` : `<span class="badge">Brouillon</span>`}</td>
+        <td>${v.soumission === "proposee" ? `<span class="badge badge--orange">À valider</span>` : v.publie ? `<span class="badge badge--green">Publiée</span>` : v.soumission === "refusee" ? `<span class="badge badge--red">Refusée</span>` : `<span class="badge">Brouillon</span>`}</td>
         <td class="num">${v.vues || 0}</td>
         <td>${fmtDate(v.updated_at, "fr")}</td>
         <td class="actions">
+          ${v.soumission === "proposee" ? `<button type="button" class="icon-act" data-vok="${v.id}" title="Accepter et publier" aria-label="Accepter et publier" style="color:var(--green)"><i class="fa-solid fa-check"></i></button>
+          <button type="button" class="icon-act icon-act--red" data-vno="${v.id}" title="Refuser" aria-label="Refuser"><i class="fa-solid fa-xmark"></i></button>` : ""}
           <button type="button" class="icon-act" data-vpub="${v.id}" title="${v.publie ? "Retirer du site" : "Publier sur le site"}" aria-label="${v.publie ? "Retirer du site" : "Publier sur le site"}"><i class="fa-solid ${v.publie ? "fa-eye-slash" : "fa-eye"}"></i></button>
           <a class="icon-act" href="vitrine.html#v=${v.id}" target="_blank" rel="noopener" title="Voir sur le site" aria-label="Voir sur le site"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
           <button type="button" class="icon-act" data-vedit="${v.id}" title="Modifier" aria-label="Modifier"><i class="fa-solid fa-pen"></i></button>
@@ -67,13 +70,18 @@ export function initVitrine({ sb, $, $$, esc, toast, journal, fmtDate }) {
     $$("[data-vedit]", el).forEach(b => b.addEventListener("click", () => openEditor(rows.find(r => r.id === b.dataset.vedit))));
     $$("[data-vpub]", el).forEach(b => b.addEventListener("click", async () => {
       const v = rows.find(r => r.id === b.dataset.vpub);
-      const { error } = await sb.from("vitrine").update({ publie: !v.publie }).eq("id", v.id);
+      const ch = { publie: !v.publie };
+      if (v.soumis_par && ch.publie) ch.soumission = "acceptee";
+      const { error } = await sb.from("vitrine").update(ch).eq("id", v.id);
       if (error) return toast("Modification impossible : " + error.message, "err");
-      v.publie = !v.publie;
+      Object.assign(v, ch);
+      setCount(rows.filter(x => x.soumission === "proposee").length);
       journal(v.publie ? "vidéo publiée sur la vitrine" : "vidéo retirée de la vitrine", v.titre_fr);
       toast(v.publie ? "Vidéo publiée sur le site." : "Vidéo retirée du site.");
       render();
     }));
+    $$("[data-vok]", el).forEach(b => b.addEventListener("click", () => decide(b.dataset.vok, true)));
+    $$("[data-vno]", el).forEach(b => b.addEventListener("click", () => decide(b.dataset.vno, false)));
     (async () => {
       for (const v of rows) {
         const img = el.querySelector(`[data-vthumb="${v.id}"]`);
@@ -84,6 +92,19 @@ export function initVitrine({ sb, $, $$, esc, toast, journal, fmtDate }) {
         if (src) img.src = src;
       }
     })();
+  }
+  function setCount(n) { const c = $("#cntVitrine"); if (c) c.textContent = n || ""; }
+  async function decide(id, ok) {
+    const v = rows.find(r => r.id === id);
+    if (!v) return;
+    let note = null;
+    if (!ok) { note = prompt("Refuser cette vidéo. Message pour son auteur (facultatif) :", ""); if (note === null) return; }
+    const ch = ok ? { publie: true, soumission: "acceptee" } : { publie: false, soumission: "refusee", note_equipe: note || null };
+    const { error } = await sb.from("vitrine").update(ch).eq("id", id);
+    if (error) return toast("Modification impossible : " + error.message, "err");
+    journal(ok ? "vidéo proposée acceptée" : "vidéo proposée refusée", v.titre_fr);
+    toast(ok ? "Vidéo acceptée et publiée. Son auteur est prévenu par e-mail." : "Proposition refusée. Son auteur est prévenu par e-mail.");
+    load();
   }
   async function importDemos() {
     const data = DEMOS.map((d, k) => ({ type: "motion", categorie: d.categorie, titre_fr: d.titre_fr, titre_en: d.titre_en, spec: d.spec, format: "16:9", publie: true, vedette: !!d.vedette, ordre: k }));
@@ -369,6 +390,7 @@ export function initVitrine({ sb, $, $$, esc, toast, journal, fmtDate }) {
       format: $("#vFormat").value, publie: $("#vPublie").checked, vedette: $("#vVedette").checked, ordre: parseInt($("#vOrdre").value, 10) || 0,
       spec: kind === "motion" ? buildSpec() : {}
     };
+    if (editing?.soumission === "proposee" && row.publie) row.soumission = "acceptee";
     try {
       if (kind === "motion") {
         if (!scenes.length) throw new Error("Ajoutez au moins une scène.");
@@ -413,6 +435,8 @@ export function initVitrine({ sb, $, $$, esc, toast, journal, fmtDate }) {
   // Publication automatique des vidéos de démonstration : une seule fois, quand la vitrine est vide
   async function autoSeed() {
     const c = await sb.from("vitrine").select("id", { count: "exact", head: true });
+    const p = await sb.from("vitrine").select("id", { count: "exact", head: true }).eq("soumission", "proposee");
+    if (!p.error) setCount(p.count);
     if (c.error || c.count > 0) return;
     const j = await sb.from("journal").select("id").eq("action", "vidéos de démonstration importées").limit(1);
     if (j.error || (j.data && j.data.length)) return;     // déjà fait une fois (puis supprimées volontairement)

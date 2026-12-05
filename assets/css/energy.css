@@ -541,3 +541,4 @@ html[lang="en"] .legal__fr, html:not([lang="en"]) .legal__en { display: none; }
 @media (min-width:901px) and (max-width:1250px){.nav__link>.nav__vt+span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.nav__vt{font-size:1.3rem;margin:0}}
 @media (min-width:901px) and (max-width:1100px){.header .brand__name{display:none}}
 @media (max-width:600px){.vt-stage.is-square{height:auto;aspect-ratio:1/1}}
+.vt-by{margin:.5rem 0 0!important;font-size:.85rem;color:#1f7a3a!important}.vt-by i{margin-right:.3rem}
