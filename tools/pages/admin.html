@@ -40,6 +40,7 @@
         <a href="#vitrine" data-view="vitrine" data-perm="vitrine"><i class="fa-solid fa-clapperboard"></i> Vitrine vidéo <em class="app__count" id="cntVitrine"></em></a>
         <span class="sep">Direction</span>
         <a href="#utilisateurs" data-view="utilisateurs" data-perm="utilisateurs"><i class="fa-solid fa-users-gear"></i> Comptes &amp; accès <em class="app__count" id="cntUsers"></em></a>
+        <a href="#repertoire" data-view="repertoire" data-perm="utilisateurs"><i class="fa-solid fa-address-book"></i> Répertoire des contacts</a>
         <a href="#journal" data-view="journal" data-perm="dg"><i class="fa-solid fa-clock-rotate-left"></i> Journal</a>
         <button type="button" id="logout"><i class="fa-solid fa-right-from-bracket"></i> Se déconnecter</button>
       </nav>
@@ -210,6 +211,39 @@
         <div class="panel"><div id="userList"></div></div>
       </section>
 
+      <!-- ============ Répertoire des contacts ============ -->
+      <section class="view" data-view="repertoire" hidden>
+        <div class="app__hello">
+          <div><h1>Répertoire des contacts</h1><p>Toutes les personnes connues d'ACCEEP, ajoutées automatiquement à chaque inscription ou demande. <b id="repStats"></b></p></div>
+          <button type="button" class="btn btn--outline-blue btn--sm" id="repRefresh"><i class="fa-solid fa-rotate"></i> Actualiser</button>
+        </div>
+        <div class="toolbar">
+          <input type="search" id="repSearch" placeholder="Rechercher (nom, e-mail, téléphone, organisation, pays)…" aria-label="Rechercher un contact">
+          <div class="seg" id="repType"><button type="button" data-r="" class="is-active">Tous</button><button type="button" data-r="client">Clients</button><button type="button" data-r="particulier">Particuliers</button><button type="button" data-r="partenaire">Partenaires</button><button type="button" data-r="equipe">Équipe</button><button type="button" data-r="formulaire">Sans compte</button><button type="button" data-r="newsletter">Newsletter</button></div>
+        </div>
+        <div class="rep-bar">
+          <span class="rep-bar__count" id="repCount"></span>
+          <button type="button" class="link-btn" id="repClear">Désélectionner</button>
+          <span class="rep-bar__sp"></span>
+          <button type="button" class="btn btn--outline-blue btn--sm" id="repCopyMail"><i class="fa-regular fa-copy"></i> Copier les e-mails</button>
+          <button type="button" class="btn btn--outline-blue btn--sm" id="repCopyTel"><i class="fa-solid fa-phone"></i> Copier les numéros</button>
+          <button type="button" class="btn btn--outline-blue btn--sm" id="repMail"><i class="fa-regular fa-envelope"></i> Écrire à la liste</button>
+          <details class="rep-menu">
+            <summary class="btn btn--green btn--sm"><i class="fa-solid fa-file-export"></i> Exporter</summary>
+            <div class="rep-menu__list">
+              <button type="button" data-rep-export="xlsx"><i class="fa-solid fa-file-excel"></i> Excel (.xlsx)</button>
+              <button type="button" data-rep-export="doc"><i class="fa-solid fa-file-word"></i> Word (.doc)</button>
+              <button type="button" data-rep-export="pdf"><i class="fa-solid fa-file-pdf"></i> PDF</button>
+              <button type="button" data-rep-export="jpg"><i class="fa-solid fa-file-image"></i> Image JPEG</button>
+              <button type="button" data-rep-export="txt"><i class="fa-solid fa-file-lines"></i> Texte (.txt)</button>
+              <button type="button" data-rep-export="csv"><i class="fa-solid fa-file-csv"></i> CSV</button>
+            </div>
+          </details>
+        </div>
+        <p class="muted rep-hint">Les copies, l'e-mail groupé et les exports portent sur les contacts cochés, ou sur toute la liste affichée si aucun n'est coché. Cliquez sur un titre de colonne pour trier.</p>
+        <div class="panel"><div id="repList"></div></div>
+      </section>
+
       <!-- ============ Journal ============ -->
       <section class="view" data-view="journal" hidden>
         <div class="app__hello"><div><h1>Journal des actions</h1><p>Qui a fait quoi, et quand (200 dernières actions).</p></div></div>
@@ -251,6 +285,31 @@
         <button type="submit" class="btn btn--green btn--sm"><i class="fa-solid fa-floppy-disk"></i> Enregistrer</button>
         <button type="button" class="btn btn--danger btn--sm" id="saleDelete" hidden><i class="fa-solid fa-trash"></i> Supprimer</button>
       </div>
+    </div>
+  </form>
+</dialog>
+
+<!-- Fenêtre : modifier un contact du répertoire -->
+<dialog class="dlg" id="repDlg">
+  <form method="dialog" id="repForm" novalidate>
+    <div class="dlg__head"><h2 id="repDlgTitle">Modifier le contact</h2><button type="button" class="dlg__close" data-close aria-label="Fermer">&times;</button></div>
+    <div class="dlg__body">
+      <p class="muted" id="repDlgInfo"></p>
+      <div class="form__row">
+        <div class="field"><label for="rNom">Nom *</label><input id="rNom" type="text" maxlength="120"></div>
+        <div class="field"><label for="rPrenom">Prénom(s) *</label><input id="rPrenom" type="text" maxlength="120"></div>
+      </div>
+      <div class="form__row">
+        <div class="field"><label for="rEmail">E-mail</label><input id="rEmail" type="email" maxlength="200"></div>
+        <div class="field"><label for="rTel">Téléphone</label><input id="rTel" type="tel" maxlength="40"></div>
+      </div>
+      <div class="form__row">
+        <div class="field"><label for="rOrg">Organisation</label><input id="rOrg" type="text" maxlength="200"></div>
+        <div class="field"><label for="rPays">Pays</label><input id="rPays" type="text" maxlength="60"></div>
+      </div>
+      <div class="field" id="rTypeField"><label for="rType">Type de compte</label>
+        <select id="rType"><option value="client">Client</option><option value="particulier">Particulier</option><option value="partenaire">Partenaire</option></select></div>
+      <div class="btn-row"><button type="submit" class="btn btn--green btn--sm"><i class="fa-solid fa-floppy-disk"></i> Enregistrer</button></div>
     </div>
   </form>
 </dialog>

@@ -6,6 +6,7 @@
 import { sb, $, $$, esc, profil, estStaff, aPermission, fmtDate, fmtDateTime, fmtMoney, STATUTS, TYPES, VENTE_STATUTS, badge, toast, listerDocuments, deposerDocument, lienDocument } from "./supa.js";
 import { drawRecto, drawVerso, exportImages, exportPDF, pdfBase64, imprimer } from "./carte.js";
 import { initVitrine } from "./admin-vitrine.js";
+import { initRepertoire } from "./admin-repertoire.js";
 
 const PART_TYPES = ["adhesion", "partenariat"];
 const ORDER = Object.keys(STATUTS);
@@ -60,6 +61,10 @@ async function journal(action, cible, details = null) {
 }
 const vitrine = can("vitrine") ? initVitrine({ sb, $, $$, esc, toast, journal, fmtDate }) : null;
 if (vitrine) vitrine.autoSeed().catch(() => {});
+// Répertoire des contacts : DG et département « Comptes clients »
+const repertoire = can("utilisateurs")
+  ? initRepertoire({ sb, $, $$, esc, toast, journal, can, isDG, getData: () => ({ profils, demandes }), reload: () => loadAll() })
+  : null;
 
 /* ---------- Navigation ---------- */
 function route() {
@@ -73,6 +78,7 @@ function route() {
   if (v === "journal") loadJournal();
   if (v === "newsletter" && !newsLoaded) loadNews();
   if (v === "vitrine" && vitrine) vitrine.load();
+  if (v === "repertoire" && repertoire) repertoire.load();
   window.scrollTo({ top: 0 });
 }
 window.addEventListener("hashchange", route);
@@ -101,6 +107,7 @@ async function loadAll() {
   renderList("partenariats");
   renderSales();
   renderUsers();
+  if (repertoire) repertoire.refresh();
 }
 $$("[data-refresh]").forEach(b => b.addEventListener("click", async () => { await loadAll(); toast("Données actualisées."); }));
 

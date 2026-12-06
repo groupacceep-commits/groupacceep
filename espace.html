@@ -128,7 +128,6 @@
         <a href="#demandes" data-view="demandes"><i class="fa-solid fa-list-check"></i> <span data-i18n="space.requests">Mes demandes</span> <em class="app__count" id="cntReq"></em></a>
         <a href="#nouvelle" data-view="nouvelle"><i class="fa-solid fa-circle-plus"></i> <span data-i18n="space.new">Nouvelle demande</span></a>
         <a href="#commandes" data-view="commandes"><i class="fa-solid fa-receipt"></i> <span data-i18n="space.orders">Mes commandes</span></a>
-        <a href="#videos" data-view="videos"><i class="fa-solid fa-clapperboard"></i> <span data-i18n="space.videos">Mes vidéos</span></a>
         <a href="#carte" data-view="carte" id="navCard" hidden><i class="fa-solid fa-id-card"></i> <span data-i18n="space.card">Ma carte</span></a>
         <a href="#profil" data-view="profil"><i class="fa-solid fa-user-gear"></i> <span data-i18n="space.profile">Mon profil</span></a>
         <a href="admin.html" id="toAdmin" hidden><i class="fa-solid fa-screwdriver-wrench"></i> <span data-i18n="space.admin">Logiciel de gestion</span></a>
@@ -202,43 +201,6 @@
         <div class="panel"><div id="orderList"></div></div>
       </section>
 
-      <!-- Mes vidéos (propositions pour la Vitrine) -->
-      <section class="view" data-view="videos" hidden>
-        <div class="app__hello"><div><h1 data-i18n="sv.title">Proposer une vidéo pour la Vitrine</h1><p data-i18n="sv.sub">Montrez au monde entier vos réalisations avec ACCEEP. Notre équipe valide chaque vidéo avant sa publication.</p></div>
-          <a href="vitrine.html" class="btn btn--outline-blue btn--sm"><i class="fa-solid fa-circle-play"></i> <span data-i18n="sv.see">Voir la Vitrine</span></a></div>
-        <div class="panel" id="svSoon" hidden><p class="muted" data-i18n="sv.soon">Cette fonction sera disponible très bientôt.</p></div>
-        <form class="panel form-app" id="svForm" novalidate>
-          <fieldset class="types sv-kinds">
-            <legend class="sr-only" data-i18n="sv.kind">Sorte de vidéo</legend>
-            <label class="type" style="--c:var(--orange)"><input type="radio" name="svKind" value="motion" checked><span><i class="fa-solid fa-wand-magic-sparkles"></i><b data-i18n="sv.k1">Créer une vidéo animée</b></span></label>
-            <label class="type" style="--c:var(--blue)"><input type="radio" name="svKind" value="video"><span><i class="fa-solid fa-file-video"></i><b data-i18n="sv.k2">Envoyer ma vidéo</b></span></label>
-            <label class="type" style="--c:var(--green)"><input type="radio" name="svKind" value="youtube"><span><i class="fa-brands fa-youtube"></i><b data-i18n="sv.k3">Lien YouTube</b></span></label>
-          </fieldset>
-          <div class="form__row">
-            <div class="field"><label for="svTitre" data-i18n="sv.titre">Titre de la vidéo *</label><input id="svTitre" type="text" maxlength="120" data-i18n-attr="placeholder:sv.titrePh" placeholder="ex. Notre installation solaire de 20 kW à Lomé"><small></small></div>
-            <div class="field"><label for="svCat" data-i18n="sv.cat">Catégorie</label>
-              <select id="svCat"><option value="realisations" data-i18n="sv.c1">Réalisations</option><option value="energie" data-i18n="sv.c2">Énergie</option><option value="machines" data-i18n="sv.c3">Machines</option><option value="projets" data-i18n="sv.c4">Projets</option><option value="evenements" data-i18n="sv.c5">Événements</option></select></div>
-          </div>
-          <div class="field"><label for="svDesc" data-i18n="sv.desc">Description (facultatif)</label><textarea id="svDesc" rows="2" maxlength="600"></textarea></div>
-          <div data-sv="motion">
-            <div class="field"><label for="svText" data-i18n="sv.text">Vos messages : une ligne par scène *</label>
-              <textarea id="svText" rows="4" maxlength="1500" data-i18n-attr="placeholder:sv.textPh" placeholder="Installation : 40 panneaux posés en 3 jours&#10;Résultat : l'école a l'électricité jour et nuit&#10;Merci ACCEEP Group !"></textarea><small></small></div>
-            <div class="field"><label for="svImgs" data-i18n="sv.imgs">Vos photos (1 à 8, JPEG ou PNG) *</label><input id="svImgs" type="file" accept="image/jpeg,image/png,image/webp" multiple><small></small></div>
-            <button type="button" class="btn btn--outline-blue btn--sm" id="svPrevBtn"><i class="fa-solid fa-eye"></i> <span data-i18n="sv.preview">Voir l'aperçu</span></button>
-            <div class="sv-prev" id="svPrev" hidden><canvas id="svCanvas" width="1280" height="720"></canvas></div>
-          </div>
-          <div data-sv="video" hidden>
-            <div class="field"><label for="svFile" data-i18n="sv.file">Fichier vidéo (MP4, 50 Mo max.) *</label><input id="svFile" type="file" accept="video/mp4,video/webm,video/quicktime"><small></small></div>
-          </div>
-          <div data-sv="youtube" hidden>
-            <div class="field"><label for="svYt" data-i18n="sv.yt">Lien YouTube *</label><input id="svYt" type="url" maxlength="300" placeholder="https://www.youtube.com/watch?v=…"><small></small></div>
-          </div>
-          <div class="field"><label class="check"><input type="checkbox" id="svRights"> <span data-i18n="sv.rights">Je certifie avoir le droit de diffuser ces images et vidéos, et j'autorise ACCEEP Group à les publier sur son site.</span></label><small id="svRightsErr"></small></div>
-          <button type="submit" class="btn btn--green"><i class="fa-solid fa-paper-plane"></i> <span data-i18n="sv.send">Envoyer ma proposition</span></button>
-          <span class="muted" id="svBusy" style="margin-left:.6rem"></span>
-        </form>
-        <div class="panel" style="margin-top:1.2rem"><div class="panel__head"><h2 data-i18n="sv.mine">Mes propositions</h2></div><div id="svList"></div></div>
-      </section>
 
       <!-- Ma carte -->
       <section class="view" data-view="carte" hidden>
@@ -365,6 +327,5 @@
 <script src="assets/js/i18n.js"></script>
 <script src="assets/js/main.js"></script>
 <script type="module" src="assets/js/espace.js"></script>
-<script type="module" src="assets/js/espace-vitrine.js"></script>
 </body>
 </html>
