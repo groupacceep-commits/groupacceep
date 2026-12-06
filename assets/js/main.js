@@ -815,3 +815,59 @@
   applyLang(initialLang());
   loadCms().finally(() => { if (EDIT) sendInventory(); });
 })();
+
+/* =========================================================
+   En-tête auto-adaptatif : sur ordinateur et tablette, si le menu
+   ne tient pas sur la largeur de l'écran, on retire par étapes
+   les éléments secondaires (slogan, texte du bouton Devis,
+   espacements, nom de marque, taille du logo) jusqu'à ce que
+   tout tienne. Recalculé au redimensionnement, au changement de
+   langue et à la connexion.
+   ========================================================= */
+(function () {
+  const header = document.querySelector(".header");
+  const inner = header && header.querySelector(".header__inner");
+  if (!inner) return;
+  const LEVELS = 5;
+  const desktop = window.matchMedia("(min-width: 901px)");
+  // Largeur nécessaire = logo + liens du menu + boutons + espacements
+  // (les menus déroulants, positionnés en absolu, ne comptent pas)
+  const w = el => (el ? el.getBoundingClientRect().width : 0);
+  function overflows() {
+    const brand = inner.querySelector(".brand");
+    const links = [...inner.querySelectorAll(".nav__list > li")].reduce((s, li) => s + w(li), 0);
+    const list = inner.querySelector(".nav__list");
+    const shown = list ? [...list.children].filter(li => li.offsetParent !== null).length : 0;
+    const listGap = list ? (parseFloat(getComputedStyle(list).columnGap) || 0) * Math.max(0, shown - 1) : 0;
+    const actions = [...inner.querySelectorAll(".header__actions > *")].filter(el => el.offsetParent !== null);
+    const aBox = inner.querySelector(".header__actions");
+    const aGap = aBox ? (parseFloat(getComputedStyle(aBox).columnGap) || 0) * Math.max(0, actions.length - 1) : 0;
+    const gap = (parseFloat(getComputedStyle(inner).columnGap) || 0) * 2;
+    const need = w(brand) + links + listGap + actions.reduce((s, el) => s + w(el), 0) + aGap + gap;
+    const cs = getComputedStyle(inner);
+    const avail = inner.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0);
+    return need > avail - 4;
+  }
+  let busy = false;
+  function fit() {
+    if (busy) return;
+    busy = true;
+    for (let i = 1; i <= LEVELS; i++) header.classList.remove(`hf-${i}`);
+    if (desktop.matches) {
+      for (let i = 1; i <= LEVELS && overflows(); i++) header.classList.add(`hf-${i}`);
+    }
+    busy = false;
+  }
+  let raf = 0;
+  const schedule = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(fit); };
+  if ("ResizeObserver" in window) new ResizeObserver(schedule).observe(document.documentElement);
+  window.addEventListener("resize", schedule);
+  window.addEventListener("orientationchange", schedule);
+  document.addEventListener("acceep:lang", schedule);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(schedule);
+  // Bouton compte / déconnexion qui apparaît après connexion
+  const actions = header.querySelector(".header__actions");
+  if (actions && "MutationObserver" in window) new MutationObserver(schedule).observe(actions, { subtree: true, attributes: true, attributeFilter: ["hidden", "class"], childList: true });
+  window.addEventListener("load", schedule);
+  schedule();
+})();
