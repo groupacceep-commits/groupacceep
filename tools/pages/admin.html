@@ -56,7 +56,7 @@
           <div class="kpi" style="--c:var(--blue)"><i class="fa-solid fa-inbox"></i><b id="kNew">0</b><small>Nouvelles demandes</small></div>
           <div class="kpi" style="--c:var(--orange)"><i class="fa-solid fa-gears"></i><b id="kWork">0</b><small>Dossiers en traitement</small></div>
           <div class="kpi" style="--c:var(--green)"><i class="fa-solid fa-sack-dollar"></i><b id="kSales">—</b><small id="kSalesLbl">Ventes payées (USD)</small></div>
-          <div class="kpi" style="--c:var(--navy)" data-need-perm="utilisateurs"><i class="fa-solid fa-users"></i><b id="kUsers">—</b><small>Comptes clients &amp; partenaires</small></div>
+          <div class="kpi" style="--c:var(--navy)" data-need-perm="utilisateurs"><i class="fa-solid fa-users"></i><b id="kUsers">—</b><small>Comptes clients, particuliers &amp; partenaires</small></div>
         </div>
         <div class="grid-2">
           <div class="panel"><h2>Demandes par statut</h2><div class="bars" id="barsStatut"></div></div>
@@ -104,12 +104,12 @@
       <!-- ============ Cartes professionnelles ============ -->
       <section class="view" data-view="cartes" hidden>
         <div class="app__hello">
-          <div><h1>Cartes clients &amp; partenaires</h1><p>Cartes au format carte bancaire (85,6 × 54 mm), recto/verso, avec QR code de vérification.</p></div>
+          <div><h1>Cartes membres</h1><p>Cartes au format carte bancaire (85,6 × 54 mm), recto/verso, avec QR code de vérification.</p></div>
           <button type="button" class="btn btn--green btn--sm" id="newCard"><i class="fa-solid fa-id-card"></i> Nouvelle carte</button>
         </div>
         <div class="toolbar">
           <input type="search" id="cardSearch" placeholder="Rechercher (nom, n°, organisation)…" aria-label="Rechercher une carte">
-          <select id="cardType" aria-label="Type"><option value="">Clients et partenaires</option><option value="client">Clients</option><option value="partenaire">Partenaires</option></select>
+          <select id="cardType" aria-label="Type"><option value="">Tous les types</option><option value="client">Clients</option><option value="particulier">Particuliers</option><option value="partenaire">Partenaires</option></select>
           <select id="cardStatut" aria-label="Statut"><option value="">Tous les statuts</option><option value="active">Actives</option><option value="suspendue">Suspendues</option><option value="revoquee">Révoquées</option></select>
         </div>
         <div class="panel"><div id="cardList"></div></div>
@@ -205,7 +205,7 @@
         <div class="app__hello"><div><h1>Utilisateurs &amp; accès</h1><p id="usersSub">Le Directeur Général attribue les rôles et les droits d'administration.</p></div></div>
         <div class="toolbar">
           <input type="search" id="userSearch" placeholder="Rechercher (nom, e-mail, organisation)…" aria-label="Rechercher un utilisateur">
-          <div class="seg" id="userRole"><button type="button" data-r="" class="is-active">Tous</button><button type="button" data-r="staff">Équipe</button><button type="button" data-r="client">Clients</button><button type="button" data-r="partenaire">Partenaires</button></div>
+          <div class="seg" id="userRole"><button type="button" data-r="" class="is-active">Tous</button><button type="button" data-r="staff">Équipe</button><button type="button" data-r="client">Clients</button><button type="button" data-r="particulier">Particuliers</button><button type="button" data-r="partenaire">Partenaires</button></div>
         </div>
         <div class="panel"><div id="userList"></div></div>
       </section>
@@ -262,7 +262,7 @@
     <div class="dlg__body">
       <p class="muted" id="userDlgInfo"></p>
       <div class="field"><label for="uRoleSel">Rôle</label>
-        <select id="uRoleSel"><option value="membre">Membre (client ou partenaire)</option><option value="admin">Administrateur</option></select></div>
+        <select id="uRoleSel"><option value="membre">Membre (client, particulier ou partenaire)</option><option value="admin">Administrateur</option></select></div>
       <fieldset id="permBox" style="border:0;padding:0;margin:0 0 1rem">
         <legend class="label-like" style="font-size:.82rem;font-weight:600;color:var(--ink)">Départements confiés à cet administrateur</legend>
         <div class="perm-grid">
@@ -428,8 +428,8 @@
     <div class="dlg__head"><h2 id="cardDlgTitle">Nouvelle carte</h2><button type="button" class="dlg__close" data-close aria-label="Fermer">&times;</button></div>
     <div class="dlg__body card-edit">
       <div class="card-edit__form">
-        <div class="field"><label for="kCompte">Compte lié (client ou partenaire inscrit)</label><select id="kCompte"><option value="">— Sans compte —</option></select></div>
-        <div class="seg" id="kType" style="margin-bottom:1rem"><button type="button" data-t="client" class="is-active">Client</button><button type="button" data-t="partenaire">Partenaire</button></div>
+        <div class="field"><label for="kCompte">Compte lié (membre inscrit)</label><select id="kCompte"><option value="">— Sans compte —</option></select></div>
+        <div class="seg" id="kType" style="margin-bottom:1rem"><button type="button" data-t="client" class="is-active">Client</button><button type="button" data-t="particulier">Particulier</button><button type="button" data-t="partenaire">Partenaire</button></div>
         <div class="form__row">
           <div class="field"><label for="kPrenom">Prénom(s)</label><input id="kPrenom" type="text" maxlength="80"></div>
           <div class="field"><label for="kNom">Nom *</label><input id="kNom" type="text" maxlength="80"><small></small></div>

@@ -78,8 +78,8 @@ export async function drawRecto(canvas, d, photoUrl) {
   await fontsReady();
   canvas.width = W; canvas.height = H;
   const ctx = canvas.getContext("2d");
-  const partner = d.type === "partenaire";
-  const accent = partner ? C.blue : C.green;
+  const partner = d.type === "partenaire", indiv = d.type === "particulier";
+  const accent = partner ? C.blue : indiv ? C.orange : C.green;
   const [logo, photo] = await Promise.all([loadImage("assets/img/logo-acceep-300.png"), loadImage(photoUrl)]);
 
   ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, W, H);
@@ -97,7 +97,7 @@ export async function drawRecto(canvas, d, photoUrl) {
   ctx.fillText("Electrical Energy Production", tx, 128);
 
   // Pastille du type de carte
-  const label = partner ? "PARTENAIRE · PARTNER" : "CLIENT · CUSTOMER";
+  const label = partner ? "PARTENAIRE · PARTNER" : indiv ? "PARTICULIER · INDIVIDUAL" : "CLIENT · CUSTOMER";
   ctx.font = "800 19px Montserrat, Arial, sans-serif";
   const bw = ctx.measureText(label).width + 44;
   ctx.fillStyle = accent; rr(ctx, W - bw - 36, 52, bw, 50, 25); ctx.fill();
@@ -156,8 +156,8 @@ export async function drawVerso(canvas, d) {
   await Promise.all([fontsReady(), loadQR()]);
   canvas.width = W; canvas.height = H;
   const ctx = canvas.getContext("2d");
-  const partner = d.type === "partenaire";
-  const accent = partner ? C.blue : C.green;
+  const partner = d.type === "partenaire", indiv = d.type === "particulier";
+  const accent = partner ? C.blue : indiv ? C.orange : C.green;
   ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, W, H);
   stripe(ctx, 0, 14);
 
@@ -177,7 +177,7 @@ export async function drawVerso(canvas, d) {
   // Texte
   const tx = 430, tw = W - tx - 40;
   ctx.fillStyle = C.navy; ctx.font = "800 28px Montserrat, Arial, sans-serif";
-  ctx.fillText(partner ? "Carte partenaire officielle" : "Carte client officielle", tx, 92);
+  ctx.fillText(partner ? "Carte partenaire officielle" : indiv ? "Carte particulier officielle" : "Carte client officielle", tx, 92);
   ctx.fillStyle = accent; ctx.fillRect(tx, 108, 70, 6);
   ctx.fillStyle = C.ink; ctx.font = "400 18px 'Open Sans', Arial, sans-serif";
   let y = wrap(ctx, "Cette carte est personnelle et reste la propriété d'ACCEEP Group. Si vous la trouvez, merci de la remettre à l'un de nos bureaux.", tx, 150, tw, 26, 4);

@@ -28,6 +28,15 @@ const isDG = me.role === "dg";
 const can = perm => perm === "dg" ? isDG : aPermission(me, perm);
 const PERM_LBL = { devis: "Devis & demandes", partenariats: "Partenariats", ventes: "Ventes", contenu: "Contenu du site", newsletter: "Newsletter", cartes: "Cartes pro", vitrine: "Vitrine vidéo", utilisateurs: "Comptes clients" };
 const permList = p => (p.permissions || []).map(k => PERM_LBL[k] || k).join(", ");
+// Types de compte des membres
+const TYPES_COMPTE = {
+  client: { fr: "Client", i: "fa-user", c: "green" },
+  particulier: { fr: "Particulier", i: "fa-house-user", c: "orange" },
+  partenaire: { fr: "Partenaire", i: "fa-handshake", c: "blue" }
+};
+const typeKey = t => (TYPES_COMPTE[t] ? t : "client");
+const typeOf = t => TYPES_COMPTE[typeKey(t)];
+const typeBadge = t => `<span class="badge badge--${typeOf(t).c}">${typeOf(t).fr}</span>`;
 const fullName = p => p ? ([p.prenom, p.nom].filter(Boolean).join(" ") || p.email || p.telephone || "—") : "—";
 
 $("#uName").textContent = fullName(me);
@@ -128,9 +137,9 @@ function renderDashboard() {
   $("#cntUsers").textContent = recents || "";
   $("#latestUsers").innerHTML = membres.length ? membres.slice(0, 6).map(p => `
     <a href="#utilisateurs" class="req">
-      <span class="req__icon"><i class="fa-solid ${p.type_compte === "partenaire" ? "fa-handshake" : "fa-user"}"></i></span>
+      <span class="req__icon"><i class="fa-solid ${typeOf(p.type_compte).i}"></i></span>
       <span class="req__main"><b>${esc(fullName(p))}</b><small>${esc(p.email || p.telephone || "")}${p.organisation ? " · " + esc(p.organisation) : ""} · ${fmtDate(p.created_at, "fr")}</small></span>
-      <span class="badge badge--${p.type_compte === "partenaire" ? "blue" : "green"}">${p.type_compte === "partenaire" ? "Partenaire" : "Client"}</span>
+      ${typeBadge(p.type_compte)}
     </a>`).join("") : `<div class="empty"><i class="fa-solid fa-user-plus"></i><p>Aucun inscrit pour le moment.</p></div>`;
   $("#cntDevis").textContent = scope("devis").filter(d => d.statut === "nouvelle").length || "";
   $("#cntPart").textContent = scope("partenariats").filter(d => d.statut === "nouvelle").length || "";
@@ -196,7 +205,7 @@ function openDetail(view, id, scroll = true) {
     ["Nom", [d.prenom, d.nom].filter(Boolean).join(" ")], ["E-mail", d.email], ["Téléphone", d.telephone], ["Pays", d.pays],
     ["Organisation", d.organisation], ["Type d'organisation", d.type_organisation], ["Site web", d.site_web],
     ["Domaine", d.domaine], ["Puissance", d.puissance], ["Sites", d.sites], ["Délai", d.delai], ["Langue", d.langue],
-    ["Compte client", client ? `${fullName(client)} (${client.type_compte})` : "Sans compte (formulaire public)"]
+    ["Compte client", client ? `${fullName(client)} (${typeOf(client.type_compte).fr})` : "Sans compte (formulaire public)"]
   ].filter(([, v]) => v);
   box.innerHTML = `
     <div class="detail__head"><div><small>${esc(TYPES[d.type]?.fr || d.type)} · reçue le ${fmtDateTime(d.created_at)}</small><h2>${esc(reqTitle(d))}</h2></div>${badge(STATUTS, d.statut, "fr")}</div>
@@ -508,7 +517,7 @@ function renderCards() {
       <tbody>${rows.map(k => `<tr>
         <td><b>${esc(k.numero)}</b></td>
         <td>${esc([k.prenom, k.nom].filter(Boolean).join(" "))}${k.organisation ? `<br><small class="muted">${esc(k.organisation)}</small>` : ""}</td>
-        <td><span class="badge badge--${k.type === "partenaire" ? "blue" : "green"}">${k.type === "partenaire" ? "Partenaire" : "Client"}</span></td>
+        <td>${typeBadge(k.type)}</td>
         <td>${badge(CARD_ST, k.statut, "fr")}</td>
         <td>${fmtDate(k.expire_le, "fr")}</td>
         <td>${k.visible_client ? '<i class="fa-solid fa-check" style="color:var(--green)" title="Visible dans son espace"></i>' : '<span class="muted">—</span>'}</td>
@@ -551,7 +560,7 @@ $("#kCompte").addEventListener("change", e => {
   if (!p) return;
   $("#kPrenom").value = p.prenom || ""; $("#kNom").value = p.nom || ""; $("#kOrg").value = p.organisation || "";
   $("#kPays").value = p.pays || ""; $("#kTel").value = p.telephone || ""; $("#kEmail").value = p.email || "";
-  setType(p.type_compte === "partenaire" ? "partenaire" : "client");
+  setType(typeKey(p.type_compte));
   redraw();
 });
 $("#kPhoto").addEventListener("change", e => {
@@ -570,7 +579,7 @@ async function openCard(k, fromProfile = null) {
   $("#kCompte").innerHTML = `<option value="">— Sans compte —</option>` + members.map(p => `<option value="${p.id}">${esc(fullName(p))}${p.organisation ? " – " + esc(p.organisation) : ""}</option>`).join("");
   const src = k || {
     user_id: fromProfile?.id || "", prenom: fromProfile?.prenom, nom: fromProfile?.nom, organisation: fromProfile?.organisation,
-    pays: fromProfile?.pays, telephone: fromProfile?.telephone, email: fromProfile?.email, type: fromProfile?.type_compte === "partenaire" ? "partenaire" : "client",
+    pays: fromProfile?.pays, telephone: fromProfile?.telephone, email: fromProfile?.email, type: typeKey(fromProfile?.type_compte),
     emise_le: today(), expire_le: plus2ans(), statut: "active", visible_client: !!fromProfile
   };
   $("#kCompte").value = src.user_id || "";
@@ -800,7 +809,7 @@ function renderUsers() {
       <tbody>${rows.map(p => `<tr${p.actif ? "" : ' style="opacity:.55"'}>
         <td><b>${esc(fullName(p))}</b>${p.organisation ? `<br><small class="muted">${esc(p.organisation)}</small>` : ""}</td>
         <td>${esc(p.email || "")}${p.telephone ? `<br><small class="muted">${esc(p.telephone)}</small>` : ""}</td>
-        <td>${p.type_compte === "partenaire" ? "Partenaire" : "Client"}${p.pays ? `<br><small class="muted">${esc(p.pays)}</small>` : ""}</td>
+        <td>${typeOf(p.type_compte).fr}${p.pays ? `<br><small class="muted">${esc(p.pays)}</small>` : ""}</td>
         <td><span class="role-tag role-tag--${p.role}">${roleLbl[p.role]}</span>${p.actif ? "" : ' <span class="badge badge--red">Désactivé</span>'}</td>
         <td><small>${p.role === "dg" ? "Toutes" : p.role === "admin" ? esc(permList(p) || "Aucune") : "—"}</small></td>
         <td>${fmtDate(p.created_at, "fr")}</td>

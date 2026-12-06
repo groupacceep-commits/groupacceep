@@ -14,7 +14,7 @@
       revoquee: ["Carte révoquée", "Cette carte n'est plus valable."],
       inconnue: ["Carte introuvable", "Ce QR code ne correspond à aucune carte émise par ACCEEP Group."],
       lbl: { numero: "N°", titulaire: "Titulaire", organisation: "Organisation", type: "Type", expire: "Valide jusqu'au" },
-      client: "Client", partenaire: "Partenaire"
+      client: "Client", particulier: "Particulier", partenaire: "Partenaire"
     },
     en: {
       ok: ["Valid card", "This card was issued by ACCEEP Group and is currently valid."],
@@ -23,7 +23,7 @@
       revoquee: ["Revoked card", "This card is no longer valid."],
       inconnue: ["Card not found", "This QR code does not match any card issued by ACCEEP Group."],
       lbl: { numero: "No.", titulaire: "Holder", organisation: "Organization", type: "Type", expire: "Valid until" },
-      client: "Client", partenaire: "Partner"
+      client: "Client", particulier: "Individual", partenaire: "Partner"
     }
   };
   let res = null, etat = null;

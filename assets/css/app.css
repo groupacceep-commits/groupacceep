@@ -41,6 +41,9 @@
 .auth__legal i { color: var(--green); }
 .opt { font-weight: 400; color: var(--muted); }
 .types--2 { grid-template-columns: 1fr 1fr; }
+.types--3 { grid-template-columns: repeat(3, 1fr); }
+fieldset.types { border: 0; padding: 0; margin-inline: 0; min-width: 0; }
+@media (max-width: 600px) { .types.types--3 { grid-template-columns: repeat(3, 1fr); gap: .45rem; } .types--3 .type span { padding: .8rem .3rem; font-size: .76rem; } }
 
 .link-btn { background: none; border: 0; padding: 0; color: var(--blue); font-weight: 600; cursor: pointer; font-size: .85rem; text-decoration: underline; text-underline-offset: 3px; }
 .link-btn:hover { color: var(--navy); }

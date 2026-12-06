@@ -5,7 +5,7 @@ import { sb, $, $$, esc, lang, profil, estStaff, fmtDate, fmtDateTime, fmtMoney,
 
 const M = {
   fr: {
-    client: "Compte client", partenaire: "Compte partenaire", staff: "Équipe ACCEEP", none: "Aucune demande pour le moment.",
+    client: "Compte client", particulier: "Compte particulier", partenaire: "Compte partenaire", staff: "Équipe ACCEEP", none: "Aucune demande pour le moment.",
     noneCta: "Faire une première demande", noOrders: "Aucune commande pour le moment.", progress: "Avancement",
     messages: "Échanges avec ACCEEP", noMsg: "Aucun message. Posez votre question ci-dessous.", write: "Votre message…",
     send: "Envoyer", docs: "Documents", noDocs: "Aucun document.", upload: "Ajouter un document", you: "Vous", acceep: "ACCEEP",
@@ -16,7 +16,7 @@ const M = {
     steps: ["Reçue", "En étude", "Devis", "Acceptée", "En cours", "Terminée"]
   },
   en: {
-    client: "Client account", partenaire: "Partner account", staff: "ACCEEP team", none: "No requests yet.",
+    client: "Client account", particulier: "Individual account", partenaire: "Partner account", staff: "ACCEEP team", none: "No requests yet.",
     noneCta: "Make your first request", noOrders: "No orders yet.", progress: "Progress",
     messages: "Messages with ACCEEP", noMsg: "No messages yet. Ask your question below.", write: "Your message…",
     send: "Send", docs: "Documents", noDocs: "No documents.", upload: "Add a document", you: "You", acceep: "ACCEEP",

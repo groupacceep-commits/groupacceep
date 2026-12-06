@@ -563,3 +563,13 @@ html[lang="en"] .legal__fr, html:not([lang="en"]) .legal__en { display: none; }
 }
 /* Grands écrans : l'en-tête profite de la largeur disponible */
 @media (min-width: 1300px) { .header .header__inner { width: min(1480px, 100% - 48px); } }
+/* Téléphones et petites tablettes : mêmes niveaux, adaptés au menu ☰ */
+@media (max-width: 900px) {
+  .header.hf-1 .burger .burger__label { display: none !important; }
+  .header.hf-1 .burger { padding-left: .7rem !important; padding-right: .7rem !important; }
+  .header.hf-2 .brand__name b { font-size: 1rem; }
+  .header.hf-2 .header__actions { gap: .4rem; }
+  .header.hf-3 .brand__name { display: none; }
+  .header.hf-4 .lang-switch button { padding: .3rem .5rem; }
+  .header.hf-5 .brand__logo { width: 56px; height: 56px; }
+}

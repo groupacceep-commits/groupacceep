@@ -133,7 +133,7 @@ $("#forgotBtn").addEventListener("click", async () => {
 const signup = $("#signupForm2");
 const accType = () => $('input[name="acc"]:checked', signup).value;
 $$('input[name="acc"]', signup).forEach(r => r.addEventListener("change", () => {
-  $$("[data-show-acc]").forEach(el => { el.hidden = el.dataset.showAcc !== accType(); });
+  $$("[data-show-acc]").forEach(el => { el.hidden = !el.dataset.showAcc.split(" ").includes(accType()); });
 }));
 signup.addEventListener("submit", async e => {
   e.preventDefault();

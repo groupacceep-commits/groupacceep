@@ -136,7 +136,7 @@
         <span class="sunlogo__pulse"></span>
         <div class="sunlogo__disc"><img src="assets/img/logo-acceep-300.png" alt=""></div>
       </div>
-      <span class="eyebrow eyebrow--left" style="color:var(--orange)" data-i18n="auth.eyebrow">Espace client &amp; partenaire</span>
+      <span class="eyebrow eyebrow--left" style="color:var(--orange)" data-i18n="auth.eyebrow">Espace client, particulier &amp; partenaire</span>
       <h1 data-i18n="auth.title">Votre espace ACCEEP</h1>
       <p data-i18n="auth.lead">Suivez vos projets d'énergie propre en temps réel, échangez avec nos ingénieurs et retrouvez tous vos documents au même endroit.</p>
       <ul class="auth__perks">
@@ -172,9 +172,10 @@
 
       <!-- Inscription -->
       <form class="auth__form" id="signupForm2" data-panel="signup" hidden novalidate>
-        <fieldset class="types types--2">
+        <fieldset class="types types--3">
           <legend class="sr-only" data-i18n="auth.accType">Type de compte</legend>
           <label class="type" style="--c:var(--green)"><input type="radio" name="acc" value="client" checked><span><i class="fa-solid fa-user"></i><b data-i18n="auth.client">Client</b></span></label>
+          <label class="type" style="--c:var(--orange)"><input type="radio" name="acc" value="particulier"><span><i class="fa-solid fa-house-user"></i><b data-i18n="auth.individual">Particulier</b></span></label>
           <label class="type" style="--c:var(--blue)"><input type="radio" name="acc" value="partenaire"><span><i class="fa-solid fa-handshake"></i><b data-i18n="auth.partner">Partenaire</b></span></label>
         </fieldset>
         <div class="form__row">
@@ -186,7 +187,7 @@
           <div class="field"><label for="sTel" data-i18n="form.phone">Téléphone *</label><input id="sTel" type="tel" autocomplete="tel" placeholder="+228 90 00 00 00" required><small></small></div>
         </div>
         <div class="form__row">
-          <div class="field"><label for="sOrg"><span data-i18n="cp.org">Organisation</span> <span class="opt" data-show-acc="client" data-i18n="auth.optional">(facultatif)</span></label><input id="sOrg" type="text" autocomplete="organization"><small></small></div>
+          <div class="field"><label for="sOrg"><span data-i18n="cp.org">Organisation</span> <span class="opt" data-show-acc="client particulier" data-i18n="auth.optional">(facultatif)</span></label><input id="sOrg" type="text" autocomplete="organization"><small></small></div>
           <div class="field"><label for="sPays" data-i18n="form.country">Pays *</label>
             <select id="sPays" required>
               <option value="" data-i18n="form.choose">— Choisir —</option>

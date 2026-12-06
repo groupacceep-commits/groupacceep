@@ -829,14 +829,17 @@
   const inner = header && header.querySelector(".header__inner");
   if (!inner) return;
   const LEVELS = 5;
-  const desktop = window.matchMedia("(min-width: 901px)");
+
   // Largeur nécessaire = logo + liens du menu + boutons + espacements
   // (les menus déroulants, positionnés en absolu, ne comptent pas)
   const w = el => (el ? el.getBoundingClientRect().width : 0);
   function overflows() {
     const brand = inner.querySelector(".brand");
-    const links = [...inner.querySelectorAll(".nav__list > li")].reduce((s, li) => s + w(li), 0);
-    const list = inner.querySelector(".nav__list");
+    const nav = inner.querySelector(".nav");
+    // Sur téléphone, le menu est un panneau à part : il ne compte pas dans la ligne d'en-tête
+    const navInline = nav && getComputedStyle(nav).position !== "fixed";
+    const list = navInline ? inner.querySelector(".nav__list") : null;
+    const links = list ? [...list.children].reduce((s, li) => s + w(li), 0) : 0;
     const shown = list ? [...list.children].filter(li => li.offsetParent !== null).length : 0;
     const listGap = list ? (parseFloat(getComputedStyle(list).columnGap) || 0) * Math.max(0, shown - 1) : 0;
     const actions = [...inner.querySelectorAll(".header__actions > *")].filter(el => el.offsetParent !== null);
@@ -853,9 +856,7 @@
     if (busy) return;
     busy = true;
     for (let i = 1; i <= LEVELS; i++) header.classList.remove(`hf-${i}`);
-    if (desktop.matches) {
-      for (let i = 1; i <= LEVELS && overflows(); i++) header.classList.add(`hf-${i}`);
-    }
+    for (let i = 1; i <= LEVELS && overflows(); i++) header.classList.add(`hf-${i}`);
     busy = false;
   }
   let raf = 0;
