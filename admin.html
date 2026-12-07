@@ -81,7 +81,7 @@
           <div class="kpi" style="--c:var(--blue)"><i class="fa-solid fa-inbox"></i><b id="kNew">0</b><small>Nouvelles demandes</small></div>
           <div class="kpi" style="--c:var(--orange)"><i class="fa-solid fa-gears"></i><b id="kWork">0</b><small>Dossiers en traitement</small></div>
           <div class="kpi" style="--c:var(--green)"><i class="fa-solid fa-sack-dollar"></i><b id="kSales">—</b><small id="kSalesLbl">Ventes payées (USD)</small></div>
-          <div class="kpi" style="--c:var(--navy)"><i class="fa-solid fa-users"></i><b id="kUsers">—</b><small>Comptes clients &amp; partenaires</small></div>
+          <div class="kpi" style="--c:var(--navy)" data-need-perm="utilisateurs"><i class="fa-solid fa-users"></i><b id="kUsers">—</b><small>Comptes clients &amp; partenaires</small></div>
         </div>
         <div class="grid-2">
           <div class="panel"><h2>Demandes par statut</h2><div class="bars" id="barsStatut"></div></div>
@@ -92,7 +92,7 @@
             <div class="panel__head"><h2>Dernières demandes</h2></div>
             <div id="latestAdmin"></div>
           </div>
-          <div class="panel">
+          <div class="panel" data-need-perm="utilisateurs">
             <div class="panel__head"><h2>Derniers inscrits</h2><a href="#utilisateurs" class="link-btn">Tous les comptes</a></div>
             <div id="latestUsers"></div>
           </div>
@@ -249,17 +249,6 @@
   </div>
 </main>
 
-<!-- Accès réservé -->
-<main class="app" id="noAccess" hidden>
-  <div class="container">
-    <div class="panel empty" style="max-width:560px;margin:3rem auto">
-      <i class="fa-solid fa-user-lock"></i>
-      <h1 style="color:var(--navy);font-size:1.4rem">Espace réservé à l'équipe ACCEEP</h1>
-      <p>Votre compte n'a pas (encore) accès au logiciel de gestion. Le Directeur Général peut vous attribuer un rôle d'administrateur.</p>
-      <a href="espace.html" class="btn btn--green btn--sm">Aller à mon espace</a>
-    </div>
-  </div>
-</main>
 
 <div class="app-loading" id="appLoading"><span class="spinner"></span></div>
 
@@ -298,9 +287,9 @@
     <div class="dlg__body">
       <p class="muted" id="userDlgInfo"></p>
       <div class="field"><label for="uRoleSel">Rôle</label>
-        <select id="uRoleSel"><option value="membre">Membre (client ou partenaire)</option><option value="admin">Administrateur</option><option value="dg">Directeur Général (tous les droits)</option></select></div>
+        <select id="uRoleSel"><option value="membre">Membre (client ou partenaire)</option><option value="admin">Administrateur</option></select></div>
       <fieldset id="permBox" style="border:0;padding:0;margin:0 0 1rem">
-        <legend class="label-like" style="font-size:.82rem;font-weight:600;color:var(--ink)">Rubriques ouvertes à cet administrateur</legend>
+        <legend class="label-like" style="font-size:.82rem;font-weight:600;color:var(--ink)">Départements confiés à cet administrateur</legend>
         <div class="perm-grid">
           <label class="check"><input type="checkbox" value="devis"> Devis &amp; demandes</label>
           <label class="check"><input type="checkbox" value="partenariats"> Partenariats</label>
@@ -309,7 +298,7 @@
           <label class="check"><input type="checkbox" value="newsletter"> Newsletter</label>
           <label class="check"><input type="checkbox" value="cartes"> Cartes pro</label>
           <label class="check"><input type="checkbox" value="vitrine"> Vitrine vidéo</label>
-          <label class="check"><input type="checkbox" value="utilisateurs"> Voir les utilisateurs</label>
+          <label class="check"><input type="checkbox" value="utilisateurs"> Comptes clients (consultation)</label>
         </div>
       </fieldset>
       <label class="check"><input type="checkbox" id="uActif"> Compte actif</label>

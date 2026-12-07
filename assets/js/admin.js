@@ -19,15 +19,15 @@ const { data: { session } } = await sb.auth.getSession();
 if (!session) { location.replace("connexion.html?next=admin"); await new Promise(() => {}); }
 user = session.user;
 me = await profil();
+// Clients et partenaires n'ont rien à faire ici : retour direct à leur espace
+if (!estStaff(me)) { location.replace("espace.html"); await new Promise(() => {}); }
 $("#appLoading").remove();
-if (!estStaff(me)) {
-  $("#noAccess").hidden = false;
-  await new Promise(() => {});
-}
 $("#app").hidden = false;
 
 const isDG = me.role === "dg";
 const can = perm => perm === "dg" ? isDG : aPermission(me, perm);
+const PERM_LBL = { devis: "Devis & demandes", partenariats: "Partenariats", ventes: "Ventes", contenu: "Contenu du site", newsletter: "Newsletter", cartes: "Cartes pro", vitrine: "Vitrine vidéo", utilisateurs: "Comptes clients" };
+const permList = p => (p.permissions || []).map(k => PERM_LBL[k] || k).join(", ");
 const fullName = p => p ? ([p.prenom, p.nom].filter(Boolean).join(" ") || p.email || p.telephone || "—") : "—";
 
 $("#uName").textContent = fullName(me);
@@ -36,6 +36,15 @@ $("#uAvatar").textContent = (me.prenom || me.nom || "A").charAt(0).toUpperCase()
 $("#uRole").textContent = isDG ? "Directeur Général" : "Administrateur";
 $("#uRole").className = `role-tag role-tag--${me.role}`;
 $$(".app__nav [data-perm]").forEach(a => { a.hidden = !can(a.dataset.perm); });
+// Intitulés de section sans rubrique accessible : masqués
+$$(".app__nav .sep").forEach(sep => {
+  let n = sep.nextElementSibling, any = false;
+  while (n && !n.classList.contains("sep") && n.tagName === "A") { if (!n.hidden) any = true; n = n.nextElementSibling; }
+  sep.hidden = !any;
+});
+// Comptes clients : visibles seulement pour le DG et le département « utilisateurs »
+$$("[data-need-perm]").forEach(el => { el.hidden = !can(el.dataset.needPerm); });
+if (!isDG) $("#helloSub").textContent = "Vos départements : " + (permList(me) || "aucun pour le moment — le Directeur Général vous les attribue.");
 
 async function journal(action, cible, details = null) {
   await sb.from("journal").insert({ action, cible, details, user_id: user.id });
@@ -779,12 +788,12 @@ $("#campDelete").addEventListener("click", async () => {
 let userRole = "";
 function renderUsers() {
   if (!can("utilisateurs")) return;
-  $("#usersSub").textContent = isDG ? "Attribuez les rôles et les rubriques de chaque administrateur." : "Consultation uniquement : seul le Directeur Général modifie les accès.";
+  $("#usersSub").textContent = isDG ? "Vous seul attribuez les rôles : ouvrez à chaque administrateur les départements dont il a la charge." : "Consultation uniquement : seul le Directeur Général modifie les accès.";
   const q = $("#userSearch").value.trim().toLowerCase();
   const rows = profils.filter(p =>
     (!userRole || (userRole === "staff" ? p.role !== "membre" : p.role === "membre" && p.type_compte === userRole)) &&
     (!q || [p.nom, p.prenom, p.email, p.organisation, p.telephone].join(" ").toLowerCase().includes(q)));
-  const roleLbl = { dg: "DG", admin: "Admin", membre: "Membre" };
+  const roleLbl = { dg: "Directeur Général", admin: "Admin", membre: "Membre" };
   $("#userList").innerHTML = rows.length ? `
     <div class="table-wrap"><table class="table">
       <thead><tr><th>Nom</th><th>Contact</th><th>Compte</th><th>Rôle</th><th>Rubriques</th><th>Inscrit le</th><th></th></tr></thead>
@@ -793,9 +802,9 @@ function renderUsers() {
         <td>${esc(p.email || "")}${p.telephone ? `<br><small class="muted">${esc(p.telephone)}</small>` : ""}</td>
         <td>${p.type_compte === "partenaire" ? "Partenaire" : "Client"}${p.pays ? `<br><small class="muted">${esc(p.pays)}</small>` : ""}</td>
         <td><span class="role-tag role-tag--${p.role}">${roleLbl[p.role]}</span>${p.actif ? "" : ' <span class="badge badge--red">Désactivé</span>'}</td>
-        <td><small>${p.role === "dg" ? "Toutes" : p.role === "admin" ? esc((p.permissions || []).join(", ") || "Aucune") : "—"}</small></td>
+        <td><small>${p.role === "dg" ? "Toutes" : p.role === "admin" ? esc(permList(p) || "Aucune") : "—"}</small></td>
         <td>${fmtDate(p.created_at, "fr")}</td>
-        <td class="actions">${can("cartes") && p.role === "membre" ? `<button type="button" class="icon-act" data-card-user="${p.id}" aria-label="Carte professionnelle" title="Carte professionnelle"><i class="fa-solid fa-id-card"></i></button> ` : ""}${isDG ? `<button type="button" class="icon-act" data-user="${p.id}" aria-label="Modifier les droits" title="Droits"><i class="fa-solid fa-user-shield"></i></button>` : ""}</td></tr>`).join("")}</tbody>
+        <td class="actions">${can("cartes") && p.role === "membre" ? `<button type="button" class="icon-act" data-card-user="${p.id}" aria-label="Carte professionnelle" title="Carte professionnelle"><i class="fa-solid fa-id-card"></i></button> ` : ""}${isDG && p.role !== "dg" ? `<button type="button" class="icon-act" data-user="${p.id}" aria-label="Modifier les droits" title="Droits"><i class="fa-solid fa-user-shield"></i></button>` : ""}</td></tr>`).join("")}</tbody>
     </table></div>` : `<div class="empty"><i class="fa-solid fa-users"></i><p>Aucun utilisateur.</p></div>`;
   $$("[data-user]", $("#userList")).forEach(b => b.addEventListener("click", () => openUser(byId[b.dataset.user])));
   $$("[data-card-user]", $("#userList")).forEach(b => b.addEventListener("click", () => cardForUser(b.dataset.cardUser)));
@@ -812,10 +821,11 @@ let editingUser = null;
 const syncPerm = () => { $("#permBox").hidden = $("#uRoleSel").value !== "admin"; };
 $("#uRoleSel").addEventListener("change", syncPerm);
 function openUser(p) {
+  if (!p || p.role === "dg") return;   // le compte du directeur n'est pas modifiable
   editingUser = p;
   $("#userDlgTitle").textContent = `Droits de ${fullName(p)}`;
   $("#userDlgInfo").textContent = [p.email, p.telephone, p.organisation].filter(Boolean).join(" · ");
-  $("#uRoleSel").value = p.role;
+  $("#uRoleSel").value = p.role === "admin" ? "admin" : "membre";
   $$("#permBox input").forEach(c => { c.checked = (p.permissions || []).includes(c.value); });
   $("#uActif").checked = p.actif;
   syncPerm();
@@ -824,9 +834,10 @@ function openUser(p) {
 $("#userForm").addEventListener("submit", async e => {
   e.preventDefault();
   const p = editingUser;
-  const role = $("#uRoleSel").value;
-  const patch = { role, permissions: role === "admin" ? $$("#permBox input:checked").map(c => c.value) : [], actif: $("#uActif").checked };
-  if (p.id === user.id && (role !== "dg" || !patch.actif) && !confirm("Attention : vous allez retirer vos propres droits de DG. Continuer ?")) return;
+  const role = $("#uRoleSel").value === "admin" ? "admin" : "membre";
+  const permissions = role === "admin" ? $$("#permBox input:checked").map(c => c.value) : [];
+  if (role === "admin" && !permissions.length) return toast("Cochez au moins un département pour cet administrateur.", "err");
+  const patch = { role, permissions, actif: $("#uActif").checked };
   const { data, error } = await sb.from("profils").update(patch).eq("id", p.id).select().single();
   if (error) return toast("Modification impossible : " + error.message, "err");
   await journal("droits modifiés", fullName(p), { email: p.email, role: data.role, permissions: data.permissions, actif: data.actif });

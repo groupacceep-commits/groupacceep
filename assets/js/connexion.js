@@ -96,7 +96,8 @@ $("#sPass").addEventListener("input", e => {
 async function goToSpace() {
   const next = new URLSearchParams(location.search).get("next");
   const p = await profil();
-  const dest = next === "admin" && estStaff(p) ? "admin.html" : (estStaff(p) && next !== "espace" ? "admin.html" : "espace.html");
+  // Seuls le DG et les administrateurs nommés par lui vont à la gestion ; tous les autres, à leur espace
+  const dest = estStaff(p) && next !== "espace" ? "admin.html" : "espace.html";
   location.replace(`${dest}?lang=${lang()}`);
 }
 
@@ -150,6 +151,9 @@ signup.addEventListener("submit", async e => {
   $("#sConsentErr").textContent = consent ? "" : t("consent");
   if (!checks.every(Boolean) || !consent) return;
   busy(signup, true);
+  // Un compte déjà ouvert sur cet appareil (ex. celui du DG) est fermé d'abord :
+  // le nouveau compte ne doit jamais hériter de sa session ni de ses droits
+  if ((await sb.auth.getSession()).data.session) await sb.auth.signOut({ scope: "local" });
   const { data, error } = await sb.auth.signUp({
     email: f("#sEmail").value.trim(),
     password: f("#sPass").value,
@@ -228,7 +232,8 @@ document.addEventListener("acceep:lang", () => {
   if (!phoneSent) $("#phoneBtnLbl").textContent = t("sendCode"); else $("#phoneBtnLbl").textContent = t("verify");
 });
 // Déjà connecté (et pas en train de changer de mot de passe) : direction l'espace
-if (!location.hash.includes("type=recovery")) {
+// Sur l'onglet « Créer un compte », on reste sur le formulaire : l'inscription fermera la session en cours
+if (!location.hash.includes("type=recovery") && !(initial === "inscription" || initial === "signup")) {
   const { data } = await sb.auth.getSession();
   if (data.session) goToSpace();
 }

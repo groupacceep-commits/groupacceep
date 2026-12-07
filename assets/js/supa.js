@@ -22,7 +22,16 @@ export async function session() {
 export async function profil() {
   const s = await session();
   if (!s) return null;
-  const { data } = await sb.from("profils").select("*").eq("id", s.user.id).maybeSingle();
+  const [{ data }, r] = await Promise.all([
+    sb.from("profils").select("*").eq("id", s.user.id).maybeSingle(),
+    sb.rpc("mon_role")
+  ]);
+  // Le rôle effectif est calculé par la base : seul le compte du directeur est « dg »
+  if (data && !r.error && typeof r.data === "string") {
+    data.role = r.data;
+    if (r.data === "dg") data.actif = true;
+    if (r.data !== "admin") data.permissions = [];
+  }
   return data;
 }
 
